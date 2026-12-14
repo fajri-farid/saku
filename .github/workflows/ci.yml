@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  HUSKY: '0'
+
+jobs:
+  git-checks:
+    name: Git checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: '12.10.1'
+      - run: pnpm install --frozen-lockfile
+      - name: Check incoming changes and commit messages
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          printf 'ci-head %s ci-base %s\n' "$HEAD_SHA" "$BASE_SHA" | node scripts/git-guard.mjs outgoing
+
+          revisions=("$HEAD_SHA")
+          if git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            revisions+=("^$BASE_SHA")
+          fi
+
+          git rev-list "${revisions[@]}" | while IFS= read -r commit; do
+            if ! git show -s --format=%B "$commit" | pnpm exec commitlint --quiet; then
+              printf 'Commit %s failed commit message validation.\n' "$commit" >&2
+              exit 1
+            fi
+          done
+
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: extension
+            name: Extension
+          - app: web
+            name: Web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: '12.10.1'
+      - run: pnpm install --frozen-lockfile
+      - if: matrix.app == 'extension'
+        run: pnpm --dir apps/extension compile
+      - if: matrix.app == 'extension'
+        run: pnpm build:extension
+      - if: matrix.app == 'web'
+        run: pnpm --dir apps/web lint
+      - if: matrix.app == 'web'
+        run: pnpm build:web
