@@ -75,7 +75,10 @@ jobs:
           version: '12.10.1'
       - run: pnpm install --frozen-lockfile
       - if: matrix.app == 'extension'
-        run: pnpm --dir apps/extension compile
+        run: |
+          pnpm --dir apps/extension lint
+          pnpm --dir apps/extension compile
+          pnpm --dir apps/extension test
       - if: matrix.app == 'extension'
         run: pnpm build:extension
       - if: matrix.app == 'web'

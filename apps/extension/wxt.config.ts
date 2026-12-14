@@ -1,6 +1,13 @@
 import { defineConfig } from 'wxt';
 
-// See https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
+import tailwindcss from '@tailwindcss/vite';
+
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
+  vite: () => ({ plugins: [tailwindcss()] }),
+  manifest: {
+    name: 'Saku',
+    permissions: ['activeTab', 'scripting', 'storage'],
+    action: { default_title: 'Toggle Saku' },
+  },
 });
