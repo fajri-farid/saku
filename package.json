@@ -3,9 +3,15 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
+    "prepare": "husky",
     "dev:extension": "pnpm --dir apps/extension dev",
     "dev:web": "pnpm --dir apps/web dev",
     "build:extension": "pnpm --dir apps/extension build",
     "build:web": "pnpm --dir apps/web build"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7"
   }
 }

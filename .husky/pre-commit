@@ -1,0 +1,4 @@
+set -e
+node scripts/git-guard.mjs staged
+pnpm --dir apps/web lint
+pnpm --dir apps/extension compile
