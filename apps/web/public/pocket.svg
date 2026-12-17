@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="510" viewBox="0 0 620 510" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="m1 3 1-1m2 3 1-1" stroke="#244533" stroke-opacity=".11" stroke-width="1.2"/>
+    </pattern>
+    <path id="pocket" d="M67 258Q295 337 535 258L525 389C521 448 481 476 422 476H179Q83 476 77 389Z"/>
+  </defs>
+  <path d="M526 312l31 3q6 0 5 6l-3 43q0 6-6 5l-31-3" fill="#c5f3aa" stroke="#203f30" stroke-width="6"/>
+  <use href="#pocket" fill="#9bd491" stroke="#203f30" stroke-width="7"/>
+  <use href="#pocket" fill="url(#weave)"/>
+  <path d="M86 286Q290 353 516 286L507 388Q500 458 422 458H179Q101 458 95 388Z" stroke="#31593d" stroke-width="3.5" stroke-dasharray="8 10"/>
+</svg>
