@@ -55,6 +55,7 @@ export interface LocalGuaranteeCopy {
 export interface SiteCopy {
   meta: {
     homeTitle: string;
+    imageAlt: string;
     homeDescription: string;
     docsTitle: string;
     docsDescription: string;
@@ -185,16 +186,17 @@ export interface SiteCopy {
 export const copy: Record<Locale, SiteCopy> = {
   en: {
     meta: {
+      imageAlt: "Saku previews the same site at phone and tablet sizes. Test 40 screen sizes in Chrome.",
       homeTitle: "Saku · Responsive device simulator for Chrome",
       homeDescription:
         "Preview localhost and live websites across 40 phone and tablet sizes inside desktop Chrome. Free, open-source, and local-first.",
-      docsTitle: "Using Saku",
+      docsTitle: "How to test responsive layouts with Saku",
       docsDescription:
         "Test breakpoints, change device sizes and take local screenshots and recordings in Saku.",
-      installTitle: "Install Saku locally",
+      installTitle: "Install Saku in Chrome from source",
       installDescription:
         "Build Saku from source and load the unpacked extension in desktop Chrome.",
-      privacyTitle: "Privacy and permissions",
+      privacyTitle: "Privacy and Chrome permissions · Saku",
       privacyDescription:
         "Understand how Saku uses Chrome permissions, local preferences, tab capture and optional microphone access.",
       notFoundTitle: "Page not found · Saku",
@@ -436,16 +438,17 @@ export const copy: Record<Locale, SiteCopy> = {
   },
   id: {
     meta: {
+      imageAlt: "Pratinjau Saku untuk situs yang sama di ponsel dan tablet. Uji 40 ukuran layar di Chrome.",
       homeTitle: "Saku · Simulator perangkat responsif untuk Chrome",
       homeDescription:
         "Pratinjau localhost dan situs web aktif di 40 ukuran ponsel dan tablet langsung di Chrome desktop. Gratis, open-source, dan berjalan lokal.",
-      docsTitle: "Cara pakai Saku",
+      docsTitle: "Cara menguji tampilan responsif dengan Saku",
       docsDescription:
         "Uji breakpoint, ubah ukuran perangkat, serta ambil tangkapan layar dan rekaman lokal di Saku.",
-      installTitle: "Pasang Saku lokal",
+      installTitle: "Pasang Saku di Chrome dari kode sumber",
       installDescription:
         "Bangun Saku dari kode sumber dan muat ekstensi secara lokal di Chrome desktop.",
-      privacyTitle: "Privasi dan izin",
+      privacyTitle: "Privasi dan izin Chrome · Saku",
       privacyDescription:
         "Pelajari cara Saku menggunakan izin Chrome, preferensi lokal, tangkapan tab, dan akses mikrofon opsional.",
       notFoundTitle: "Halaman tidak ditemukan · Saku",

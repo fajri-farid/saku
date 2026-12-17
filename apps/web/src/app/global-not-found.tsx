@@ -1,3 +1,4 @@
+import { SiteLayout, metadata as defaults } from "./site-layout";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,10 +35,17 @@ function StaticNotFound() {
   );
 }
 
+export const metadata = {
+  ...defaults,
+  title: copy.en.meta.notFoundTitle,
+};
+
 export default function NotFound() {
   return (
-    <Suspense fallback={<StaticNotFound />}>
-      <NotFoundView />
-    </Suspense>
+    <SiteLayout locale="en">
+      <Suspense fallback={<StaticNotFound />}>
+        <NotFoundView />
+      </Suspense>
+    </SiteLayout>
   );
 }

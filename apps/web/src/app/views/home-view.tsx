@@ -9,6 +9,7 @@ import { copy, localePath, type Locale } from "../i18n";
 import { Kubi, KubiMotionProvider, ViewportSpotlight } from "../kubi-motion";
 import { InstallLink, repository } from "../navigation";
 import { ScrollChoreography } from "../scroll-motion";
+import { languages, origin } from "../seo";
 import { PageShell } from "../shell";
 
 const CHROME_PERMISSIONS = ["activeTab", "scripting", "storage"] as const;
@@ -16,9 +17,34 @@ const CHROME_PERMISSIONS = ["activeTab", "scripting", "storage"] as const;
 export function HomeView({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const h = t.home;
+  const url = languages("/")[locale];
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Saku",
+    url: origin,
+    inLanguage: ["en", "id"],
+    about: {
+      "@type": "SoftwareApplication",
+      "@id": `${origin}/#saku`,
+      name: "Saku",
+      url,
+      description: t.meta.homeDescription,
+      applicationCategory: "DeveloperApplication",
+      softwareRequirements: "Google Chrome for desktop",
+      image: `${origin}/saku-${locale}.png`,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      sameAs: repository,
+    },
+  };
 
   return (
     <PageShell locale={locale}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+      />
       <KubiMotionProvider>
         <ScrollChoreography />
 

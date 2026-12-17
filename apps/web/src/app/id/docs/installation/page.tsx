@@ -1,12 +1,7 @@
-import type { Metadata } from "next";
-import { copy } from "../../../i18n";
-import { InstallationView } from "../../../views/installation-view";
+import { pageMetadata } from "@/app/seo";
+import { InstallationView } from "@/app/views/installation-view";
 
-export const metadata: Metadata = {
-  title: copy.id.meta.installTitle,
-  description: copy.id.meta.installDescription,
-  alternates: { languages: { en: "/docs/installation", id: "/id/docs/installation" } },
-};
+export const metadata = pageMetadata("id", "install");
 
 export default function IdInstallation() {
   return <InstallationView locale="id" />;
