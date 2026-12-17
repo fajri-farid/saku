@@ -43,7 +43,7 @@ jobs:
             revisions+=("^$BASE_SHA")
           fi
 
-          git rev-list "${revisions[@]}" | while IFS= read -r commit; do
+          git rev-list --no-merges "${revisions[@]}" | while IFS= read -r commit; do
             if ! git show -s --format=%B "$commit" | pnpm exec commitlint --quiet; then
               printf 'Commit %s failed commit message validation.\n' "$commit" >&2
               exit 1
