@@ -1,28 +1,36 @@
 {
-  "name": "wxt-react-starter",
-  "version": "0.0.0",
+  "name": "@saku/extension",
+  "version": "0.1.0",
   "private": true,
-  "description": "manifest.json description",
+  "description": "Preview responsive websites in phone and tablet frames in your current tab.",
   "type": "module",
   "scripts": {
     "dev": "wxt",
-    "dev:firefox": "wxt -b firefox",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
     "build": "wxt build",
-    "build:firefox": "wxt build -b firefox",
     "zip": "wxt zip",
-    "zip:firefox": "wxt zip -b firefox",
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "lucide-react": "^1.91.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@wxt-dev/module-react": "^1.1.5",
+    "eslint": "^10.17.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
     "web-ext": "^10.5.0",
     "wxt": "^0.21.3"
   }

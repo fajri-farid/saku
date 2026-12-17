@@ -1,3 +1,38 @@
 export default defineBackground(() => {
-  console.log('Hello background!', { id: browser.runtime.id });
+  browser.runtime.onMessage.addListener((message, sender, respond) => {
+    const tab = sender.tab;
+    if (message !== 'saku:visible-preview' || sender.id !== browser.runtime.id ||
+        sender.frameId !== 0 || !tab?.id || !sender.url?.match(/^https?:\/\//)) return;
+
+    const visible = async () => {
+      const [active] = await browser.tabs.query({ windowId: tab.windowId, active: true });
+      return !!active && active.id === tab.id && active.url === sender.url;
+    };
+    void (async () => {
+      if (!await visible()) return null;
+      const image = await browser.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+      return await visible() ? image : null;
+    })().then(respond, () => respond(null));
+    return true;
+  });
+
+  browser.action.onClicked.addListener(async (tab) => {
+    const tabId = tab.id;
+    if (tabId === undefined) return;
+    try {
+      if (!tab.url || !/^https?:\/\//i.test(tab.url)) throw new Error('Unsupported page');
+      await browser.scripting.executeScript({
+        target: { tabId },
+        files: ['/simulator.js'],
+      });
+      await browser.action.setBadgeText({ tabId, text: '' });
+      await browser.action.setTitle({ tabId, title: 'Toggle Saku' });
+    } catch {
+      // Chrome may have closed the tab or restricted access to this page.
+      await Promise.allSettled([
+        browser.action.setBadgeText({ tabId, text: '!' }),
+        browser.action.setTitle({ tabId, title: 'Open a regular website or localhost to use Saku.' }),
+      ]);
+    }
+  });
 });

@@ -1,0 +1,688 @@
+export type Locale = "en" | "id";
+
+export const locales: readonly Locale[] = ["en", "id"];
+
+export function localePath(locale: Locale, path: string): string {
+  if (path.startsWith("#")) {
+    return locale === "id" ? `/id${path}` : `/${path}`;
+  }
+  if (path.startsWith("/#")) {
+    return locale === "id" ? `/id${path.slice(1)}` : path;
+  }
+  if (locale === "en") {
+    return path || "/";
+  }
+  return path === "/" ? "/id" : `/id${path}`;
+}
+
+export function stripLocale(pathname: string): string {
+  if (pathname === "/id") return "/";
+  if (pathname.startsWith("/id/")) return pathname.slice(3);
+  return pathname || "/";
+}
+
+export function switchLocalePath(pathname: string, target: Locale): string {
+  const base = stripLocale(pathname);
+  const knownRoutes = new Set(["/", "/docs", "/docs/installation", "/privacy"]);
+  if (!knownRoutes.has(base)) {
+    return localePath(target, "/");
+  }
+  return localePath(target, base);
+}
+
+export interface DemoChapterCopy {
+  id: "open" | "presets" | "custom" | "capture";
+  label: string;
+  description: string;
+}
+
+export interface SpotlightCopy {
+  id: "library" | "viewport" | "capture";
+  title: string;
+  copy: string;
+  spec: string;
+  image: string;
+  alt: string;
+}
+
+export interface LocalGuaranteeCopy {
+  id: "localhost" | "private" | "storage" | "memory";
+  kubi: "phone" | "blocked" | "saved" | "recording";
+  title: string;
+  copy: string;
+}
+
+export interface SiteCopy {
+  meta: {
+    homeTitle: string;
+    homeDescription: string;
+    docsTitle: string;
+    docsDescription: string;
+    installTitle: string;
+    installDescription: string;
+    privacyTitle: string;
+    privacyDescription: string;
+    notFoundTitle: string;
+  };
+  common: {
+    skipToContent: string;
+    homeAria: string;
+    opensNewTab: string;
+    languageAria: string;
+    mainNavAria: string;
+    footerNavAria: string;
+    guidesNavAria: string;
+    menu: string;
+    close: string;
+    navigationTitle: string;
+    installLocally: string;
+    madeBy: string;
+    nav: {
+      demo: string;
+      features: string;
+      docs: string;
+      faq: string;
+      privacy: string;
+      reportIssue: string;
+      github: string;
+    };
+    guides: {
+      installation: string;
+      usingSaku: string;
+      privacy: string;
+    };
+  };
+  home: {
+    heroLine1: string;
+    heroLine2Prefix: string;
+    heroAccentWord: string;
+    heroLead: string;
+    heroPeekAria: string;
+    watchDemo: string;
+    freeNote: string;
+    demo: {
+      heading: string;
+      lead: string;
+      videoAria: string;
+      posterAlt: string;
+      playLabel: string;
+      playAria: string;
+      pauseLabel: string;
+      pauseAria: string;
+      replayLabel: string;
+      chaptersAria: string;
+      recordedNote: string;
+      reducedMotionHint: string;
+      fallbackMessage: string;
+      chapters: ReadonlyArray<DemoChapterCopy>;
+    };
+    compare: {
+      heading: string;
+      lead: string;
+      beforeTag: string;
+      beforeTitle: string;
+      beforePoints: ReadonlyArray<string>;
+      afterTag: string;
+      afterTitle: string;
+      afterAlt: string;
+      afterPoints: ReadonlyArray<string>;
+    };
+    showcase: {
+      heading: string;
+      lead: string;
+      adaptive: {
+        groupAria: string;
+        phone: string;
+        tablet: string;
+        landscape: string;
+        pauseCycle: string;
+        playCycle: string;
+        tabletAlt: string;
+        landscapeAlt: string;
+      };
+      spotlights: ReadonlyArray<SpotlightCopy>;
+    };
+    architecture: {
+      heading: string;
+      lead: string;
+      permissionsLabel: string;
+      privacyLink: string;
+      items: ReadonlyArray<LocalGuaranteeCopy>;
+    };
+    faq: {
+      heading: string;
+      lead: string;
+      privacyLink: string;
+      items: ReadonlyArray<{ question: string; answer: string }>;
+    };
+    closing: {
+      heading: string;
+      leadPrefix: string;
+      linkLabel: string;
+    };
+  };
+  commands: {
+    terminalLabel: string;
+    regionAria: string;
+    copy: string;
+    copied: string;
+    copyAria: string;
+    copiedAria: string;
+    manualFallback: string;
+  };
+  notFound: {
+    heading: string;
+    copy: string;
+    backHome: string;
+    readDocs: string;
+    hintPrefix: string;
+    hintInstall: string;
+    hintOr: string;
+    hintReport: string;
+  };
+}
+
+export const copy: Record<Locale, SiteCopy> = {
+  en: {
+    meta: {
+      homeTitle: "Saku · Responsive device simulator for Chrome",
+      homeDescription:
+        "Preview localhost and live websites across 40 phone and tablet sizes inside desktop Chrome. Free, open-source, and local-first.",
+      docsTitle: "Using Saku",
+      docsDescription:
+        "Test breakpoints, change device sizes and take local screenshots and recordings in Saku.",
+      installTitle: "Install Saku locally",
+      installDescription:
+        "Build Saku from source and load the unpacked extension in desktop Chrome.",
+      privacyTitle: "Privacy and permissions",
+      privacyDescription:
+        "Understand how Saku uses Chrome permissions, local preferences, tab capture and optional microphone access.",
+      notFoundTitle: "Page not found · Saku",
+    },
+    common: {
+      skipToContent: "Skip to content",
+      homeAria: "Saku home",
+      opensNewTab: " (opens in a new tab)",
+      languageAria: "Language",
+      mainNavAria: "Main",
+      footerNavAria: "Footer",
+      guidesNavAria: "Guides",
+      menu: "Menu",
+      close: "Close",
+      navigationTitle: "Navigation",
+      installLocally: "Install locally",
+      madeBy: "Made by",
+      nav: {
+        demo: "Demo",
+        features: "Features",
+        docs: "Docs",
+        faq: "FAQ",
+        privacy: "Privacy",
+        reportIssue: "Report an issue",
+        github: "GitHub",
+      },
+      guides: {
+        installation: "Installation",
+        usingSaku: "Using Saku",
+        privacy: "Privacy",
+      },
+    },
+    home: {
+      heroLine1: "Every device",
+      heroLine2Prefix: "in your ",
+      heroAccentWord: "pocket",
+      heroLead:
+        "Preview localhost and live websites across 40 phone and tablet sizes inside the Chrome tab you already have open.",
+      heroPeekAria: "Tap to make Kubi peek out of the pocket",
+      watchDemo: "Watch the walkthrough",
+      freeNote:
+        "Free, open-source, and local-first. All 40 presets work without an account or paywall.",
+      demo: {
+        heading: "See Saku inside a Chrome tab",
+        lead: "Click the pocket icon on any website or localhost server to test phone and tablet sizes, rotate, enter custom CSS pixels, and save captures locally.",
+        videoAria:
+          "Walkthrough of Saku v0.1.0 opening on a live page in desktop Chrome, switching from iPhone 17 Pro to iPad mini, rotating to landscape, applying a custom 360 by 740 CSS pixel viewport, and opening local screenshot and video capture controls.",
+        posterAlt:
+          "Saku simulator open inside Chrome showing a trail guide inside an iPhone 17 Pro frame with vertical controls on the right.",
+        playLabel: "Play",
+        playAria: "Play walkthrough",
+        pauseLabel: "Pause",
+        pauseAria: "Pause walkthrough",
+        replayLabel: "Replay from start",
+        chaptersAria: "Walkthrough steps",
+        recordedNote: "Captured from Saku v0.1.0 in desktop Chrome.",
+        reducedMotionHint:
+          "Paused for reduced motion. Select Play or pick any tab to inspect a frame.",
+        fallbackMessage:
+          "Video playback is unavailable in this browser. Read the steps above or open the usage docs.",
+        chapters: [
+          {
+            id: "open",
+            label: "Open in tab",
+            description:
+              "Open a live, scrollable preview while your original page and forms stay intact behind it.",
+          },
+          {
+            id: "presets",
+            label: "40 presets",
+            description:
+              "Filter phones and tablets by model, brand, or pixel size and watch layouts reflow live.",
+          },
+          {
+            id: "custom",
+            label: "Custom viewport",
+            description:
+              "Rotate to landscape or enter exact CSS pixels while display zoom stays separate from layout.",
+          },
+          {
+            id: "capture",
+            label: "Local capture",
+            description:
+              "Save framed screenshots, full-page captures, or local WebM clips without leaving your browser.",
+          },
+        ],
+      },
+      compare: {
+        heading: "Catch mobile layout bugs without breaking your flow",
+        lead: "Resizing desktop Chrome stops around 500 px, and DevTools splits your tab when you just want a quick visual check. Saku gives you a clean, free workspace right over your page, with no presets locked behind Pro.",
+        beforeTag: "Without Saku",
+        beforeTitle: "Squeezed previews and locked devices",
+        beforePoints: [
+          "DevTools splits your tab in half just to preview a phone width",
+          "Some extensions lock common phones and tablets behind a Pro plan",
+          "Sharing a clean bug screenshot means cropping browser bars by hand",
+        ],
+        afterTag: "With Saku",
+        afterTitle: "Clean mobile canvas, every preset open",
+        afterAlt:
+          "Saku simulator showing the Ridgeline website centered inside an iPhone 17 Pro frame with vertical simulator controls on the right.",
+        afterPoints: [
+          "Centered device frame with room to test, while your desktop tab stays intact",
+          "All 40 phone and tablet presets free, open-source, and local",
+          "One-click PNG, WebP, or WebM captures saved straight to your machine",
+        ],
+      },
+      showcase: {
+        heading: "Every screen deserves great engineering.",
+        lead: "Saku (Indonesian for pocket) keeps 40 device presets, exact CSS sizing, and local capture one click away, free and open-source.",
+        adaptive: {
+          groupAria: "Switch preview between phone, tablet, and landscape viewports",
+          phone: "Phone",
+          tablet: "Tablet",
+          landscape: "Landscape",
+          pauseCycle: "Pause device preview cycle",
+          playCycle: "Play device preview cycle",
+          tabletAlt:
+            "Saku simulator showing the Ridgeline website inside an iPad mini portrait frame at 744 by 1133 CSS pixels.",
+          landscapeAlt:
+            "Saku simulator showing the Ridgeline website rotated to landscape inside an iPad mini frame at 1133 by 744 CSS pixels with a two-column metrics grid.",
+        },
+        spotlights: [
+          {
+            id: "library",
+            title: "40 presets, zero paywalls",
+            copy: "Filter phones and tablets by model, brand, or pixel size without creating an account.",
+            spec: "Apple · Samsung · Google Pixel · Xiaomi · vivo · iPad · Galaxy Tab",
+            image: "/feature-library.png",
+            alt: "Saku Device library open beside an iPhone 17 Pro preview, showing 40 searchable phone and tablet presets.",
+          },
+          {
+            id: "viewport",
+            title: "Custom CSS pixels and live rotation",
+            copy: "Type any width or height from 1 to 16,384 px, rotate to landscape, toggle frames or system bars, and zoom independently.",
+            spec: "1 to 16,384 CSS px · Portrait & landscape · Frame & bar toggles",
+            image: "/feature-viewport.png",
+            alt: "Saku Viewport settings panel open beside a custom 360 by 740 CSS pixel preview.",
+          },
+          {
+            id: "capture",
+            title: "Local screenshots and WebM video",
+            copy: "Export framed devices, visible crops, full pages up to 30 screens, or colored backdrops, plus local WebM clips with optional touch pointer.",
+            spec: "PNG · WebP · JPEG · WebM · Zero uploads",
+            image: "/feature-capture.png",
+            alt: "Saku Screenshot and Record video panels showing Device, Website only, Full page, Backdrop, quality, touch pointer, and microphone options.",
+          },
+        ],
+      },
+      architecture: {
+        heading: "Everything stays in your browser.",
+        lead: "Saku runs locally in desktop Chrome with three minimal permissions and zero external servers.",
+        permissionsLabel: "Chrome manifest permissions",
+        privacyLink: "Inspect privacy and permissions",
+        items: [
+          {
+            id: "localhost",
+            kubi: "phone",
+            title: "Localhost and live tabs",
+            copy: "Test Next.js, Vite, and local dev servers with hot reload alongside regular HTTP(S) pages.",
+          },
+          {
+            id: "private",
+            kubi: "blocked",
+            title: "Zero accounts, analytics, or uploads",
+            copy: "No sign-in, no telemetry, and no page content ever leaves your browser.",
+          },
+          {
+            id: "storage",
+            kubi: "saved",
+            title: "Preferences saved locally in Chrome",
+            copy: "Active device, custom dimensions, zoom, and frame visibility persist locally without storing URL history.",
+          },
+          {
+            id: "memory",
+            kubi: "recording",
+            title: "Captures stay in memory until export",
+            copy: "Screenshots and WebM recordings remain in browser memory until you download, copy, or exit Saku.",
+          },
+        ],
+      },
+      faq: {
+        heading: "Before you install",
+        lead: "Honest answers on localhost support, emulation boundaries, and local captures.",
+        privacyLink: "Privacy and permissions",
+        items: [
+          {
+            question: "Can I use Saku on localhost?",
+            answer:
+              "Yes. Open your Next.js, Vite, or any local dev server in desktop Chrome and click Saku. Hot reload keeps working as long as the page allows framing.",
+          },
+          {
+            question: "Does Saku emulate mobile Safari or Android OS?",
+            answer:
+              "No. Saku renders your site inside desktop Chrome at the chosen CSS viewport. Device frames and browser bars are visual guides, and Saku complements Chrome DevTools rather than replacing real hardware testing.",
+          },
+          {
+            question: "Why won’t some websites open in the preview?",
+            answer:
+              "Websites can send headers that block iframe embedding, Chrome restricts extensions on internal chrome:// pages, and redirects to another origin can interrupt a preview. Open the destination URL directly or test in the regular tab.",
+          },
+          {
+            question: "Where do screenshots and recordings go?",
+            answer:
+              "Nowhere unless you save them. Saku keeps captures in browser memory until you download, copy, or exit. Video recording requires desktop Chrome with region capture support on HTTPS or localhost, and the microphone starts off by default.",
+          },
+          {
+            question: "Why is Saku free, and how do I install it?",
+            answer:
+              "Core simulator features and device presets are free and open-source with no account or paywall. While the extension is not on the Chrome Web Store yet, you can build it from GitHub and load it unpacked in Chrome.",
+          },
+        ],
+      },
+      closing: {
+        heading: "Test Saku on your next build.",
+        leadPrefix: "Missing a device preset or spotted a layout bug?",
+        linkLabel: "Open an issue on GitHub.",
+      },
+    },
+    commands: {
+      terminalLabel: "Terminal",
+      regionAria: "Installation commands",
+      copy: "Copy",
+      copied: "Copied",
+      copyAria: "Copy commands",
+      copiedAria: "Copied commands",
+      manualFallback: "Select the commands below to copy them manually.",
+    },
+    notFound: {
+      heading: "Page not found",
+      copy: "Kubi checked every screen size, but nothing lives at this address. The page may have moved, or the URL might have a typo.",
+      backHome: "Back to Saku",
+      readDocs: "Read the docs",
+      hintPrefix: "Looking for setup steps?",
+      hintInstall: "Install Saku locally",
+      hintOr: "or",
+      hintReport: "report a broken link on GitHub",
+    },
+  },
+  id: {
+    meta: {
+      homeTitle: "Saku · Simulator perangkat responsif untuk Chrome",
+      homeDescription:
+        "Pratinjau localhost dan situs web aktif di 40 ukuran ponsel dan tablet langsung di Chrome desktop. Gratis, open-source, dan berjalan lokal.",
+      docsTitle: "Cara pakai Saku",
+      docsDescription:
+        "Uji breakpoint, ubah ukuran perangkat, serta ambil tangkapan layar dan rekaman lokal di Saku.",
+      installTitle: "Pasang Saku lokal",
+      installDescription:
+        "Bangun Saku dari kode sumber dan muat ekstensi secara lokal di Chrome desktop.",
+      privacyTitle: "Privasi dan izin",
+      privacyDescription:
+        "Pelajari cara Saku menggunakan izin Chrome, preferensi lokal, tangkapan tab, dan akses mikrofon opsional.",
+      notFoundTitle: "Halaman tidak ditemukan · Saku",
+    },
+    common: {
+      skipToContent: "Langsung ke konten",
+      homeAria: "Beranda Saku",
+      opensNewTab: " (membuka tab baru)",
+      languageAria: "Bahasa",
+      mainNavAria: "Utama",
+      footerNavAria: "Tautan bawah",
+      guidesNavAria: "Panduan",
+      menu: "Menu",
+      close: "Tutup",
+      navigationTitle: "Navigasi",
+      installLocally: "Pasang lokal",
+      madeBy: "Dibuat oleh",
+      nav: {
+        demo: "Demo",
+        features: "Fitur",
+        docs: "Panduan",
+        faq: "FAQ",
+        privacy: "Privasi",
+        reportIssue: "Laporkan masalah",
+        github: "GitHub",
+      },
+      guides: {
+        installation: "Instalasi",
+        usingSaku: "Cara pakai",
+        privacy: "Privasi",
+      },
+    },
+    home: {
+      heroLine1: "Setiap layar",
+      heroLine2Prefix: "di dalam ",
+      heroAccentWord: "saku",
+      heroLead:
+        "Pratinjau localhost dan situs web aktif di 40 ukuran ponsel dan tablet langsung di dalam tab Chrome yang sedang dibuka.",
+      heroPeekAria: "Ketuk agar Kubi mengintip dari saku",
+      watchDemo: "Lihat cara kerjanya",
+      freeNote:
+        "Gratis, open-source, dan berjalan lokal. Seluruh 40 preset tersedia tanpa akun atau biaya langganan.",
+      demo: {
+        heading: "Lihat Saku bekerja di tab Chrome",
+        lead: "Klik ikon saku di situs web atau server localhost untuk menguji ukuran ponsel dan tablet, memutar layar, memasukkan piksel CSS kustom, dan menyimpan tangkapan secara lokal.",
+        videoAria:
+          "Rekaman Saku v0.1.0 dibuka pada halaman aktif di Chrome desktop, beralih dari iPhone 17 Pro ke iPad mini, memutar ke lanskap, menerapkan viewport kustom 360 kali 740 piksel CSS, serta membuka panel tangkapan layar dan rekaman video lokal.",
+        posterAlt:
+          "Simulator Saku terbuka di dalam Chrome menampilkan panduan jalur di bingkai iPhone 17 Pro dengan bilah kontrol vertikal di sebelah kanan.",
+        playLabel: "Putar",
+        playAria: "Putar demo",
+        pauseLabel: "Jeda",
+        pauseAria: "Jeda demo",
+        replayLabel: "Putar dari awal",
+        chaptersAria: "Langkah demo",
+        recordedNote: "Direkam langsung dari Saku v0.1.0 di Chrome desktop.",
+        reducedMotionHint:
+          "Dijeda karena preferensi kurangi gerak aktif. Pilih Putar atau tab mana saja untuk melihat cuplikan layarnya.",
+        fallbackMessage:
+          "Pemutaran video tidak tersedia di browser ini. Pilih langkah di atas atau buka panduan penggunaan.",
+        chapters: [
+          {
+            id: "open",
+            label: "Buka di tab",
+            description:
+              "Buka pratinjau langsung yang bisa digulir sementara halaman asli dan formulir tetap utuh di belakangnya.",
+          },
+          {
+            id: "presets",
+            label: "40 preset",
+            description:
+              "Saring ponsel dan tablet menurut model, merek, atau piksel, lalu lihat tata letak menyesuaikan langsung.",
+          },
+          {
+            id: "custom",
+            label: "Viewport kustom",
+            description:
+              "Putar ke lanskap atau ketik piksel CSS presisi sementara skala zoom tetap terpisah dari tata letak.",
+          },
+          {
+            id: "capture",
+            label: "Ekspor lokal",
+            description:
+              "Simpan tangkapan layar berbingkai, halaman penuh, atau klip WebM lokal tanpa keluar dari browser.",
+          },
+        ],
+      },
+      compare: {
+        heading: "Cek tampilan mobile tanpa mengganggu alur kerja",
+        lead: "Mengecilkan jendela Chrome desktop mentok di sekitar 500 px, sementara DevTools membelah tab saat Anda hanya ingin mengecek tampilan sekilas. Saku memberi ruang pratinjau yang bersih dan gratis tepat di atas halaman, tanpa preset yang dikunci Pro.",
+        beforeTag: "Tanpa Saku",
+        beforeTitle: "Pratinjau sempit dan perangkat dikunci",
+        beforePoints: [
+          "DevTools membelah tab jadi dua hanya untuk melihat lebar ponsel",
+          "Sebagian ekstensi mengunci beberapa ponsel dan tablet di paket Pro",
+          "Tangkapan layar untuk laporan bug harus dipotong manual",
+        ],
+        afterTag: "Dengan Saku",
+        afterTitle: "Kanvas mobile lega, semua preset terbuka",
+        afterAlt:
+          "Simulator Saku menampilkan situs Ridgeline di tengah bingkai iPhone 17 Pro dengan bilah kontrol vertikal di sebelah kanan.",
+        afterPoints: [
+          "Bingkai perangkat tampil lega di tengah sementara tab desktop tetap utuh",
+          "Seluruh 40 preset ponsel dan tablet gratis, open-source, dan berjalan lokal",
+          "Simpan PNG, WebP, atau WebM sekali klik langsung ke perangkat Anda",
+        ],
+      },
+      showcase: {
+        heading: "Setiap layar layak dibangun dengan presisi.",
+        lead: "Saku menyatukan 40 preset perangkat, ukuran CSS presisi, dan ekspor lokal dalam satu klik, gratis dan open-source.",
+        adaptive: {
+          groupAria: "Ganti pratinjau antara tampilan ponsel, tablet, dan lanskap",
+          phone: "Ponsel",
+          tablet: "Tablet",
+          landscape: "Lanskap",
+          pauseCycle: "Jeda pergantian perangkat",
+          playCycle: "Putar pergantian perangkat",
+          tabletAlt:
+            "Simulator Saku menampilkan situs Ridgeline di dalam bingkai potret iPad mini berukuran 744 kali 1133 piksel CSS.",
+          landscapeAlt:
+            "Simulator Saku menampilkan situs Ridgeline diputar ke lanskap pada bingkai iPad mini berukuran 1133 kali 744 piksel CSS dengan tata letak dua kolom.",
+        },
+        spotlights: [
+          {
+            id: "library",
+            title: "40 preset, tanpa paywall",
+            copy: "Saring ponsel dan tablet menurut model, merek, atau ukuran piksel tanpa perlu membuat akun.",
+            spec: "Apple · Samsung · Google Pixel · Xiaomi · vivo · iPad · Galaxy Tab",
+            image: "/feature-library.png",
+            alt: "Pustaka perangkat Saku terbuka di samping pratinjau iPhone 17 Pro, menampilkan 40 preset ponsel dan tablet yang dapat dicari.",
+          },
+          {
+            id: "viewport",
+            title: "Piksel CSS kustom dan rotasi langsung",
+            copy: "Masukkan lebar atau tinggi 1 hingga 16.384 px, putar ke lanskap, atur bingkai atau bilah sistem, dan zoom tanpa mengubah tata letak.",
+            spec: "1 hingga 16.384 piksel CSS · Potret & lanskap · Bingkai & bilah sistem",
+            image: "/feature-viewport.png",
+            alt: "Panel Viewport settings Saku terbuka di samping pratinjau kustom 360 kali 740 piksel CSS.",
+          },
+          {
+            id: "capture",
+            title: "Tangkapan layar dan video WebM lokal",
+            copy: "Ekspor bingkai perangkat, area situs, halaman penuh hingga 30 layar, atau latar berwarna, plus rekaman WebM lokal dengan penunjuk sentuh opsional.",
+            spec: "PNG · WebP · JPEG · WebM · Tanpa unggahan",
+            image: "/feature-capture.png",
+            alt: "Panel Screenshot dan Record video Saku menampilkan opsi Device, Website only, Full page, Backdrop, kualitas video, penunjuk sentuh, dan mikrofon.",
+          },
+        ],
+      },
+      architecture: {
+        heading: "Semua tetap berjalan di browser Anda.",
+        lead: "Saku berjalan sepenuhnya secara lokal di Chrome desktop dengan tiga izin minimal dan tanpa server eksternal.",
+        permissionsLabel: "Izin manifest Chrome",
+        privacyLink: "Lihat rincian privasi dan izin",
+        items: [
+          {
+            id: "localhost",
+            kubi: "phone",
+            title: "Localhost dan tab aktif",
+            copy: "Uji server pengembangan Next.js, Vite, dan hot reload lokal maupun halaman HTTP(S) biasa.",
+          },
+          {
+            id: "private",
+            kubi: "blocked",
+            title: "Tanpa akun, analitik, atau unggahan",
+            copy: "Tanpa login, tanpa telemetri, dan tidak ada isi halaman yang keluar dari browser Anda.",
+          },
+          {
+            id: "storage",
+            kubi: "saved",
+            title: "Preferensi tersimpan lokal di Chrome",
+            copy: "Perangkat aktif, ukuran kustom, zoom, dan visibilitas bingkai disimpan lokal tanpa mencatat riwayat URL.",
+          },
+          {
+            id: "memory",
+            kubi: "recording",
+            title: "Tangkapan di memori sampai diekspor",
+            copy: "Tangkapan layar dan rekaman WebM tetap di memori browser sampai Anda mengunduh, menyalin, atau keluar.",
+          },
+        ],
+      },
+      faq: {
+        heading: "Sebelum memasang",
+        lead: "Jawaban jujur soal dukungan localhost, batas emulasi, dan tangkapan lokal.",
+        privacyLink: "Privasi dan izin",
+        items: [
+          {
+            question: "Apakah Saku bisa dipakai di localhost?",
+            answer:
+              "Bisa. Buka server pengembangan Next.js, Vite, atau server lokal lainnya di Chrome desktop lalu klik Saku. Hot reload tetap berjalan selama halaman mengizinkan tampilan frame.",
+          },
+          {
+            question: "Apakah Saku menjalankan Safari seluler atau OS Android?",
+            answer:
+              "Tidak. Saku merender situs Anda di Chrome desktop pada ukuran viewport CSS yang dipilih. Bingkai perangkat dan bilah browser hanya panduan visual, dan Saku melengkapi Chrome DevTools, bukan menggantikan pengujian di perangkat fisik.",
+          },
+          {
+            question: "Mengapa sebagian situs gagal terbuka di pratinjau?",
+            answer:
+              "Sebagian situs mengirim header yang memblokir penyematan iframe, Chrome membatasi ekstensi pada halaman internal chrome://, dan pengalihan ke domain lain dapat memutus pratinjau. Buka alamat tujuannya langsung atau uji di tab biasa.",
+          },
+          {
+            question: "Ke mana tangkapan layar dan rekaman saya disimpan?",
+            answer:
+              "Tidak dikirim ke mana pun kecuali Anda menyimpannya. Saku menyimpan tangkapan di memori browser sampai Anda mengunduh, menyalin, atau keluar. Perekaman video memerlukan Chrome desktop dengan dukungan region capture di HTTPS atau localhost, dan mikrofon selalu mati secara bawaan.",
+          },
+          {
+            question: "Mengapa Saku gratis, dan bagaimana cara memasangnya?",
+            answer:
+              "Fitur simulator inti dan seluruh preset perangkat gratis serta open-source tanpa akun atau langganan. Selama ekstensi belum tersedia di Chrome Web Store, Anda bisa membangunnya dari GitHub dan memuatnya sebagai unpacked extension di Chrome.",
+          },
+        ],
+      },
+      closing: {
+        heading: "Uji Saku di proyek berikutnya.",
+        leadPrefix: "Perangkat favorit belum tersedia atau menemukan bug tata letak?",
+        linkLabel: "Buka issue di GitHub.",
+      },
+    },
+    commands: {
+      terminalLabel: "Terminal",
+      regionAria: "Perintah instalasi",
+      copy: "Salin",
+      copied: "Tersalin",
+      copyAria: "Salin perintah",
+      copiedAria: "Tersalin ke papan klip",
+      manualFallback: "Pilih perintah di bawah ini untuk menyalinnya secara manual.",
+    },
+    notFound: {
+      heading: "Halaman tidak ditemukan",
+      copy: "Kubi sudah memeriksa semua ukuran layar, tetapi tidak ada halaman di alamat ini. Tautan mungkin sudah dipindahkan atau alamatnya salah ketik.",
+      backHome: "Kembali ke Saku",
+      readDocs: "Baca panduan",
+      hintPrefix: "Mencari langkah pemasangan?",
+      hintInstall: "Pasang Saku secara lokal",
+      hintOr: "atau",
+      hintReport: "laporkan tautan rusak di GitHub",
+    },
+  },
+};
