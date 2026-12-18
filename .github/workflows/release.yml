@@ -1,0 +1,141 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (for example, v0.1.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+
+env:
+  HUSKY: '0'
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - name: Validate release tag
+        id: tag
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo 'Expected a stable release tag such as v0.1.0.' >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      # A manually selected tag can predate this workflow and its scripts.
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: automation
+          persist-credentials: false
+
+      - name: Checkout tagged source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: '12.10.1'
+
+      - name: Check release commit and prepare notes
+        working-directory: source
+        shell: bash
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$TAG^{commit}")"
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          mkdir "$RUNNER_TEMP/saku-release"
+          node ../automation/scripts/extract-release-notes.mjs "$TAG" > "$RUNNER_TEMP/saku-release/release-notes.md"
+
+      - name: Check and package the extension
+        working-directory: source
+        shell: bash
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir apps/extension lint
+          pnpm --dir apps/extension compile
+          pnpm --dir apps/extension test
+          pnpm --dir apps/extension zip -b chrome
+
+          shopt -s nullglob
+          packages=(apps/extension/.output/*-"${TAG#v}"-chrome.zip)
+          if (( ${#packages[@]} != 1 )); then
+            echo 'Expected exactly one Chrome extension ZIP.' >&2
+            exit 1
+          fi
+          manifest_version=$(unzip -p "${packages[0]}" manifest.json | node -p "JSON.parse(require('node:fs').readFileSync(0, 'utf8')).version")
+          test "$manifest_version" = "${TAG#v}"
+          cp "${packages[0]}" "$RUNNER_TEMP/saku-release/saku-$TAG-chrome.zip"
+
+      - name: Save validated release files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: saku-release
+          path: ${{ runner.temp }}/saku-release/
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated release files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: saku-release
+          path: ${{ runner.temp }}/saku-release
+
+      - name: Publish or complete GitHub Release
+        working-directory: ${{ runner.temp }}/saku-release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.package.outputs.tag }}
+        run: |
+          asset="saku-$TAG-chrome.zip"
+          if assets=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'); then
+            if grep -Fxq "$asset" <<< "$assets"; then
+              mkdir existing
+              gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir existing
+              if ! cmp -s "$asset" "existing/$asset"; then
+                echo 'The existing Chrome ZIP differs from this build and was not replaced.' >&2
+                exit 1
+              fi
+            else
+              gh release upload "$TAG" "$asset" --repo "$GITHUB_REPOSITORY"
+            fi
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "Saku $TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" "$asset" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Saku $TAG" --notes-file release-notes.md
+          fi
