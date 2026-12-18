@@ -28,6 +28,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: white; overflow: hidden; overscroll-behavior: contain; }
+dialog[data-layout=page] { z-index: 2147483647; }
 * { box-sizing: border-box; }
 button, input { font: inherit; color: inherit; background: none; border: none; }
 button {
@@ -232,7 +233,7 @@ iframe { display: block; border: 0; color-scheme: normal; }
 @media (max-height: 480px) {
   .empty .kubi, .export-actions .kubi { display: none; }
 }
-.notice button { padding: 10px 16px; }
+.notice button { padding: 10px 16px; max-width: 100%; white-space: normal; }
 .notice button svg { width: 16px; height: 16px; }
 
 aside {

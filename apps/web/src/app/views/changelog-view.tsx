@@ -22,7 +22,7 @@ export function ChangelogView({ locale }: { locale: Locale }) {
           </header>
 
           <div className="wrap changelog-timeline">
-            {c.releases.map((release) => (
+            {c.releases.map((release, index) => (
               <article
                 key={release.version}
                 id={release.version}
@@ -33,23 +33,29 @@ export function ChangelogView({ locale }: { locale: Locale }) {
                     <h2 className="release-version">{release.version}</h2>
                     <span className="release-tag">{release.tag}</span>
                   </div>
-                  <time className="release-date" dateTime={release.date}>
-                    {release.dateLabel}
-                  </time>
+                  {release.published && (
+                    <time className="release-date" dateTime={release.published.date}>
+                      {release.published.label}
+                    </time>
+                  )}
                 </header>
 
                 <div className="release-content">
                   <p className="release-summary">{release.summary}</p>
 
-                  <ReleaseVideo
-                    locale={locale}
-                    mp4="/saku-demo.mp4"
-                    webm="/saku-demo.webm"
-                    poster={release.image}
-                    ariaLabel={t.home.demo.videoAria}
-                    posterAlt={release.imageAlt}
-                    caption={release.imageCaption}
-                  />
+                  {release.demo && (
+                    <ReleaseVideo
+                      locale={locale}
+                      version={release.version}
+                      mp4={release.demo.mp4}
+                      webm={release.demo.webm}
+                      poster={release.demo.poster}
+                      ariaLabel={release.demo.ariaLabel}
+                      posterAlt={release.demo.alt}
+                      caption={release.demo.caption}
+                      lazy={index > 0}
+                    />
+                  )}
 
                   <div className="release-chapters">
                     {release.sections.map((section) => (

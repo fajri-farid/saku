@@ -7,22 +7,26 @@ import { copy, type Locale } from "./i18n";
 
 export interface ReleaseVideoProps {
   locale: Locale;
+  version: string;
   mp4: string;
   webm: string;
   poster: string;
   ariaLabel: string;
   posterAlt: string;
   caption: string;
+  lazy?: boolean;
 }
 
 export function ReleaseVideo({
   locale,
+  version,
   mp4,
   webm,
   poster,
   ariaLabel,
   posterAlt,
   caption,
+  lazy = false,
 }: ReleaseVideoProps) {
   const demoCopy = copy[locale].home.demo;
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -33,6 +37,11 @@ export function ReleaseVideo({
 
   const [playing, setPlaying] = useState(false);
   const [mediaError, setMediaError] = useState(false);
+
+  const playAria = `${demoCopy.playAria} (${version})`;
+  const pauseAria = `${demoCopy.pauseAria} (${version})`;
+  const replayAria = `${demoCopy.replayLabel} (${version})`;
+  const lazyAttr = lazy ? ({ loading: "lazy" } as Record<string, string>) : undefined;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -137,6 +146,7 @@ export function ReleaseVideo({
               preload="metadata"
               aria-label={ariaLabel}
               aria-describedby={captionId}
+              {...lazyAttr}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
               onError={() => setMediaError(true)}
@@ -157,7 +167,7 @@ export function ReleaseVideo({
               type="button"
               className="demo-control-btn"
               disabled={mediaError}
-              aria-label={playing ? demoCopy.pauseAria : demoCopy.playAria}
+              aria-label={playing ? pauseAria : playAria}
               onClick={togglePlayback}
             >
               {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
@@ -167,7 +177,7 @@ export function ReleaseVideo({
               type="button"
               className="demo-icon-btn"
               disabled={mediaError}
-              aria-label={demoCopy.replayLabel}
+              aria-label={replayAria}
               onClick={replay}
             >
               <RotateCcw aria-hidden="true" />

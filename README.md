@@ -129,7 +129,7 @@ Saku runs completely locally in your browser. There are no accounts, no analytic
 | `storage` | Remembers your last device, custom size, zoom, and frame settings locally (never stores browsing history) |
 
 - Saku previews your site inside desktop Chrome, so device frames and browser bars are visual guides rather than real iOS or Android hardware.
-- Some websites disallow embedded previews, and Chrome blocks extensions on internal `chrome://` pages.
+- When a site blocks embedded previews, Saku fits the active page directly inside the device frame and restores it on exit. Chrome restricts extensions on internal `chrome://` pages.
 - The preview shares your active tab's login session, and the optional microphone for video recording always starts off.
 
 For full technical compatibility, capture limits, and keyboard behavior, see [apps/extension/README.md](apps/extension/README.md).

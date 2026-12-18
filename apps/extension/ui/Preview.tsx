@@ -1,17 +1,25 @@
-import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react';
+import { LivePreview, type LiveControls } from './LivePreview';
+import { liveSize } from '../lib/liveInput';
 import { RefreshCw } from 'lucide-react';
 import { Kubi } from './Kubi';
+import { PageLayout } from './PageLayout';
 
 interface Props {
+  controls: (value: LiveControls | null) => void;
   onFrame: (element: HTMLIFrameElement | null) => void;
   safeSide: number;
   width: number;
   height: number;
+  busy: boolean;
   exit: () => void;
   reload: () => void;
 }
 
-export function Preview({ width, height, exit, reload, onFrame, safeSide }: Props) {
+export function Preview({ width, height, busy, exit, reload, onFrame, safeSide, controls }: Props) {
+  const [live, setLive] = useState<'off' | 'on' | 'failed'>('off');
+  const [layout, setLayout] = useState(false);
+  const failed = useCallback(() => setLive('failed'), []);
   const [state, setState] = useState<'loading' | 'ready' | 'unavailable' | 'slow'>('loading');
   const [page, setPage] = useState<Document | null>(null);
   const [url] = useState(() => location.href);
@@ -61,6 +69,11 @@ export function Preview({ width, height, exit, reload, onFrame, safeSide }: Prop
     // Cross-origin navigation and Chrome's blocked-frame document are both opaque.
     const doc = event.currentTarget.contentDocument;
     if (!doc || doc.URL === 'about:blank') {
+      if (state === 'loading' && import.meta.env.MODE !== 'lab' && document.body &&
+          location.href === url && document.body instanceof HTMLBodyElement) {
+        setLayout(true);
+        return;
+      }
       setPage(null);
       setState('unavailable');
       return;
@@ -81,19 +94,33 @@ export function Preview({ width, height, exit, reload, onFrame, safeSide }: Prop
     setState('ready');
   }
 
+  if (layout) {
+    return <PageLayout width={width} height={height} />;
+  }
+  if (import.meta.env.MODE === 'lab' && live === 'on') {
+    return <LivePreview width={width} height={height} failed={failed} controls={controls} />;
+  }
   return <>
-    <iframe title="Website preview" width={width} height={height} ref={onFrame} src={url}
-      onLoad={loaded} sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads" />
+    {live !== 'failed' && <iframe title="Website preview" width={width} height={height} ref={onFrame} src={url}
+      onLoad={loaded} sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads" />}
     <span ref={pointer} className="touch-ring" hidden aria-hidden="true" />
     {state !== 'ready' && <div className="notice" data-state={state}>
       <Kubi pose={state === 'loading' ? 'loading' : state === 'slow' ? 'waiting' : 'blocked'} />
       {state === 'loading' ? <p role="status">Loading preview…</p> :
         <>
-          <strong role="alert">{state === 'slow' ? 'Still loading' : 'Preview unavailable'}</strong>
+          <strong role="status">{state === 'slow' ? 'Still loading' : 'Preview unavailable'}</strong>
           <p>{state === 'slow' ? 'The site is taking longer than expected.' :
             'The site may block embedding or have opened a different origin.'}</p>
-          <button onClick={reload}><RefreshCw />Try again</button>
-          <button onClick={exit}>Return to tab</button>
+          {import.meta.env.MODE === 'lab' && <>
+            {live === 'failed' && <p role="alert">Live preview ended. Try again or return to the tab.</p>}
+            {liveSize({ width, height }) && <>
+              <p>Saku uses Chrome’s debugger on a temporary tab to show this site here. Avoid sensitive input.</p>
+              <button type="button" disabled={busy}
+                onClick={event => { if (event.isTrusted) setLive('on'); }}>Start live preview</button>
+            </>}
+          </>}
+          <button type="button" onClick={reload}><RefreshCw />Try again</button>
+          <button type="button" onClick={exit}>Return to tab</button>
         </>}
     </div>}
   </>;

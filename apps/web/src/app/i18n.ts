@@ -60,13 +60,17 @@ export interface ReleaseSectionCopy {
 
 export interface ReleaseNoteCopy {
   version: string;
-  date: string;
-  dateLabel: string;
+  published?: { date: string; label: string };
   tag: string;
   summary: string;
-  image: string;
-  imageAlt: string;
-  imageCaption: string;
+  demo?: {
+    mp4: string;
+    webm: string;
+    poster: string;
+    ariaLabel: string;
+    alt: string;
+    caption: string;
+  };
   sections: ReadonlyArray<ReleaseSectionCopy>;
   notesTitle: string;
   notes: ReadonlyArray<string>;
@@ -456,16 +460,59 @@ export const copy: Record<Locale, SiteCopy> = {
       readDocs: "Read the usage guide.",
       releases: [
         {
+          version: "v0.2.0",
+          tag: "Unreleased",
+          summary:
+            "Previously, sites that block embedded previews stopped at the Preview unavailable screen. Saku now opens those pages directly inside the device frame with no extra permissions.",
+          demo: {
+            mp4: "/saku-v020-demo.mp4",
+            webm: "/saku-v020-demo.webm",
+            poster: "/v020-demo-poster.png",
+            ariaLabel:
+              "Walkthrough of Saku v0.2.0 comparing a blocked site that previously stopped at Preview unavailable with the same page now opening, scrolling, and responding inside an iPhone 17 Pro frame.",
+            alt: "Saku v0.2.0 displaying a previously blocked page directly inside an iPhone 17 Pro frame with simulator controls on the right.",
+            caption:
+              "Before: Preview unavailable on blocked sites. After in v0.2.0: the same page opens directly inside the device frame.",
+          },
+          sections: [
+            {
+              id: "problem-solved",
+              title: "What this fixes",
+              items: [
+                "Pages that block embedded frames no longer hit a dead end when you open Saku from the active tab.",
+                "Saku adapts readable CSS media queries and viewport units to fit the selected device size, then restores your page cleanly when you exit.",
+              ],
+            },
+            {
+              id: "preview",
+              title: "Stay in the frame",
+              items: [
+                "Scroll, click, and inspect responsive layouts on previously blocked sites without leaving the device frame.",
+                "Works with the same three minimal Chrome permissions (activeTab, scripting, and storage).",
+              ],
+            },
+          ],
+          notesTitle: "Good to know",
+          notes: [
+            "On sites that block framing, interactions happen on the active tab and navigating away closes the simulator.",
+            "Full-page screenshot is unavailable on sites loaded directly from the active tab. Use Device, Website only, or Backdrop instead.",
+          ],
+        },
+        {
           version: "v0.1.0",
-          date: "2026-12-18",
-          dateLabel: "December 18, 2026",
+          published: { date: "2026-12-18", label: "December 18, 2026" },
           tag: "First release",
           summary:
             "Preview websites and local projects in your current Chrome tab. Choose from 40 phone and tablet presets or enter a custom size. Save screenshots and recordings as you test.",
-          image: "/demo-poster.png",
-          imageAlt:
-            "A website in a phone frame, with Saku’s preview controls on the right.",
-          imageCaption: "Saku’s preview and capture controls in desktop Chrome.",
+          demo: {
+            mp4: "/saku-demo.mp4",
+            webm: "/saku-demo.webm",
+            poster: "/demo-poster.png",
+            ariaLabel:
+              "Walkthrough of Saku v0.1.0 opening on a live page in desktop Chrome, switching from iPhone 17 Pro to iPad mini, rotating to landscape, applying a custom 360 by 740 CSS pixel viewport, and opening local screenshot and video capture controls.",
+            alt: "A website in a phone frame, with Saku’s preview controls on the right.",
+            caption: "Saku’s preview and capture controls in desktop Chrome.",
+          },
           sections: [
             {
               id: "preview",
@@ -766,16 +813,59 @@ export const copy: Record<Locale, SiteCopy> = {
       readDocs: "Baca panduan penggunaan.",
       releases: [
         {
+          version: "v0.2.0",
+          tag: "Belum dirilis",
+          summary:
+            "Sebelumnya, situs yang memblokir pratinjau tersemat berhenti di layar Preview unavailable. Kini Saku membuka halaman tersebut langsung di dalam bingkai perangkat tanpa izin tambahan.",
+          demo: {
+            mp4: "/saku-v020-demo.mp4",
+            webm: "/saku-v020-demo.webm",
+            poster: "/v020-demo-poster.png",
+            ariaLabel:
+              "Demo Saku v0.2.0 yang membandingkan situs terblokir yang sebelumnya berhenti di layar Preview unavailable dengan halaman yang sama kini terbuka, bisa digulir, dan merespons langsung di dalam bingkai iPhone 17 Pro.",
+            alt: "Saku v0.2.0 menampilkan situs yang sebelumnya terblokir langsung di dalam bingkai iPhone 17 Pro dengan kontrol simulator di sisi kanan.",
+            caption:
+              "Sebelumnya: Preview unavailable pada situs yang menolak bingkai. Sesudah di v0.2.0: halaman langsung terbuka di dalam bingkai perangkat.",
+          },
+          sections: [
+            {
+              id: "problem-solved",
+              title: "Masalah yang diselesaikan",
+              items: [
+                "Halaman yang memblokir tampilan frame tidak lagi mentok tanpa jalan keluar saat Saku dibuka dari tab aktif.",
+                "Saku menyesuaikan media query CSS dan satuan viewport yang terbaca agar pas dengan ukuran perangkat, lalu mengembalikannya seperti semula saat keluar.",
+              ],
+            },
+            {
+              id: "preview",
+              title: "Tetap di dalam bingkai",
+              items: [
+                "Gulir, klik, dan periksa tata letak responsif pada situs yang sebelumnya terblokir tanpa meninggalkan bingkai perangkat.",
+                "Tetap berjalan dengan tiga izin Chrome minimal yang sama (activeTab, scripting, dan storage).",
+              ],
+            },
+          ],
+          notesTitle: "Perlu diketahui",
+          notes: [
+            "Pada situs yang memblokir penyematan frame, interaksi berlaku di tab aktif dan berpindah halaman akan menutup simulator.",
+            "Tangkapan layar Full page tidak tersedia pada situs yang dimuat langsung dari tab aktif. Gunakan mode Device, Website only, atau Backdrop.",
+          ],
+        },
+        {
           version: "v0.1.0",
-          date: "2026-12-18",
-          dateLabel: "18 Desember 2026",
+          published: { date: "2026-12-18", label: "18 Desember 2026" },
           tag: "Rilis pertama",
           summary:
             "Cek tampilan situs dan proyek lokal langsung dari tab Chrome. Pilih dari 40 preset ponsel dan tablet atau masukkan ukuran sendiri. Simpan tangkapan layar dan rekaman saat menguji.",
-          image: "/demo-poster.png",
-          imageAlt:
-            "Situs web di dalam bingkai ponsel dengan kontrol pratinjau Saku di sisi kanan.",
-          imageCaption: "Kontrol pratinjau dan rekaman Saku di Chrome desktop.",
+          demo: {
+            mp4: "/saku-demo.mp4",
+            webm: "/saku-demo.webm",
+            poster: "/demo-poster.png",
+            ariaLabel:
+              "Rekaman Saku v0.1.0 dibuka pada halaman aktif di Chrome desktop, beralih dari iPhone 17 Pro ke iPad mini, memutar ke lanskap, menerapkan viewport kustom 360 kali 740 piksel CSS, serta membuka panel tangkapan layar dan rekaman video lokal.",
+            alt: "Situs web di dalam bingkai ponsel dengan kontrol pratinjau Saku di sisi kanan.",
+            caption: "Kontrol pratinjau dan rekaman Saku di Chrome desktop.",
+          },
           sections: [
             {
               id: "preview",

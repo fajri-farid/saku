@@ -1,12 +1,16 @@
+import { registerLivePreview } from '../lib/liveSession';
+
 export default defineBackground(() => {
+  if (import.meta.env.MODE === 'lab') registerLivePreview();
   browser.runtime.onMessage.addListener((message, sender, respond) => {
     const tab = sender.tab;
+    const url = sender.url;
     if (message !== 'saku:visible-preview' || sender.id !== browser.runtime.id ||
-        sender.frameId !== 0 || !tab?.id || !sender.url?.match(/^https?:\/\//)) return;
+        sender.frameId !== 0 || !tab?.id || !url?.match(/^https?:\/\//)) return;
 
     const visible = async () => {
       const [active] = await browser.tabs.query({ windowId: tab.windowId, active: true });
-      return !!active && active.id === tab.id && active.url === sender.url;
+      return !!active && active.id === tab.id && active.url === url;
     };
     void (async () => {
       if (!await visible()) return null;
@@ -26,7 +30,7 @@ export default defineBackground(() => {
         files: ['/simulator.js'],
       });
       await browser.action.setBadgeText({ tabId, text: '' });
-      await browser.action.setTitle({ tabId, title: 'Toggle Saku' });
+      await browser.action.setTitle({ tabId, title: browser.runtime.getManifest().name });
     } catch {
       // Chrome may have closed the tab or restricted access to this page.
       await Promise.allSettled([
