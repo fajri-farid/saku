@@ -34,6 +34,7 @@ export function PageShell({
           </div>
           <nav aria-label={t.common.footerNavAria}>
             <Link href={localePath(locale, "/docs")}>{t.common.nav.docs}</Link>
+            <Link href={localePath(locale, "/changelog")}>{t.common.nav.changelog}</Link>
             <Link href={localePath(locale, "/privacy")}>{t.common.nav.privacy}</Link>
             <a href={repository + "/issues"} target="_blank" rel="noopener noreferrer">
               {t.common.nav.reportIssue}

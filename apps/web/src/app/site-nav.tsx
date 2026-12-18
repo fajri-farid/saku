@@ -14,12 +14,16 @@ function getNavLinks(locale: Locale) {
     { href: localePath(locale, "/#demo"), base: "/#demo", label: t.common.nav.demo },
     { href: localePath(locale, "/#features"), base: "/#features", label: t.common.nav.features },
     { href: localePath(locale, "/docs"), base: "/docs", label: t.common.nav.docs },
+    { href: localePath(locale, "/changelog"), base: "/changelog", label: t.common.nav.changelog },
     { href: localePath(locale, "/#faq"), base: "/#faq", label: t.common.nav.faq },
   ];
 }
 
 function isCurrentRoute(basePath: string, base: string) {
-  return base === "/docs" && (basePath === "/docs" || basePath.startsWith("/docs/"));
+  if (base === "/docs") {
+    return basePath === "/docs" || basePath.startsWith("/docs/");
+  }
+  return base === "/changelog" && basePath === "/changelog";
 }
 
 export function DesktopNav({ locale }: { locale: Locale }) {

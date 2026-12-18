@@ -23,7 +23,7 @@ export function stripLocale(pathname: string): string {
 
 export function switchLocalePath(pathname: string, target: Locale): string {
   const base = stripLocale(pathname);
-  const knownRoutes = new Set(["/", "/docs", "/docs/installation", "/privacy"]);
+  const knownRoutes = new Set(["/", "/docs", "/docs/installation", "/changelog", "/privacy"]);
   if (!knownRoutes.has(base)) {
     return localePath(target, "/");
   }
@@ -52,6 +52,26 @@ export interface LocalGuaranteeCopy {
   copy: string;
 }
 
+export interface ReleaseSectionCopy {
+  id: string;
+  title: string;
+  items: ReadonlyArray<string>;
+}
+
+export interface ReleaseNoteCopy {
+  version: string;
+  date: string;
+  dateLabel: string;
+  tag: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  imageCaption: string;
+  sections: ReadonlyArray<ReleaseSectionCopy>;
+  notesTitle: string;
+  notes: ReadonlyArray<string>;
+}
+
 export interface SiteCopy {
   meta: {
     homeTitle: string;
@@ -61,6 +81,8 @@ export interface SiteCopy {
     docsDescription: string;
     installTitle: string;
     installDescription: string;
+    changelogTitle: string;
+    changelogDescription: string;
     privacyTitle: string;
     privacyDescription: string;
     notFoundTitle: string;
@@ -83,6 +105,7 @@ export interface SiteCopy {
       features: string;
       docs: string;
       faq: string;
+      changelog: string;
       privacy: string;
       reportIssue: string;
       github: string;
@@ -162,6 +185,12 @@ export interface SiteCopy {
       linkLabel: string;
     };
   };
+  changelog: {
+    heading: string;
+    tryHeading: string;
+    readDocs: string;
+    releases: ReadonlyArray<ReleaseNoteCopy>;
+  };
   commands: {
     terminalLabel: string;
     regionAria: string;
@@ -196,6 +225,8 @@ export const copy: Record<Locale, SiteCopy> = {
       installTitle: "Install Saku in Chrome from source",
       installDescription:
         "Build Saku from source and load the unpacked extension in desktop Chrome.",
+      changelogTitle: "Changelog · Saku",
+      changelogDescription: "See what’s new in Saku, the responsive preview extension for desktop Chrome.",
       privacyTitle: "Privacy and Chrome permissions · Saku",
       privacyDescription:
         "Understand how Saku uses Chrome permissions, local preferences, tab capture and optional microphone access.",
@@ -219,6 +250,7 @@ export const copy: Record<Locale, SiteCopy> = {
         features: "Features",
         docs: "Docs",
         faq: "FAQ",
+        changelog: "Changelog",
         privacy: "Privacy",
         reportIssue: "Report an issue",
         github: "GitHub",
@@ -416,6 +448,59 @@ export const copy: Record<Locale, SiteCopy> = {
         linkLabel: "Open an issue on GitHub.",
       },
     },
+    changelog: {
+      heading: "What’s new in Saku",
+      tryHeading: "Try Saku on your own site",
+      readDocs: "Read the usage guide",
+      releases: [
+        {
+          version: "v0.1.0",
+          date: "2026-12-18",
+          dateLabel: "December 18, 2026",
+          tag: "First release",
+          summary:
+            "Preview websites and local projects in your current Chrome tab. Choose from 40 phone and tablet presets or enter a custom size. Save screenshots and recordings as you test.",
+          image: "/demo-poster.png",
+          imageAlt:
+            "A website in a phone frame, with Saku’s preview controls on the right.",
+          imageCaption: "Saku’s preview and capture controls in desktop Chrome.",
+          sections: [
+            {
+              id: "preview",
+              title: "Keep your place in Chrome",
+              items: [
+                "Open Saku from the Chrome toolbar. Your original page stays open underneath, along with anything you’ve typed into a form.",
+                "Reload the preview, go back or forward, or copy the preview link from the side controls.",
+                "Press Esc or choose Exit simulator to return to the original page.",
+              ],
+            },
+            {
+              id: "devices",
+              title: "Test different screen sizes",
+              items: [
+                "Search 34 phone and 6 tablet presets by model, brand, or screen size. You can also enter a custom width and height.",
+                "Switch between portrait and landscape. Zoom in for a closer look or use Fit to window to see the whole device. Zoom keeps the page layout the same.",
+                "Hide the device frame or browser bars to focus on the page.",
+              ],
+            },
+            {
+              id: "capture",
+              title: "Save what you see",
+              items: [
+                "Save or copy a screenshot of the device, the site alone, or the full page. Full-page screenshots cover up to 30 screens.",
+                "Record up to five minutes of video. You can show a touch pointer or add a countdown. The microphone starts off.",
+              ],
+            },
+          ],
+          notesTitle: "Good to know",
+          notes: [
+            "Saku remembers your device, custom size, zoom, and frame settings in Chrome. Screenshots and recordings stay on your computer.",
+            "Use Saku in desktop Chrome to check layout. For iOS or Android behavior, test on the device itself.",
+            "Some sites block previews. Chrome also blocks extensions on built-in pages such as Settings.",
+          ],
+        },
+      ],
+    },
     commands: {
       terminalLabel: "Terminal",
       regionAria: "Installation commands",
@@ -448,6 +533,9 @@ export const copy: Record<Locale, SiteCopy> = {
       installTitle: "Pasang Saku di Chrome dari kode sumber",
       installDescription:
         "Bangun Saku dari kode sumber dan muat ekstensi secara lokal di Chrome desktop.",
+      changelogTitle: "Catatan rilis · Saku",
+      changelogDescription:
+        "Lihat yang baru di Saku, ekstensi Chrome desktop untuk mengecek tampilan responsif.",
       privacyTitle: "Privasi dan izin Chrome · Saku",
       privacyDescription:
         "Pelajari cara Saku menggunakan izin Chrome, preferensi lokal, tangkapan tab, dan akses mikrofon opsional.",
@@ -471,6 +559,7 @@ export const copy: Record<Locale, SiteCopy> = {
         features: "Fitur",
         docs: "Panduan",
         faq: "FAQ",
+        changelog: "Catatan rilis",
         privacy: "Privasi",
         reportIssue: "Laporkan masalah",
         github: "GitHub",
@@ -667,6 +756,59 @@ export const copy: Record<Locale, SiteCopy> = {
         leadPrefix: "Perangkat favorit belum tersedia atau menemukan bug tata letak?",
         linkLabel: "Buka issue di GitHub.",
       },
+    },
+    changelog: {
+      heading: "Yang baru di Saku",
+      tryHeading: "Coba Saku di situs Anda",
+      readDocs: "Baca panduan penggunaan",
+      releases: [
+        {
+          version: "v0.1.0",
+          date: "2026-12-18",
+          dateLabel: "18 Desember 2026",
+          tag: "Rilis pertama",
+          summary:
+            "Cek tampilan situs dan proyek lokal langsung dari tab Chrome. Pilih dari 40 preset ponsel dan tablet atau masukkan ukuran sendiri. Simpan tangkapan layar dan rekaman saat menguji.",
+          image: "/demo-poster.png",
+          imageAlt:
+            "Situs web di dalam bingkai ponsel dengan kontrol pratinjau Saku di sisi kanan.",
+          imageCaption: "Kontrol pratinjau dan rekaman Saku di Chrome desktop.",
+          sections: [
+            {
+              id: "preview",
+              title: "Tetap di tab yang sama",
+              items: [
+                "Buka Saku dari toolbar Chrome. Halaman asli tetap terbuka, termasuk isian formulir yang belum dikirim.",
+                "Muat ulang pratinjau, kembali atau maju ke halaman lain, atau salin tautannya dari kontrol di samping.",
+                "Tekan Esc atau pilih Exit simulator untuk kembali ke halaman asli.",
+              ],
+            },
+            {
+              id: "devices",
+              title: "Uji berbagai ukuran layar",
+              items: [
+                "Cari preset 34 ponsel dan 6 tablet berdasarkan model, merek, atau ukuran layar. Anda juga bisa memasukkan lebar dan tinggi sendiri.",
+                "Beralih antara potret dan lanskap. Perbesar pratinjau untuk melihat detail atau pilih Fit to window agar seluruh perangkat terlihat. Zoom tidak mengubah tata letak halaman.",
+                "Sembunyikan bingkai perangkat atau bilah browser agar fokus pada halaman.",
+              ],
+            },
+            {
+              id: "capture",
+              title: "Simpan hasil pratinjau",
+              items: [
+                "Simpan atau salin tangkapan layar perangkat, area situs saja, atau seluruh halaman. Tangkapan halaman penuh mencakup hingga 30 layar.",
+                "Rekam video hingga lima menit. Anda bisa menampilkan penunjuk sentuh atau menambahkan hitung mundur. Mikrofon hanya aktif jika Anda menyalakannya.",
+              ],
+            },
+          ],
+          notesTitle: "Perlu diketahui",
+          notes: [
+            "Saku mengingat perangkat, ukuran, zoom, dan pengaturan bingkai di Chrome. Tangkapan layar dan rekaman tetap tersimpan di komputer Anda.",
+            "Gunakan Saku di Chrome desktop untuk mengecek tata letak. Untuk menguji perilaku di iOS atau Android, gunakan perangkatnya langsung.",
+            "Beberapa situs memblokir pratinjau. Chrome juga membatasi ekstensi di halaman bawaannya, seperti Pengaturan.",
+          ],
+        },
+      ],
     },
     commands: {
       terminalLabel: "Terminal",

@@ -39,6 +39,7 @@ function StaticDesktopNav({ locale }: { locale: Locale }) {
         <li><Link href={localePath(locale, "/#demo")}>{t.common.nav.demo}</Link></li>
         <li><Link href={localePath(locale, "/#features")}>{t.common.nav.features}</Link></li>
         <li><Link href={localePath(locale, "/docs")}>{t.common.nav.docs}</Link></li>
+        <li><Link href={localePath(locale, "/changelog")}>{t.common.nav.changelog}</Link></li>
         <li><Link href={localePath(locale, "/#faq")}>{t.common.nav.faq}</Link></li>
       </ul>
     </nav>

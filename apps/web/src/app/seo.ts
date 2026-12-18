@@ -6,6 +6,7 @@ export const paths = {
   home: "/",
   docs: "/docs",
   install: "/docs/installation",
+  changelog: "/changelog",
   privacy: "/privacy",
 } as const;
 
