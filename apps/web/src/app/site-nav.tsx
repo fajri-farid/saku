@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { copy, localePath, stripLocale, type Locale } from "./i18n";
 
-const WIDE_QUERY = "(min-width: 860px)";
+const WIDE_QUERY = "(min-width: 53.75em)";
 
 function getNavLinks(locale: Locale) {
   const t = copy[locale];

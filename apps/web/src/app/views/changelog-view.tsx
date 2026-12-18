@@ -81,18 +81,19 @@ export function ChangelogView({ locale }: { locale: Locale }) {
           </div>
 
           <div className="wrap changelog-cta-wrap">
-            <div className="changelog-cta">
-              <h2>{c.tryHeading}</h2>
-              <div className="changelog-cta-actions">
-                <InstallLink locale={locale} />
-                <Link
-                  href={localePath(locale, "/docs")}
-                  className="button secondary"
-                >
-                  {c.readDocs}
-                </Link>
+            <section className="closing" aria-labelledby="changelog-try-heading">
+              <div className="closing-mascot" aria-hidden="true">
+                <Kubi name="thanks" width={155} height={155} />
               </div>
-            </div>
+              <div className="closing-copy">
+                <h2 id="changelog-try-heading">{c.tryHeading}</h2>
+                <p>
+                  {c.tryDescription}{" "}
+                  <Link href={localePath(locale, "/docs")}>{c.readDocs}</Link>
+                </p>
+              </div>
+              <InstallLink locale={locale} />
+            </section>
           </div>
         </div>
       </KubiMotionProvider>

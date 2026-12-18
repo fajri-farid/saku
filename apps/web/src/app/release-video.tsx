@@ -39,6 +39,12 @@ export function ReleaseVideo({
     const frame = frameRef.current;
     if (!video || !frame) return;
 
+    // The browser can exhaust the sources before React attaches the error handlers.
+    const mediaCheck = requestAnimationFrame(() => {
+      if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        setMediaError(true);
+      }
+    });
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const syncMotion = (prefersReduced: boolean) => {
@@ -74,6 +80,7 @@ export function ReleaseVideo({
     observer.observe(frame);
 
     return () => {
+      cancelAnimationFrame(mediaCheck);
       observer.disconnect();
       motionQuery.removeEventListener("change", handleMotionChange);
     };
@@ -135,7 +142,7 @@ export function ReleaseVideo({
               onError={() => setMediaError(true)}
             >
               <source src={mp4} type="video/mp4" />
-              <source src={webm} type="video/webm" />
+              <source src={webm} type="video/webm" onError={() => setMediaError(true)} />
             </video>
           )}
         </div>

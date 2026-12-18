@@ -63,6 +63,12 @@ export function Demo({ locale = "en" }: { locale?: Locale }) {
     const stage = stageRef.current;
     if (!video || !stage) return;
 
+    // The browser can exhaust the sources before React attaches the error handlers.
+    const mediaCheck = requestAnimationFrame(() => {
+      if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        setMediaError(true);
+      }
+    });
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const syncMotion = (prefersReduced: boolean) => {
@@ -99,6 +105,7 @@ export function Demo({ locale = "en" }: { locale?: Locale }) {
     observer.observe(stage);
 
     return () => {
+      cancelAnimationFrame(mediaCheck);
       observer.disconnect();
       motionQuery.removeEventListener("change", handleMotionChange);
     };
@@ -173,6 +180,7 @@ export function Demo({ locale = "en" }: { locale?: Locale }) {
                   type="button"
                   className="demo-tab"
                   aria-current={active ? "step" : undefined}
+                  disabled={mediaError}
                   style={style}
                   onClick={(event) => jumpToChapter(chapter.id, event.currentTarget)}
                 >
@@ -220,7 +228,7 @@ export function Demo({ locale = "en" }: { locale?: Locale }) {
                 onError={() => setMediaError(true)}
               >
                 <source src="/saku-demo.mp4" type="video/mp4" />
-                <source src="/saku-demo.webm" type="video/webm" />
+                <source src="/saku-demo.webm" type="video/webm" onError={() => setMediaError(true)} />
               </video>
             )}
           </div>

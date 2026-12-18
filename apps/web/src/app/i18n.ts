@@ -188,6 +188,7 @@ export interface SiteCopy {
   changelog: {
     heading: string;
     tryHeading: string;
+    tryDescription: string;
     readDocs: string;
     releases: ReadonlyArray<ReleaseNoteCopy>;
   };
@@ -451,7 +452,8 @@ export const copy: Record<Locale, SiteCopy> = {
     changelog: {
       heading: "What’s new in Saku",
       tryHeading: "Try Saku on your own site",
-      readDocs: "Read the usage guide",
+      tryDescription: "Preview your site with a device preset or a custom size.",
+      readDocs: "Read the usage guide.",
       releases: [
         {
           version: "v0.1.0",
@@ -760,7 +762,8 @@ export const copy: Record<Locale, SiteCopy> = {
     changelog: {
       heading: "Yang baru di Saku",
       tryHeading: "Coba Saku di situs Anda",
-      readDocs: "Baca panduan penggunaan",
+      tryDescription: "Pratinjau situs Anda dengan preset perangkat atau ukuran kustom.",
+      readDocs: "Baca panduan penggunaan.",
       releases: [
         {
           version: "v0.1.0",
