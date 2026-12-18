@@ -10,6 +10,10 @@
   </h1>
 
   <p>
+    <strong><a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii">Add to Chrome</a></strong>
+  </p>
+
+  <p>
     <strong>Saku for Chrome</strong><br>
     Same-tab responsive device simulator for desktop Chrome.
   </p>

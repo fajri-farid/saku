@@ -10,6 +10,10 @@
   </h1>
 
   <p>
+    <strong><a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii">Add to Chrome</a></strong>
+  </p>
+
+  <p>
     <strong>Saku Web</strong><br>
     Bilingual landing page, walkthrough demo, installation guide, and privacy docs for Saku.
   </p>

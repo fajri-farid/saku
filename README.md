@@ -10,6 +10,10 @@
   </h1>
 
   <p>
+    <strong><a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii">Add to Chrome</a></strong>
+  </p>
+
+  <p>
     <strong>Every device in your pocket.</strong><br>
     Preview localhost and live websites across 40 phone and tablet sizes inside your current Chrome tab.<br>
     Free, open-source, and local-first.
