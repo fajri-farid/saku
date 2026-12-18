@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { copy, localePath, stripLocale, type Locale } from "./i18n";
+import { InstallLink } from "./install-link";
 
 const WIDE_QUERY = "(min-width: 53.75em)";
 
@@ -172,18 +173,11 @@ export function MobileSheetNav({ locale, repository }: { locale: Locale; reposit
               </span>
               <ArrowUpRight aria-hidden="true" />
             </a>
-            <Link
-              href={localePath(locale, "/docs/installation")}
+            <InstallLink
+              locale={locale}
               className="button sheet-cta"
               onClick={closeSheet}
-            >
-              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.9" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="4.15" />
-                <path d="M12 7.85h9.1M8.4 14.08 3.8 6.15M15.6 14.08 11 22" />
-              </svg>
-              {t.common.installLocally}
-            </Link>
+            />
           </div>
         </div>
       </dialog>

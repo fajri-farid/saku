@@ -16,7 +16,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-0.1.0-244533" alt="Version 0.1.0">
+    <img src="https://img.shields.io/badge/Version-0.1.1-244533" alt="Version 0.1.1">
     <img src="https://img.shields.io/badge/Chrome-Extension-182A25?logo=googlechrome&logoColor=C5F3AA" alt="Chrome Extension">
     <img src="https://img.shields.io/badge/Presets-40%20devices-244533" alt="40 device presets">
     <img src="https://img.shields.io/badge/Privacy-Local--first-182A25" alt="Local-first privacy">
@@ -25,7 +25,7 @@
   <p>
     <a href="#why-saku">Why Saku</a> ·
     <a href="#features">Features</a> ·
-    <a href="#install-locally">Install</a> ·
+    <a href="#install">Install</a> ·
     <a href="#privacy-and-what-to-expect">Privacy</a> ·
     <a href="#inside-this-repo">Repo</a> ·
     <a href="apps/extension/README.md">Extension guide</a> ·
@@ -95,9 +95,13 @@ Full portrait CSS dimensions from [apps/extension/lib/devices.ts](apps/extension
 
 </details>
 
-## Install locally
+## Install
 
-Saku is not on the Chrome Web Store yet, so you can build and load it locally in a minute. Requires desktop Chrome, Git, Node.js 24, and pnpm 12.10.1.
+[Add Saku to Chrome](https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii) from the Chrome Web Store, then pin it in the Extensions menu.
+
+### Install locally
+
+To build from source, you’ll need desktop Chrome, Git, Node.js 24, and pnpm 12.10.1.
 
 ```sh
 git clone https://github.com/fajri-farid/saku.git

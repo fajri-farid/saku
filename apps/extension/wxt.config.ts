@@ -6,7 +6,7 @@ export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   vite: () => ({ plugins: [tailwindcss()] }),
   manifest: {
-    name: 'Saku',
+    name: 'Saku - Mobile Website Simulator',
     permissions: ['activeTab', 'scripting', 'storage'],
     action: { default_title: 'Toggle Saku' },
   },

@@ -15,7 +15,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-0.1.0-244533" alt="Version 0.1.0">
+    <img src="https://img.shields.io/badge/Version-0.1.1-244533" alt="Version 0.1.1">
     <img src="https://img.shields.io/badge/Manifest-V3-182A25?logo=googlechrome&logoColor=C5F3AA" alt="Manifest V3">
     <img src="https://img.shields.io/badge/Permissions-3%20minimal-244533" alt="Three minimal permissions">
   </p>

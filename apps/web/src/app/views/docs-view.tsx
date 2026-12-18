@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Article } from "../article";
 import { localePath, type Locale } from "../i18n";
-import { InstallLink } from "../navigation";
+import { InstallLink } from "../install-link";
 import { PageShell } from "../shell";
 
 export function DocsView({ locale }: { locale: Locale }) {

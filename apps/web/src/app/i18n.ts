@@ -98,7 +98,7 @@ export interface SiteCopy {
     menu: string;
     close: string;
     navigationTitle: string;
-    installLocally: string;
+    addToChrome: string;
     madeBy: string;
     nav: {
       demo: string;
@@ -223,9 +223,9 @@ export const copy: Record<Locale, SiteCopy> = {
       docsTitle: "How to test responsive layouts with Saku",
       docsDescription:
         "Test breakpoints, change device sizes and take local screenshots and recordings in Saku.",
-      installTitle: "Install Saku in Chrome from source",
+      installTitle: "Install Saku in Chrome",
       installDescription:
-        "Build Saku from source and load the unpacked extension in desktop Chrome.",
+        "Install Saku from the Chrome Web Store or build it from source in desktop Chrome.",
       changelogTitle: "Changelog · Saku",
       changelogDescription: "See what’s new in Saku, the responsive preview extension for desktop Chrome.",
       privacyTitle: "Privacy and Chrome permissions · Saku",
@@ -244,7 +244,7 @@ export const copy: Record<Locale, SiteCopy> = {
       menu: "Menu",
       close: "Close",
       navigationTitle: "Navigation",
-      installLocally: "Install locally",
+      addToChrome: "Add to Chrome",
       madeBy: "Made by",
       nav: {
         demo: "Demo",
@@ -439,7 +439,7 @@ export const copy: Record<Locale, SiteCopy> = {
           {
             question: "Why is Saku free, and how do I install it?",
             answer:
-              "Core simulator features and device presets are free and open-source with no account or paywall. While the extension is not on the Chrome Web Store yet, you can build it from GitHub and load it unpacked in Chrome.",
+              "Saku is free and open source, and all device presets are available without an account. Install it from the Chrome Web Store or build it from source.",
           },
         ],
       },
@@ -518,7 +518,7 @@ export const copy: Record<Locale, SiteCopy> = {
       backHome: "Back to Saku",
       readDocs: "Read the docs",
       hintPrefix: "Looking for setup steps?",
-      hintInstall: "Install Saku locally",
+      hintInstall: "Install Saku",
       hintOr: "or",
       hintReport: "report a broken link on GitHub",
     },
@@ -532,9 +532,9 @@ export const copy: Record<Locale, SiteCopy> = {
       docsTitle: "Cara menguji tampilan responsif dengan Saku",
       docsDescription:
         "Uji breakpoint, ubah ukuran perangkat, serta ambil tangkapan layar dan rekaman lokal di Saku.",
-      installTitle: "Pasang Saku di Chrome dari kode sumber",
+      installTitle: "Pasang Saku di Chrome",
       installDescription:
-        "Bangun Saku dari kode sumber dan muat ekstensi secara lokal di Chrome desktop.",
+        "Pasang Saku dari Chrome Web Store atau bangun dari kode sumber di Chrome desktop.",
       changelogTitle: "Catatan rilis · Saku",
       changelogDescription:
         "Lihat yang baru di Saku, ekstensi Chrome desktop untuk mengecek tampilan responsif.",
@@ -554,7 +554,7 @@ export const copy: Record<Locale, SiteCopy> = {
       menu: "Menu",
       close: "Tutup",
       navigationTitle: "Navigasi",
-      installLocally: "Pasang lokal",
+      addToChrome: "Tambahkan ke Chrome",
       madeBy: "Dibuat oleh",
       nav: {
         demo: "Demo",
@@ -749,7 +749,7 @@ export const copy: Record<Locale, SiteCopy> = {
           {
             question: "Mengapa Saku gratis, dan bagaimana cara memasangnya?",
             answer:
-              "Fitur simulator inti dan seluruh preset perangkat gratis serta open-source tanpa akun atau langganan. Selama ekstensi belum tersedia di Chrome Web Store, Anda bisa membangunnya dari GitHub dan memuatnya sebagai unpacked extension di Chrome.",
+              "Saku gratis dan bersumber terbuka. Semua preset perangkat tersedia tanpa akun. Pasang dari Chrome Web Store atau bangun dari kode sumber.",
           },
         ],
       },
@@ -828,7 +828,7 @@ export const copy: Record<Locale, SiteCopy> = {
       backHome: "Kembali ke Saku",
       readDocs: "Baca panduan",
       hintPrefix: "Mencari langkah pemasangan?",
-      hintInstall: "Pasang Saku secara lokal",
+      hintInstall: "Pasang Saku",
       hintOr: "atau",
       hintReport: "laporkan tautan rusak di GitHub",
     },

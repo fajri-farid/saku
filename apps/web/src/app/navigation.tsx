@@ -17,20 +17,6 @@ export function Logo({ locale = "en" }: { locale?: Locale }) {
   );
 }
 
-export function InstallLink({ locale = "en" }: { locale?: Locale }) {
-  const t = copy[locale];
-  return (
-    <Link href={localePath(locale, "/docs/installation")} className="button">
-      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.9" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" />
-        <circle cx="12" cy="12" r="4.15" />
-        <path d="M12 7.85h9.1M8.4 14.08 3.8 6.15M15.6 14.08 11 22" />
-      </svg>
-      {t.common.installLocally}
-    </Link>
-  );
-}
-
 function StaticDesktopNav({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (

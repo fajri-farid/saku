@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Info } from "lucide-react";
 import { copy, localePath, type Locale } from "../i18n";
+import { InstallLink } from "../install-link";
 import { Kubi, KubiMotionProvider } from "../kubi-motion";
-import { InstallLink } from "../navigation";
 import { ReleaseVideo } from "../release-video";
 import { PageShell } from "../shell";
 

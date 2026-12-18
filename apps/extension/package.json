@@ -1,8 +1,8 @@
 {
   "name": "@saku/extension",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Preview responsive websites in phone and tablet frames in your current tab.",
+  "description": "Preview websites and localhost projects at phone and tablet sizes in your current tab.",
   "type": "module",
   "scripts": {
     "dev": "wxt",
