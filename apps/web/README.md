@@ -10,7 +10,7 @@
   </h1>
 
   <p>
-    <strong><a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii">Add to Chrome</a></strong>
+    <strong><a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii" target="_blank" rel="noopener noreferrer">Add to Chrome</a></strong>
   </p>
 
   <p>
@@ -47,7 +47,7 @@
   </tr>
 </table>
 
-Standalone Next.js App Router site kept independent of [`apps/extension`](../extension/README.md).
+Standalone Next.js App Router site kept independent of [`apps/extension`](../extension/README.md), with direct install links to <a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii" target="_blank" rel="noopener noreferrer">Saku on the Chrome Web Store</a>.
 
 ## Routes
 

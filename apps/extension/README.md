@@ -10,7 +10,7 @@
   </h1>
 
   <p>
-    <strong><a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii">Add to Chrome</a></strong>
+    <strong><a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii" target="_blank" rel="noopener noreferrer">Add to Chrome</a></strong>
   </p>
 
   <p>
@@ -37,6 +37,10 @@
 Saku opens your active page (keeping its full URL) inside an interactive device frame while your original page and unsaved input stay intact behind it. Because the preview shares the site's login session, form submissions and account actions can affect real data.
 
 ## Install
+
+<a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii" target="_blank" rel="noopener noreferrer">Add Saku to Chrome</a> from the Chrome Web Store, then pin it in the Extensions menu.
+
+### Install locally
 
 From the repository root (independent of `apps/web`):
 

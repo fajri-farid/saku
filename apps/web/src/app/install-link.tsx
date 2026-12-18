@@ -13,7 +13,13 @@ export function InstallLink({
   onClick?: () => void;
 }) {
   return (
-    <a href={chromeWebStoreUrl} className={className} onClick={onClick}>
+    <a
+      href={chromeWebStoreUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      onClick={onClick}
+    >
       <Download aria-hidden="true" />
       {copy[locale].common.addToChrome}
     </a>

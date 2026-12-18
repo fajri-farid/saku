@@ -10,7 +10,7 @@
   </h1>
 
   <p>
-    <strong><a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii">Add to Chrome</a></strong>
+    <strong><a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii" target="_blank" rel="noopener noreferrer">Add to Chrome</a></strong>
   </p>
 
   <p>
@@ -101,7 +101,7 @@ Full portrait CSS dimensions from [apps/extension/lib/devices.ts](apps/extension
 
 ## Install
 
-[Add Saku to Chrome](https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii) from the Chrome Web Store, then pin it in the Extensions menu.
+<a href="https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii" target="_blank" rel="noopener noreferrer">Add Saku to Chrome</a> from the Chrome Web Store, then pin it in the Extensions menu.
 
 ### Install locally
 
