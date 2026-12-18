@@ -7,6 +7,7 @@ import { Library } from './Library';
 import { Capture } from './Capture';
 import { Device } from './Device';
 import { Preview } from './Preview';
+import type { LiveControls } from './LivePreview';
 
 function Dimensions({ width, height, apply }: Size & { apply: (size: Size) => void }) {
   const [w, setWidth] = useState(String(width));
@@ -44,6 +45,7 @@ export function Workspace({ initial, exit, storageFailed = false }: {
   const [busy, setBusy] = useState(false);
   const [area, setArea] = useState({ width: innerWidth, height: innerHeight });
   const [revision, setRevision] = useState(0);
+  const [live, setLive] = useState<LiveControls | null>(null);
   const canvas = useRef<HTMLElement>(null);
   const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -85,6 +87,7 @@ export function Workspace({ initial, exit, storageFailed = false }: {
     update({ zoom: Math.min(3, Math.max(0.1, Math.round((scale + delta) * 10) / 10)) });
   }
   function reload() {
+    if (live) return live.reload();
     if (iframe?.contentDocument && iframe.contentDocument.URL !== 'about:blank') {
       iframe.contentWindow?.location.reload();
     } else {
@@ -148,12 +151,12 @@ export function Workspace({ initial, exit, storageFailed = false }: {
       <p>Editing the viewport switches to a custom size.</p>
     </aside>}
     <main ref={canvas} aria-label="Preview canvas" onPointerDown={() => { if (panel) closePanel(); }}>
-      <Device screen={screen} scale={scale} showFrame={prefs.frame} frame={iframe} reload={reload}
+      <Device screen={screen} scale={scale} showFrame={prefs.frame} frame={iframe} live={live} reload={reload}
         restart={() => setRevision(value => value + 1)} exit={exit} settings={() => { if (!busy) setPanel('size'); }}>
-        <Preview key={revision} width={screen.width} height={screen.height} exit={exit} reload={reload}
+        <Preview key={revision} width={screen.width} height={screen.height} busy={busy} exit={exit} reload={reload}
           safeSide={screen.system && screen.landscape && screen.model.apple &&
             !screen.model.tablet && screen.body !== 'classic' ? 62 : 0}
-          onFrame={setIframe} />
+          controls={setLive} onFrame={setIframe} />
       </Device>
     </main>
     {saveError && <span role="alert" className="save-error">Couldn’t save settings.</span>}

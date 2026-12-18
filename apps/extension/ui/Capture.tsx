@@ -94,7 +94,8 @@ export function Capture({ mode, select, target, busy, lock }: {
   const [countdown, setCountdown] = useState(0);
   const [progress, setProgress] = useState('');
   const photo = mode === 'photo';
-  const area = photo ? photoArea : videoArea;
+  const canScroll = !!target?.querySelector('iframe')?.contentDocument;
+  const area = photo ? (photoArea === 'page' && !canScroll ? 'website' : photoArea) : videoArea;
   const device = area === 'device' || area === 'backdrop';
   const canMask = area === 'device' && !!target?.querySelector('.hardware');
   const wide = target?.querySelector('.shell')?.getAttribute('data-wide') === 'true';
@@ -206,7 +207,8 @@ export function Capture({ mode, select, target, busy, lock }: {
       </div>
       <div className="capture-options">
         <div className="capture-grid" role="group" aria-label="Capture area" data-wide={wide}>
-          {(Object.keys(areas) as Area[]).filter(key => photo || key === 'device' || key === 'website').map(key =>
+          {(Object.keys(areas) as Area[]).filter(key => photo ? key !== 'page' || canScroll :
+            key === 'device' || key === 'website').map(key =>
             <button autoFocus={key === area} key={key} aria-pressed={key === area} onClick={() => {
               setError('');
               (photo ? setPhotoArea : setVideoArea)(key);

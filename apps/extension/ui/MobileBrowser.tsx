@@ -3,9 +3,11 @@ import { BookOpen, ChevronLeft, ChevronRight, Copy, EllipsisVertical, House, Loc
   RotateCw, Share, SlidersHorizontal, Square, X } from 'lucide-react';
 import type { viewport } from '../lib/viewport';
 import { usePreviewNavigation } from './usePreviewNavigation';
+import type { LiveControls } from './LivePreview';
 
 type Sheet = 'Page details' | 'Page link' | 'Preview tab' | 'Browser controls';
 export interface BrowserProps {
+  live?: LiveControls | null;
   screen: ReturnType<typeof viewport>;
   frame: HTMLIFrameElement | null;
   reload: () => void;
@@ -20,19 +22,20 @@ function Action({ label, onClick, disabled, children }: {
   return <button title={label} aria-label={label} disabled={disabled} onClick={onClick}>{children}</button>;
 }
 
-export function MobileBrowser({ screen, frame, reload, restart, exit, settings }: BrowserProps) {
+export function MobileBrowser({ screen, frame, live, reload, restart, exit, settings }: BrowserProps) {
   const { model, inset, landscape, body, name } = screen;
   const { apple, tablet } = model;
   const compact = tablet || landscape;
   const bottom = apple && !compact;
-  const nav = usePreviewNavigation(frame);
+  const embedded = usePreviewNavigation(frame);
+  const nav = live ?? embedded;
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [hint, setHint] = useState(false);
   const [message, setMessage] = useState('');
   const bar = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const url = nav.available ? frame?.contentDocument?.URL : undefined;
+  const url = live?.url ?? (frame ? (embedded.available ? frame.contentDocument?.URL : undefined) : location.href);
   const address = url && /^https?:\/\//i.test(url) ? new URL(url) : null;
   if (address) {
     address.username = '';

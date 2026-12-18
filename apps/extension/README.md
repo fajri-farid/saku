@@ -81,6 +81,8 @@ Media stays in memory until you download, copy, dismiss, or exit. Saku never upl
 
 ## Compatibility
 
+If the initial embedded page is blocked, Saku fits the active page directly inside the device frame, temporarily adapts readable CSS media queries and common viewport units, and restores those styles on exit. Clicks, edits, and navigation happen directly on the active tab, and leaving the document ends the preview. Cross-origin stylesheets, fixed elements, dynamic styles, and full-page captures can behave differently on those pages. After a redirect, open the destination directly if you want to preview that page instead.
+
 [lib/devices.ts](lib/devices.ts) lists full portrait CSS screen sizes. **Show system bars** reserves space for the simulated browser (for example, iPhone 17 Pro is `402 × 874` screen vs `402 × 714` web area); toggle it off to use the full height. **Show frame** controls only the outer enclosure. Expanded portrait heights for iPhone 17, 17 Pro, 17 Pro Max, Air, and Galaxy S26 follow [Effective Viewport](https://www.effectiveviewport.com/devices/). [lib/hardware.ts](lib/hardware.ts) uses published chassis dimensions with derived bezel estimates; cutouts, buttons, and status bars are visual guides.
 
 Frames are illustrative, and the rendering engine, DPR, user agent, and touch input remain desktop Chrome's. Desktop scrollbars stay hidden while wheel, keyboard, and touchpad scrolling continue working. Chrome blocks extensions on internal `chrome://` pages (shown via a toolbar badge), and sites can block embedding via CSP, `X-Frame-Options`, or cross-origin redirects.
@@ -94,6 +96,27 @@ Declared in [wxt.config.ts](wxt.config.ts):
 | `activeTab` | Temporary access to the tab when you click Saku |
 | `scripting` | Opens the bundled simulator workspace on the active tab when clicked |
 | `storage` | Saves device, custom size, rotation, frame, system bars, and zoom locally (no URL history or page content) |
+
+## Local live preview experiment
+
+Run `pnpm build:lab` in `apps/extension`. Load `.output/chrome-mv3-lab` as an
+unpacked extension in a separate Chrome profile. Only this build requests the
+broad `debugger` permission. Keep it out of distribution.
+
+When embedding fails or takes too long, select **Start live preview**. Saku opens
+the original URL in a temporary background tab and attaches Chrome's debugger to
+that tab. It draws repeated screenshots inside the device and forwards clicks,
+vertical scrolling and basic keystrokes. The tab shares the profile's sign-in
+state. Use trusted test pages and avoid sensitive input. Saku keeps the images
+in memory and does not save keystrokes or upload the preview.
+
+Changing origin or opening a JavaScript dialog ends the session. Selecting the
+temporary tab hands it over to you. Exiting normally closes it. If the extension
+is interrupted, close any remaining test tab manually.
+
+The viewport supports up to 4,096 pixels per side and 4,194,304 pixels total.
+Full-page capture, native touch emulation, file pickers and complex keyboard
+input are outside this experiment.
 
 ## Development
 

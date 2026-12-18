@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.0] - Unreleased
+
+Previously, websites that block embedded previews stopped at the **Preview unavailable** screen and could not be checked inside Saku. You can now preview those pages directly inside the device frame with the same three minimal Chrome permissions.
+
+### Fixed
+
+- Websites that block embedded previews no longer stop at **Preview unavailable** when Saku opens on the active tab.
+
+### Added
+
+- When an embedded frame is blocked, Saku fits the active page directly inside the device frame, adapts readable CSS media queries and viewport units to the selected screen size, and restores the page on exit.
+- Scrolling, clicks, and interactions keep working inside the device frame on previously blocked sites.
+
+### Good to know
+
+- When a site blocks framing and loads directly from the active tab, full-page capture is unavailable and leaving the page exits the simulator.
+
 ## [0.1.1] - 2026-12-18
 
 Saku’s name now explains what it does, and its website links directly to the Chrome Web Store.

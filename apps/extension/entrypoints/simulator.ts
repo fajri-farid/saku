@@ -60,7 +60,7 @@ export default defineUnlistedScript(() => {
 
   window.closeSaku = exit;
   window.addEventListener('pagehide', exit);
-  dialog.addEventListener('close', exit, { once: true });
+  dialog.addEventListener('close', () => { if (!dialog.open) exit(); });
   dialog.showModal();
   void browser.storage.local.get('display').then(data => {
     if (window.closeSaku === exit) {
