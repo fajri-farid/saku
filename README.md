@@ -137,6 +137,10 @@ The Chrome extension and website live in the same repository but run independent
 
 Contributions and bug reports are welcome. Please open an [issue](https://github.com/fajri-farid/saku/issues) (without private URLs or session data) and follow [commitlint.config.mjs](commitlint.config.mjs) when opening a pull request.
 
+## License
+
+Saku is licensed under the [MIT License](LICENSE).
+
 ## Maintainer
 
 Built by [Fajri Farid](https://fajrifarid.com) · [Issues](https://github.com/fajri-farid/saku/issues) · [LinkedIn](https://www.linkedin.com/in/muhfajrifarid/) · [Instagram](https://www.instagram.com/fajri_farid/) · [TikTok](https://www.tiktok.com/@fajri_farid) · [Email](mailto:hi@fajrifarid.com)
