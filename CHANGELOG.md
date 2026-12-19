@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.4.0] - Unreleased
+
+Check whether a keyboard covers your checkout button or the last message in a chat.
+
+### Added
+
+- Choose a device, turn on **Show system bars**, then open **Viewport settings**. Set **Keyboard** to **On focus** or **Always show**. The layout adapts to fields such as email and phone number. Type with your computer keyboard.
+- Turn on **Show safe areas** to highlight edges that may cover content. Compare **Screen**, **Page** and **Visible area** as you scroll or rotate.
+- On Android phones, use **Navigation** to compare **Gestures** and **Three buttons**. On iPhones, click the clock to scroll to the top.
+- Enable **Drag to scroll** for vertical pages and horizontal scroll areas. Hold Shift to select text instead.
+
+### Changed
+
+- Seven keyboard layouts adapt to the selected phone or tablet. On Galaxy devices, switching from letters to a number pad frees up space for your form.
+- Device frames share a graphite black finish with refined edges, buttons and camera details.
+- Captures hide safe area guides. Use **Always show** to include the keyboard in a device capture. **Website only** and **Full page** leave it out.
+
+The new controls reset when you exit. The keyboard and guides are visual estimates in desktop Chrome. They do not change the site's native keyboard, touch events or CSS safe area values.
+
 ## [0.3.0] - Unreleased
 
 The address bar now shrinks or hides as you scroll down. Scroll up to bring it back.
@@ -65,5 +84,6 @@ Saku’s first release lets you preview websites and local projects at phone and
 - Use Saku to check responsive layout in Chrome. For iOS or Android behavior, test on the device itself.
 - Some sites block previews. Chrome also blocks extensions on built-in pages such as Settings.
 
+[0.4.0]: https://github.com/fajri-farid/saku/compare/v0.3.0...v0.4.0
 [0.1.1]: https://github.com/fajri-farid/saku/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/fajri-farid/saku/releases/tag/v0.1.0
