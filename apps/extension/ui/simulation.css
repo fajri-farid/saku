@@ -1,0 +1,160 @@
+.simulation-option {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  font-size: 13px; gap: 6px;
+}
+.simulation-option select {
+  font: inherit; padding: 7px; min-height: 34px; width: min(100%, 178px);
+  border: 1px solid #979e99; border-radius: 7px; color: var(--forest); background: white;
+}
+.settings > * { flex-shrink: 0; }
+.shell { --metal: #515158; --shine: #bfbfc6; }
+.hardware {
+  background: linear-gradient(128deg, var(--metal), var(--shine) 12%, var(--metal) 24% 41%,
+    var(--shine) 55%, var(--metal) 75%, var(--shine));
+}
+.hardware > :is(.power,.volume,.volume-up,.switch,.camera-key) {
+  background: linear-gradient(90deg, var(--metal), var(--shine), var(--metal));
+}
+[data-samsung=true] .volume { top: 19%; height: 11%; }
+[data-samsung=true] .power { top: 33%; height: 8%; }
+[data-body=tablet] .hardware .volume { top: 6%; height: 6%; }
+[data-body=tablet] .hardware .power { top: -3px; height: 4px; }
+[data-body=island] .hardware::after, [data-body=compact] .hardware::after {
+  content: ''; position: absolute; top: 5px; left: 44%; width: 12%; height: 2px;
+  border-radius: 2px; background: repeating-linear-gradient(90deg,#222 0 1px,#111 1px 2px);
+}
+.display, .display[data-top=light] :is(.status, .browser-bar.top, .tab-strip) {
+  color-scheme: light;
+  --bar-bg: #fff; --ink: #141516; --field: #edf1f7;
+  --glass: #38383ba8; --scroll-thumb: #3339;
+}
+[data-theme=dark] .display, .display[data-bottom=dark],
+.display[data-top=dark] :is(.status, .browser-bar.top, .tab-strip) {
+  color-scheme: dark;
+  --bar-bg: #1c1c1e; --ink: #fafafa; --field: #353639;
+  --glass: #414147ad; --scroll-thumb: #ffffff94;
+}
+.display { background: var(--bottom-bg, var(--bar-bg)); color: var(--ink); }
+.display[data-top] :is(.status, .browser-bar.top, .tab-strip) {
+  --bar-bg: var(--top-bg);
+  background: var(--bar-bg); color: var(--ink);
+}
+[data-theme=auto] .tab-strip > span { background: var(--field); }
+.web-area { color-scheme: light; color: #101014; }
+.display .browser-bar button:focus-visible {
+  outline: 2px solid currentColor; outline-offset: -3px;
+}
+[data-samsung=true] .status { font-weight: 650; letter-spacing: -.3px; }
+[data-pixel=true] .status { font-size: 15px; }
+.gesture i { background: currentColor; }
+.navigation, .browser-bar, .url-field { color: var(--ink); }
+.url-field { background: var(--field); }
+.browser-bar[hidden], [data-website] .browser-bar { display: none; }
+.status, .gesture, .tab-strip, .browser-bar { pointer-events: none; }
+.browser-bar button:enabled { pointer-events: auto; }
+.browser-bar button:disabled, .toolbar-icon[data-dimmed=true] { color: currentColor; opacity: .42; }
+.browser-bar .domain { min-width: 0; }
+.browser-bar button:enabled:hover {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+.tab-strip {
+  position: absolute; inset-inline: 0; background: var(--field);
+  padding: 3px 12px 0; display: flex;
+}
+.tab-strip > span {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--bar-bg); width: min(300px, 50%); border-radius: 10px 10px 0 0;
+  overflow: hidden; min-height: 0; padding: 0 16px; justify-content: start;
+}
+.tab-strip > span > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab-strip svg { width: 16px; flex-shrink: 0; }
+[data-profile=samsung] .url-field { border-radius: 12px; }
+[data-profile=samsung] .browser-bar { gap: 1px; }
+[data-profile=samsung] .bottom { border-top: 1px solid var(--field); }
+.browser-bar[data-mini=true][data-floating=false] { justify-content: center; }
+.browser-bar[data-mini=true][data-floating=false] .compact-address {
+  min-height: 24px; max-width: 68%; padding: 3px 17px; font-size: 13px; white-space: nowrap;
+  background: var(--field); border-radius: 16px;
+}
+.browser-bar[data-mini=true] span { text-overflow: ellipsis; overflow: hidden; }
+[data-profile=safari] .browser-bar[data-floating=true] {
+  --diameter: 48px;
+  --gap: 7px;
+  height: 98px; padding: 0 8%; gap: var(--gap); pointer-events: none;
+  margin: 0; border: none; background: transparent; overflow: visible;
+  --edge: inset 0 1px 1px #fff7, inset 0 -1px 2px #fff3, 0 2px 7px #0002;
+}
+.browser-bar[data-floating=true]::before {
+  content: ''; position: absolute; inset: auto 0 0; height: var(--overlay-height, 0px);
+  background: var(--footer-bg, transparent); pointer-events: none;
+}
+.browser-bar[data-floating=true] > :is(.safari-icon,.url-field) {
+  height: var(--diameter); border-radius: 32px;
+  color: white; background: var(--glass); transform: translateY(-10px);
+  backdrop-filter: blur(6px) saturate(145%); box-shadow: var(--edge);
+}
+.browser-bar[data-floating=true] .safari-icon {
+  display: grid; flex: none; place-items: center; width: var(--diameter);
+}
+.browser-bar[data-floating=true] > .safari-back { color: #ffffff78; }
+.browser-bar[data-floating=true] svg { width: 23px; height: 23px; }
+.browser-bar[data-floating=true] .url-field { padding: 0 4px; overflow: hidden; }
+.browser-bar[data-floating=true] .domain {
+  display: grid; place-items: center; font-size: 16px; font-weight: 540; height: 100%;
+}
+.browser-bar[data-floating=true] .domain > span { max-width: 100%; white-space: nowrap; }
+.browser-bar[data-floating=true] .url-field > :is(.safari-icon,button) { width: 36px; }
+.browser-bar[data-floating=true] .url-field > button:enabled { color: inherit; }
+.browser-bar[data-floating=true][data-mini=true] > .safari-icon,
+.browser-bar[data-floating=true][data-mini=true] .url-field > :is(.safari-icon,button) {
+  opacity: 0; visibility: hidden; pointer-events: none; transform: scale(.65);
+}
+.browser-bar[data-floating=true][data-mini=true] .url-field {
+  /* Leave 44% of the inner row for the compact address, after the two 55px side slots. */
+  height: 32px; transform: translateY(19px); margin-inline: max(0px, 28% - 55px);
+}
+.browser-bar[data-floating=true][data-mini=true] .url-field > :is(.safari-icon,button) {
+  width: 0; min-width: 0; padding: 0;
+}
+.browser-bar[data-floating=true][data-mini=true] .domain {
+  font-size: 14px; min-height: 32px; padding-inline: 6px;
+}
+.browser-bar[data-floating=true][data-mini=true] > .safari-back { transform: translate(24px, 12px) scale(.65); }
+.browser-bar[data-floating=true][data-mini=true] > .safari-tabs { transform: translate(-24px, 12px) scale(.65); }
+.browser-bar[data-floating=true]:popover-open {
+  position: fixed; inset: var(--bar-y) auto auto var(--bar-x) !important;
+  width: var(--bar-width); padding-inline: calc(var(--bar-width) * .08);
+  transform-origin: top left; transform: scale(var(--bar-scale));
+}
+[data-website] .display { border-radius: 0 !important; }
+[data-website] .gesture { visibility: hidden; }
+.browser-bar[data-floating=true]:popover-open::backdrop { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-busy=false] .browser-bar[data-floating=true]::before {
+    transition: height 300ms cubic-bezier(.22,.76,.24,1);
+  }
+  [data-busy=false] .browser-bar[data-floating=true] :is(.url-field,.safari-icon,.domain,button) {
+    transition-property: transform, margin-inline, height, width, min-width, padding, opacity, visibility, font-size;
+    transition-duration: 300ms, 300ms, 280ms, 250ms, 250ms, 250ms, 155ms, 155ms, 250ms;
+    transition-timing-function: cubic-bezier(.22,.76,.24,1);
+  }
+  .scroll-indicator { transition: opacity .18s ease-out; }
+}
+
+.scroll-indicator {
+  pointer-events: none; position: absolute; right: 3px; top: 0; width: 3px; opacity: 0;
+  border-radius: 2px; background: var(--scroll-thumb); box-shadow: 0 0 1px #fff;
+}
+.scroll-indicator[data-active] { opacity: 1; }
+[data-busy=true] .scroll-indicator { visibility: hidden; }
+
+.tablet-notch {
+  position: absolute; z-index: 1; pointer-events: none; right: 0; top: 50%;
+  width: 14px; height: 96px; transform: translateY(-50%);
+  background: #060608; border-radius: 12px 0 0 12px;
+}
+[data-wide=true] .tablet-notch {
+  width: 96px; height: 14px; top: 0; left: 50%; transform: translateX(-50%);
+  border-radius: 0 0 12px 12px;
+}
+[data-profile=chrome] .gesture:has(i) { pointer-events: none; }

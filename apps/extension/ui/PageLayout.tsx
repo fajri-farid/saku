@@ -1,14 +1,14 @@
 import { useLayoutEffect, useRef } from 'react';
-import { layoutUnits } from '../lib/layoutUnits';
-import type { Size } from '../lib/viewport';
+import { layoutUnits, type LayoutSize } from '../lib/layoutUnits';
 
 // Evaluate accessible layout queries in a blank, device-sized viewport.
 // Never load the site's URL in this measuring frame.
-function applyQueries(view: Window, size: Size) {
+function applyQueries(page: Document, view: Window, size: LayoutSize) {
+  const realm = page.defaultView!;
   const undo: (() => void)[] = [];
   function visit(rules: CSSRuleList) {
     for (const rule of rules) {
-      if (rule instanceof CSSStyleRule && /\d[lds]?v(?:w|h|min|max)\b/i.test(rule.style.cssText)) {
+      if (rule instanceof realm.CSSStyleRule && /\d[lds]?v(?:w|h|min|max)\b/i.test(rule.style.cssText)) {
         const style = rule.style;
         for (const key of Array.from(style)) {
           const original = style.getPropertyValue(key);
@@ -24,11 +24,11 @@ function applyQueries(view: Window, size: Size) {
           });
         }
       }
-      if (rule instanceof CSSMediaRule) {
+      if (rule instanceof realm.CSSMediaRule) {
         const query = rule.media.mediaText;
         if (/\b(width|height|orientation|aspect-ratio)\b/i.test(query)) {
           const desired = view.matchMedia(query).matches;
-          if (desired !== matchMedia(query).matches) {
+          if (desired !== realm.matchMedia(query).matches) {
             const override = desired ? 'all' : 'not all';
             rule.media.mediaText = override;
             undo.push(() => {
@@ -37,12 +37,12 @@ function applyQueries(view: Window, size: Size) {
           }
         }
       }
-      if ((rule instanceof CSSGroupingRule || rule instanceof CSSStyleRule) && rule.cssRules) {
+      if ((rule instanceof realm.CSSGroupingRule || rule instanceof realm.CSSStyleRule) && rule.cssRules) {
         visit(rule.cssRules);
       }
     }
   }
-  for (const sheet of document.styleSheets) {
+  for (const sheet of page.styleSheets) {
     try {
       visit(sheet.cssRules);
     } catch {
@@ -60,7 +60,7 @@ function applyQueries(view: Window, size: Size) {
   };
 }
 
-export function PageLayout({ width, height }: Size) {
+export function PageLayout() {
   const marker = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const area = marker.current!.parentElement!;
@@ -74,6 +74,9 @@ export function PageLayout({ width, height }: Size) {
     dialog.close();
     dialog.show();
     dialog.dataset.layout = 'page';
+    // A manual popover keeps the controls above the dialog's cutout. The
+    // underlying body remains interactive between the floating controls.
+    let floating: HTMLElement | null = null;
     function position() {
       const rect = area.getBoundingClientRect();
       const bounds = main.getBoundingClientRect();
@@ -83,9 +86,33 @@ export function PageLayout({ width, height }: Size) {
       const panel = dialog.querySelector('aside')?.getBoundingClientRect();
       const right = Math.min(bounds.right, rect.right, panel?.left ?? Infinity);
       const bottom = Math.min(bounds.bottom, rect.bottom);
-      const covered = area.inert || left >= right || top >= bottom || !!dialog.querySelector('.sheet-mask');
+      const covered = area.inert || left >= right || top >= bottom;
+      const bar = area.parentElement!.querySelector<HTMLElement>('.browser-bar[data-floating=true]');
+      if (bar !== floating) {
+        if (floating) floating.style.clipPath = '';
+        floating?.removeAttribute('popover');
+        floating = bar;
+        if (bar) {
+          bar.popover = 'manual';
+          bar.showPopover();
+        }
+      }
+      if (bar) {
+        const y = rect.bottom - bar.offsetHeight * scale;
+        bar.style.setProperty('--bar-scale', String(scale));
+        bar.style.setProperty('--bar-width', area.clientWidth + 'px');
+        bar.style.setProperty('--bar-x', rect.left + 'px');
+        bar.style.setProperty('--bar-y', y + 'px');
+        bar.style.clipPath = covered ? 'inset(100%)' :
+          `inset(${Math.max(0,top-y)/scale}px ${Math.max(0,rect.right-right)/scale}px ${Math.max(0,rect.bottom-bottom)/scale}px ${Math.max(0,left-rect.left)/scale}px)`;
+      }
+      const radius = bar && !main.hasAttribute('data-website') && rect.bottom <= bounds.bottom &&
+        left === rect.left && right === rect.right
+        ? parseFloat(area.parentElement!.style.borderRadius) * scale : 0;
+      const hole = `M${left} ${top} H${right} V${bottom-radius} A${radius} ${radius} 0 0 1 ${right-radius} ${bottom}
+        H${left+radius} A${radius} ${radius} 0 0 1 ${left} ${bottom-radius} Z`;
       dialog.style.clipPath = covered ? '' :
-        `polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${left}px ${top}px,${right}px ${top}px,${right}px ${bottom}px,${left}px ${bottom}px,${left}px ${top}px)`;
+        `path(evenodd, "M0 0 H${innerWidth} V${innerHeight} H0 Z ${hole.replace(/\s+/g, ' ')}")`;
       sheet.replaceSync(`
         html > body {
           position: fixed !important; inset: ${rect.top}px auto auto ${rect.left}px !important;
@@ -104,8 +131,10 @@ export function PageLayout({ width, height }: Size) {
     const resize = new ResizeObserver(position);
     resize.observe(main);
     resize.observe(area);
-    const changes = new MutationObserver(position);
-    changes.observe(main, { subtree: true, attributes: true, attributeFilter: ['style', 'inert'], childList: true });
+    const changes = new MutationObserver(records => {
+      if (records.some(record => record.target !== floating || record.attributeName !== 'style')) position();
+    });
+    changes.observe(main, { subtree: true, attributes: true, attributeFilter: ['style', 'inert', 'data-floating', 'data-website'], childList: true });
     changes.observe(dialog.querySelector('.workspace')!, { childList: true });
     main.addEventListener('scroll', position);
     window.addEventListener('keydown', escape);
@@ -116,6 +145,7 @@ export function PageLayout({ width, height }: Size) {
       changes.disconnect();
       main.removeEventListener('scroll', position);
       window.removeEventListener('keydown', escape);
+      floating?.removeAttribute('popover');
       delete dialog.dataset.layout;
       dialog.style.clipPath = '';
       document.adoptedStyleSheets = document.adoptedStyleSheets.filter(item => item !== sheet);
@@ -128,19 +158,24 @@ export function PageLayout({ width, height }: Size) {
     };
   }, []);
 
+  return <span ref={marker} style={{ display: 'contents' }} />;
+}
+
+export function useLayoutQueries(page: Document | null, { width, height, small, large }: LayoutSize) {
   useLayoutEffect(() => {
+    if (!page?.defaultView) return;
     const probe = document.createElement('iframe');
     probe.style.cssText = 'position:absolute;visibility:hidden;border:0;pointer-events:none';
     probe.width = String(width);
     probe.height = String(height);
     probe.title = 'Layout measurement';
-    marker.current!.closest('dialog')!.append(probe);
+    const host = document.createElement('div');
+    host.attachShadow({ mode: 'closed' }).append(probe);
+    document.documentElement.append(host);
     try {
-      if (probe.contentWindow) return applyQueries(probe.contentWindow, { width, height });
+      if (probe.contentWindow) return applyQueries(page, probe.contentWindow, { width, height, small, large });
     } finally {
-      probe.remove();
+      host.remove();
     }
-  }, [width, height]);
-
-  return <span ref={marker} style={{ display: 'contents' }} />;
+  }, [page, width, height, small, large]);
 }

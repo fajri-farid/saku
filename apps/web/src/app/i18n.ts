@@ -460,6 +460,44 @@ export const copy: Record<Locale, SiteCopy> = {
       readDocs: "Read the usage guide.",
       releases: [
         {
+          version: "v0.3.0",
+          tag: "Unreleased",
+          summary: "The address bar now shrinks as you scroll down, leaving more room for your page.",
+          demo: {
+            mp4: "/saku-v030-demo.mp4",
+            webm: "/saku-v030-demo.webm",
+            poster: "/v030-demo-poster.png",
+            ariaLabel:
+              "Walkthrough of Saku v0.3.0 opening from the Chrome toolbar on a desktop page, showing Safari’s floating address bar shrinking on scroll in iPhone 17 Pro, switching to Pixel 8a where Chrome hides its top bar, switching to Galaxy S26 Ultra with Samsung Internet, and adjusting Toolbar and Bar theme in Viewport settings.",
+            alt: "Saku v0.3.0 previewing a trail guide inside an iPhone 17 Pro frame with Safari’s floating address bar over the page and simulator controls on the right.",
+            caption:
+              "Scroll-driven browser bars across Safari, Chrome, and Samsung Internet, plus Browser bars controls in Viewport settings.",
+          },
+          sections: [
+            {
+              id: "toolbar",
+              title: "Browser toolbar",
+              items: [
+                "In the Chrome preview on Android phones, the address bar hides when you scroll down and returns when you scroll up.",
+                "In the Safari preview, switch to portrait mode to see the page scroll behind the floating address bar.",
+                "The toolbar follows your device selection. iPhones and iPads use the Safari layout, Galaxy devices use Samsung Internet, and other Android devices use Chrome.",
+              ],
+            },
+            {
+              id: "devices",
+              title: "Three new phones",
+              items: [
+                "Device library now includes iPhone 11, iPhone 13 mini, and Pixel 8a, bringing the total to 43 phones and tablets.",
+              ],
+            },
+          ],
+          notesTitle: "Using the preview",
+          notes: [
+            "Desktop Chrome renders the page in every preview. Only Refresh works in the simulated toolbar.",
+            "Clicks on the other parts of the floating Safari toolbar go through to the website.",
+          ],
+        },
+        {
           version: "v0.2.0",
           published: { date: "2026-12-19", label: "December 19, 2026" },
           tag: "Latest release",
@@ -813,6 +851,44 @@ export const copy: Record<Locale, SiteCopy> = {
       tryDescription: "Pratinjau situs Anda dengan preset perangkat atau ukuran kustom.",
       readDocs: "Baca panduan penggunaan.",
       releases: [
+        {
+          version: "v0.3.0",
+          tag: "Belum dirilis",
+          summary: "Di pratinjau ponsel, bilah alamat kini bisa mengecil saat Anda menggulir ke bawah. Gulir ke atas untuk membukanya kembali.",
+          demo: {
+            mp4: "/saku-v030-demo.mp4",
+            webm: "/saku-v030-demo.webm",
+            poster: "/v030-demo-poster.png",
+            ariaLabel:
+              "Demo Saku v0.3.0 dibuka dari toolbar Chrome pada halaman desktop, menampilkan bilah alamat mengambang Safari mengecil saat digulir di iPhone 17 Pro, beralih ke Pixel 8a dengan bilah Chrome yang menghilang saat digulir, beralih ke Galaxy S26 Ultra dengan Samsung Internet, serta mengatur Toolbar dan Bar theme di Viewport settings.",
+            alt: "Saku v0.3.0 menampilkan panduan jalur di dalam bingkai iPhone 17 Pro dengan bilah alamat Safari mengambang di atas halaman dan kontrol simulator di sisi kanan.",
+            caption:
+              "Bilah alamat dinamis untuk Safari, Chrome, dan Samsung Internet, serta pengaturan Toolbar dan Bar theme di Viewport settings.",
+          },
+          sections: [
+            {
+              id: "toolbar",
+              title: "Bilah alamat browser",
+              items: [
+                "Pada pratinjau ponsel Pixel, Xiaomi, dan vivo, bilah alamat menghilang saat Anda menggulir ke bawah.",
+                "Pada tampilan Safari, bilah alamat melayang di atas halaman saat ponsel dalam posisi tegak. Isi situs tetap terlihat hingga tepi bawah layar.",
+                "Tampilan bilah alamat mengikuti perangkat yang Anda pilih. iPhone dan iPad memakai tampilan Safari, Galaxy memakai Samsung Internet, dan perangkat Android lainnya memakai Chrome.",
+              ],
+            },
+            {
+              id: "devices",
+              title: "Tiga ponsel baru",
+              items: [
+                "iPhone 11, iPhone 13 mini, dan Pixel 8a kini tersedia di Device library. Totalnya ada 43 pilihan ponsel dan tablet.",
+              ],
+            },
+          ],
+          notesTitle: "Perlu diketahui",
+          notes: [
+            "Semua pratinjau menggunakan Chrome desktop. Di bilah browser simulasi, hanya tombol Refresh yang berfungsi.",
+            "Jika Anda mengeklik bagian lain pada bilah Safari yang melayang, klik akan diteruskan ke situs di bawahnya.",
+          ],
+        },
         {
           version: "v0.2.0",
           published: { date: "2026-12-19", label: "19 Desember 2026" },

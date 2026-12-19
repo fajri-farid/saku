@@ -1,3 +1,4 @@
+import { restoreSimulation, type Simulation } from './simulation';
 import { bars, geometry } from './hardware';
 import { defaultDevice, devices, type Body } from './devices';
 
@@ -6,7 +7,7 @@ export interface Size {
   height: number;
 }
 
-export interface Preferences {
+export interface Preferences extends Simulation {
   device: string;
   custom: Size | null;
   rotated: boolean;
@@ -23,6 +24,7 @@ export function restore(input: unknown): Preferences {
   const raw = (input ?? {}) as Partial<Preferences>;
   const custom = raw.custom;
   return {
+    ...restoreSimulation(raw),
     device: devices.find(item => item.id === raw.device)?.id ?? defaultDevice.id,
     custom: validDimension(custom?.width) && validDimension(custom?.height)
       ? { width: custom.width, height: custom.height } : null,
@@ -33,7 +35,7 @@ export function restore(input: unknown): Preferences {
   };
 }
 
-export function viewport(settings: Preferences) {
+export function viewport(settings: Preferences, collapsed = false) {
   const device = devices.find(item => item.id === settings.device) ?? defaultDevice;
   const size = settings.custom ?? device;
   const displayWidth = settings.rotated ? size.height : size.width;
@@ -43,14 +45,36 @@ export function viewport(settings: Preferences) {
   const model = geometry(device);
   const system = !settings.custom && settings.system;
   const inset = bars(device, landscape, system);
+  const profile = model.apple ? 'safari'
+    : device.brand === 'Samsung' ? 'samsung' : 'chrome';
+  const bottom = !landscape && !model.tablet && (profile === 'safari' || profile === 'samsung');
+  const floating = system && bottom && profile === 'safari';
+  const retract = system && profile === 'chrome' && !model.tablet && !landscape;
+  const minimized = system &&
+    (settings.toolbar === 'minimized' || (settings.toolbar === 'dynamic' && collapsed));
+  // These are visual layout estimates. Never apply browser chrome to custom sizes.
+  if (system) {
+    if (minimized && retract) inset.address = 0;
+    else if (minimized && floating) inset.address = 38;
+    else if (minimized) inset.address = bottom ? 24 : 34;
+    else if (model.tablet) inset.address = 82;
+    else if (!landscape) inset.address = profile === 'safari' ? 78 : 56;
+  }
   const side = settings.frame ? (settings.custom ? 12 : model.side) : 0;
   const end = settings.frame ? (settings.custom ? 12 : model.end) : 0;
   const x = landscape ? end : side;
   const y = landscape ? side : end;
+  // Safari lets scrolling content paint past its layout viewport. Chrome
+  // retracts the address bar and, with gesture navigation, the lower chin.
+  const height = displayHeight - inset.status - inset.address - inset.gesture;
+  const overlay = floating ? inset.address + inset.gesture : 0;
+  const underGesture = minimized && retract ? inset.gesture : 0;
   return {
+    profile, bottom, minimized, floating, appearance: settings.appearance,
     displayWidth, displayHeight, model, system, inset, body, landscape, x, y,
     width: displayWidth - inset.left - inset.right,
-    height: displayHeight - inset.status - inset.address - inset.gesture,
+    height, renderHeight: height + overlay + underGesture,
+    overlay: overlay + underGesture,
     name: settings.custom ? 'Custom size' : device.name,
     outerWidth: displayWidth + 2 * x,
     outerHeight: displayHeight + 2 * y,

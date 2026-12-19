@@ -58,12 +58,24 @@ pnpm build:extension
 
 | Area | Behavior |
 | --- | --- |
-| **Device library** | Search 40 phone and tablet presets by model, brand, or pixel size. |
+| **Device library** | Search 43 phone and tablet presets by model, brand, or pixel size. |
 | **Viewport settings** | Inspect active CSS dimensions and enter whole custom sizes from `1` through `16,384` (press `Enter` or **Apply**). |
 | **Zoom and Fit** | Scale visually from `10%` to `300%` or fit to window without changing the page's CSS viewport. |
-| **Address bar & nav** | Apple phones place the address bar at the bottom; Android phones put it at the top with navigation in the three-dot menu and a home reset button. |
-| **Navigation and link** | Back and Forward follow the embedded page's history when available. **Refresh website** reloads the current preview URL; **Copy link** copies it (check for private parameters first). Use Chrome's address bar to switch sites. |
+| **Browser toolbar** | **Refresh website** reloads the preview. The address, tabs, and navigation icons are decorative. Use Chrome’s address bar to switch sites. |
 | **About Saku** | Click the pocket icon at the bottom of the control bar for the installed version, source links, and contact details. |
+
+### Browser bars
+
+Select a device in **Device library**, turn on **Show system bars**, then open **Viewport settings** → **Browser bars**.
+
+The device determines the toolbar. iPhones and iPads use the Safari layout, Galaxy devices use Samsung Internet, and other Android devices use Chrome.
+
+| Setting | What it changes |
+| --- | --- |
+| **Toolbar** | With **Dynamic**, scroll down to shrink or hide the address bar and up to bring it back. **Expanded** and **Minimized** keep the toolbar in the selected state. |
+| **Bar theme** | **Match page** uses the background colors at the top and bottom of the page. For photos and gradients, Saku uses the underlying color. Choose **Light** or **Dark** for a fixed theme. |
+
+On phones in portrait, the page scrolls behind Safari’s floating address bar. Clicking a decorative icon can activate the website underneath it. Scroll up to bring back **Refresh website**.
 
 ## Capture and video
 
@@ -83,7 +95,9 @@ Media stays in memory until you download, copy, dismiss, or exit. Saku never upl
 
 If the initial embedded page is blocked, Saku fits the active page directly inside the device frame, temporarily adapts readable CSS media queries and common viewport units, and restores those styles on exit. Clicks, edits, and navigation happen directly on the active tab, and leaving the document ends the preview. Cross-origin stylesheets, fixed elements, dynamic styles, and full-page captures can behave differently on those pages. After a redirect, open the destination directly if you want to preview that page instead.
 
-[lib/devices.ts](lib/devices.ts) lists full portrait CSS screen sizes. **Show system bars** reserves space for the simulated browser (for example, iPhone 17 Pro is `402 × 874` screen vs `402 × 714` web area); toggle it off to use the full height. **Show frame** controls only the outer enclosure. Expanded portrait heights for iPhone 17, 17 Pro, 17 Pro Max, Air, and Galaxy S26 follow [Effective Viewport](https://www.effectiveviewport.com/devices/). [lib/hardware.ts](lib/hardware.ts) uses published chassis dimensions with derived bezel estimates; cutouts, buttons, and status bars are visual guides.
+[lib/devices.ts](lib/devices.ts) lists full portrait CSS screen sizes. Turn off **Show system bars** to use the full height. **Show frame** controls the outer enclosure. [lib/hardware.ts](lib/hardware.ts) uses published chassis dimensions and estimated bezels. Cutouts, buttons and status bars are visual guides.
+
+On [iPhone 17 Pro](https://www.effectiveviewport.com/devices/apple-iphone-17-pro/), the screen is `402 × 874`. The Safari preview displays `402 × 812` below the status bar. The area above the controls is `402 × 714` expanded and `402 × 754` minimized. Saku adapts common viewport units in readable stylesheets to [Safari’s measured sizes](https://www.webmobilefirst.com/blog/ios-safari-floating-address-bar/). JavaScript still sees the iframe’s full height. Inline styles, cross-origin stylesheets, dynamically inserted rules and fixed elements can behave differently on a real device.
 
 Frames are illustrative, and the rendering engine, DPR, user agent, and touch input remain desktop Chrome's. Desktop scrollbars stay hidden while wheel, keyboard, and touchpad scrolling continue working. Chrome blocks extensions on internal `chrome://` pages (shown via a toolbar badge), and sites can block embedding via CSP, `X-Frame-Options`, or cross-origin redirects.
 
@@ -95,7 +109,7 @@ Declared in [wxt.config.ts](wxt.config.ts):
 | --- | --- |
 | `activeTab` | Temporary access to the tab when you click Saku |
 | `scripting` | Opens the bundled simulator workspace on the active tab when clicked |
-| `storage` | Saves device, custom size, rotation, frame, system bars, and zoom locally (no URL history or page content) |
+| `storage` | Saves device, custom size, rotation, frame, system bars, toolbar mode, appearance, and zoom locally (no URL history or page content) |
 
 ## Local live preview experiment
 

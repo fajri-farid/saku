@@ -11,8 +11,10 @@ export async function fullPage(target: HTMLElement, signal: AbortSignal, progres
     throw new Error('Wait for the website to load, then try again.');
   }
 
-  const height = root.scrollHeight;
+  const scrollHeight = root.scrollHeight;
   const viewport = view.innerHeight;
+  // The extra scroll range keeps the last row clear of the simulated toolbar.
+  const height = Math.max(viewport, scrollHeight - Number(target.dataset.overlay ?? 0));
   const tiles = planPage(height, viewport);
   const original = view.scrollY;
   const canvas = document.createElement('canvas');
@@ -25,7 +27,7 @@ export async function fullPage(target: HTMLElement, signal: AbortSignal, progres
       progress((index + 1) + '/' + tiles.length);
       view.scrollTo({ top: tile.scroll, behavior: 'instant' });
       const image = await screenshot(target, signal);
-      if (frame.contentDocument !== page || view.innerHeight !== viewport || root.scrollHeight !== height ||
+      if (frame.contentDocument !== page || view.innerHeight !== viewport || root.scrollHeight !== scrollHeight ||
           Math.abs(view.scrollY - tile.scroll) > 1 || (index && canvas.width !== image.width)) {
         throw new Error('The page changed during capture. Try Website only.');
       }

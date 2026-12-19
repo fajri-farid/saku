@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { options, defaults, type Simulation } from '../lib/simulation';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppWindow, Frame, Info, Maximize, Minus, MonitorSmartphone, Plus, RefreshCw, RotateCw, SlidersHorizontal, X } from 'lucide-react';
 import { fit, validDimension, viewport, type Preferences, type Size } from '../lib/viewport';
+import { useBrowserScroll } from './useBrowserScroll';
 import { About } from './About';
 import mark from '../assets/kubi/mark.svg?inline';
 import { Library } from './Library';
@@ -51,7 +53,27 @@ export function Workspace({ initial, exit, storageFailed = false }: {
   const toggle = useRef<HTMLButtonElement>(null);
   const about = useRef<HTMLButtonElement>(null);
   const sizing = useRef<HTMLButtonElement>(null);
-  const screen = viewport(prefs);
+  const [page, setPage] = useState<Document | null>(null);
+  const dynamic = prefs.system && !prefs.custom && prefs.toolbar === 'dynamic';
+  const { collapsed, collapse, indicator } = useBrowserScroll(page, dynamic, busy);
+  const screen = viewport(prefs, collapsed);
+
+  const loaded = useCallback((next: Document | null) => {
+    setPage(next);
+    collapse(false);
+  }, [collapse]);
+  function option(key: keyof Simulation, label: string) {
+    return <label className="simulation-option">{label}
+      <select value={prefs[key]}
+        onChange={event => {
+          const value = event.target.value;
+          if (Object.hasOwn(options[key], value)) update({ [key]: value });
+        }}>
+        {Object.entries(options[key]).map(([id, title]) =>
+          <option key={id} value={id}>{title}</option>)}
+      </select>
+    </label>;
+  }
   const scale = prefs.zoom ?? fit(area, screen);
 
   useEffect(() => {
@@ -63,6 +85,8 @@ export function Workspace({ initial, exit, storageFailed = false }: {
   }, []);
 
   function update(patch: Partial<Preferences>) {
+    if ('device' in patch || 'custom' in patch ||
+        'system' in patch || 'toolbar' in patch || 'rotated' in patch) collapse(false);
     const next = { ...prefs, ...patch };
     setPrefs(next);
     void browser.storage.local.set({ display: next }).then(() => setSaveError(false), () => setSaveError(true));
@@ -87,6 +111,7 @@ export function Workspace({ initial, exit, storageFailed = false }: {
     update({ zoom: Math.min(3, Math.max(0.1, Math.round((scale + delta) * 10) / 10)) });
   }
   function reload() {
+    if (busy) return;
     if (live) return live.reload();
     if (iframe?.contentDocument && iframe.contentDocument.URL !== 'about:blank') {
       iframe.contentWindow?.location.reload();
@@ -106,7 +131,7 @@ export function Workspace({ initial, exit, storageFailed = false }: {
         title={screen.name + ' · ' + screen.width + ' × ' + screen.height + ' CSS px'}
         onClick={() => setPanel(panel === 'size' ? null : 'size')}><SlidersHorizontal /></button>
       <button aria-label="Rotate device" title="Rotate device" onClick={() => update({ rotated: !prefs.rotated })}><RotateCw /></button>
-      <button aria-label="Reload preview" title="Reload preview" onClick={reload}><RefreshCw /></button>
+      <button aria-label="Reload preview" title="Reload preview" disabled={busy} onClick={reload}><RefreshCw /></button>
       <hr />
       <button aria-label="Show frame" aria-pressed={prefs.frame} title="Show frame"
         onClick={() => update({ frame: !prefs.frame })}><Frame /></button>
@@ -140,23 +165,33 @@ export function Workspace({ initial, exit, storageFailed = false }: {
         <button aria-label="Close settings" onClick={closePanel}><X /></button>
       </div>
       <p>Screen · {screen.displayWidth} × {screen.displayHeight} px</p>
-      <h3>Web viewport (CSS px)</h3>
+      <h3>{screen.overlay ? 'Area above controls' : 'Web viewport'} (CSS px)</h3>
       <Dimensions key={screen.width + ':' + screen.height + ':' + screen.name} {...screen}
         apply={custom => update({ custom, rotated: false })} />
-      <p>{screen.system ? 'Simulated browser bars use part of the screen. Turn them off for the full size.'
+      <p>{screen.overlay ? `Page size · ${screen.width} × ${screen.renderHeight} CSS px, including the area under the controls.`
+        : screen.system ? 'Simulated browser bars use part of the screen. Turn them off for the full size.'
         : 'The website uses the full screen.'}</p>
       {!prefs.custom && <button onClick={() => update({ system: !prefs.system })}>
         <AppWindow />{prefs.system ? 'Use full screen size' : 'Simulate browser bars'}
       </button>}
-      <p>Editing the viewport switches to a custom size.</p>
+      {!prefs.custom && <p>Editing the viewport switches to a custom size.</p>}
+      {screen.system && <>
+        <h3>Browser bars</h3>
+        {option('toolbar', 'Toolbar')}
+        {option('appearance', 'Bar theme')}
+        {(prefs.toolbar !== defaults.toolbar || prefs.appearance !== defaults.appearance) &&
+          <button onClick={() => update(defaults)}>Reset browser bars</button>}
+      </>}
     </aside>}
     <main ref={canvas} aria-label="Preview canvas" onPointerDown={() => { if (panel) closePanel(); }}>
-      <Device screen={screen} scale={scale} showFrame={prefs.frame} frame={iframe} live={live} reload={reload}
-        restart={() => setRevision(value => value + 1)} exit={exit} settings={() => { if (!busy) setPanel('size'); }}>
-        <Preview key={revision} width={screen.width} height={screen.height} busy={busy} exit={exit} reload={reload}
+      <Device page={page} busy={busy} screen={screen} scale={scale} showFrame={prefs.frame}
+        frame={iframe} liveUrl={live?.url} reload={reload}>
+        <Preview key={revision} width={screen.width} height={screen.height} overlay={screen.overlay}
+          floating={screen.floating} minimized={screen.minimized} busy={busy} exit={exit} reload={reload}
           safeSide={screen.system && screen.landscape && screen.model.apple &&
             !screen.model.tablet && screen.body !== 'classic' ? 62 : 0}
-          controls={setLive} onFrame={setIframe} />
+          onPage={loaded} controls={setLive} onFrame={setIframe} />
+        <span ref={indicator} className="scroll-indicator" hidden={!screen.system} aria-hidden="true" />
       </Device>
     </main>
     {saveError && <span role="alert" className="save-error">Couldn’t save settings.</span>}

@@ -3,12 +3,16 @@ import { LivePreview, type LiveControls } from './LivePreview';
 import { liveSize } from '../lib/liveInput';
 import { RefreshCw } from 'lucide-react';
 import { Kubi } from './Kubi';
-import { PageLayout } from './PageLayout';
+import { PageLayout, useLayoutQueries } from './PageLayout';
 
 interface Props {
   controls: (value: LiveControls | null) => void;
+  onPage: (page: Document | null) => void;
   onFrame: (element: HTMLIFrameElement | null) => void;
   safeSide: number;
+  overlay: number;
+  floating: boolean;
+  minimized: boolean;
   width: number;
   height: number;
   busy: boolean;
@@ -16,13 +20,19 @@ interface Props {
   reload: () => void;
 }
 
-export function Preview({ width, height, busy, exit, reload, onFrame, safeSide, controls }: Props) {
+export function Preview({ width, height, overlay, floating, minimized, busy, exit, reload,
+  onFrame, onPage, safeSide, controls }: Props) {
   const [live, setLive] = useState<'off' | 'on' | 'failed'>('off');
   const [layout, setLayout] = useState(false);
   const failed = useCallback(() => setLive('failed'), []);
   const [state, setState] = useState<'loading' | 'ready' | 'unavailable' | 'slow'>('loading');
   const [page, setPage] = useState<Document | null>(null);
   const [url] = useState(() => location.href);
+  const visiblePage = layout ? document : page;
+  const small = floating && minimized ? height - 40 : height;
+  useLayoutQueries(layout || overlay ? visiblePage : null, {
+    width, height, small, large: floating ? small + 40 : height,
+  });
 
   useEffect(() => {
     if (state !== 'loading') return;
@@ -42,6 +52,11 @@ export function Preview({ width, height, busy, exit, reload, onFrame, safeSide, 
       page.adoptedStyleSheets = page.adoptedStyleSheets.filter(sheet => sheet !== safe);
     };
   }, [page, safeSide]);
+
+  useEffect(() => {
+    onPage(layout ? document : page);
+    return () => onPage(null);
+  }, [layout, page, onPage]);
 
   const pointer = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -95,13 +110,13 @@ export function Preview({ width, height, busy, exit, reload, onFrame, safeSide, 
   }
 
   if (layout) {
-    return <PageLayout width={width} height={height} />;
+    return <PageLayout />;
   }
   if (import.meta.env.MODE === 'lab' && live === 'on') {
     return <LivePreview width={width} height={height} failed={failed} controls={controls} />;
   }
   return <>
-    {live !== 'failed' && <iframe title="Website preview" width={width} height={height} ref={onFrame} src={url}
+    {live !== 'failed' && <iframe title="Website preview" width={width} height={height + overlay} ref={onFrame} src={url}
       onLoad={loaded} sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads" />}
     <span ref={pointer} className="touch-ring" hidden aria-hidden="true" />
     {state !== 'ready' && <div className="notice" data-state={state}>
