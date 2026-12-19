@@ -463,6 +463,16 @@ export const copy: Record<Locale, SiteCopy> = {
           version: "v0.3.0",
           tag: "Unreleased",
           summary: "The address bar now shrinks as you scroll down, leaving more room for your page.",
+          demo: {
+            mp4: "/saku-v030-demo.mp4",
+            webm: "/saku-v030-demo.webm",
+            poster: "/v030-demo-poster.png",
+            ariaLabel:
+              "Walkthrough of Saku v0.3.0 opening from the Chrome toolbar on a desktop page, showing Safari’s floating address bar shrinking on scroll in iPhone 17 Pro, switching to Pixel 8a where Chrome hides its top bar, switching to Galaxy S26 Ultra with Samsung Internet, and adjusting Toolbar and Bar theme in Viewport settings.",
+            alt: "Saku v0.3.0 previewing a trail guide inside an iPhone 17 Pro frame with Safari’s floating address bar over the page and simulator controls on the right.",
+            caption:
+              "Scroll-driven browser bars across Safari, Chrome, and Samsung Internet, plus Browser bars controls in Viewport settings.",
+          },
           sections: [
             {
               id: "toolbar",
@@ -845,6 +855,16 @@ export const copy: Record<Locale, SiteCopy> = {
           version: "v0.3.0",
           tag: "Belum dirilis",
           summary: "Di pratinjau ponsel, bilah alamat kini bisa mengecil saat Anda menggulir ke bawah. Gulir ke atas untuk membukanya kembali.",
+          demo: {
+            mp4: "/saku-v030-demo.mp4",
+            webm: "/saku-v030-demo.webm",
+            poster: "/v030-demo-poster.png",
+            ariaLabel:
+              "Demo Saku v0.3.0 dibuka dari toolbar Chrome pada halaman desktop, menampilkan bilah alamat mengambang Safari mengecil saat digulir di iPhone 17 Pro, beralih ke Pixel 8a dengan bilah Chrome yang menghilang saat digulir, beralih ke Galaxy S26 Ultra dengan Samsung Internet, serta mengatur Toolbar dan Bar theme di Viewport settings.",
+            alt: "Saku v0.3.0 menampilkan panduan jalur di dalam bingkai iPhone 17 Pro dengan bilah alamat Safari mengambang di atas halaman dan kontrol simulator di sisi kanan.",
+            caption:
+              "Bilah alamat dinamis untuk Safari, Chrome, dan Samsung Internet, serta pengaturan Toolbar dan Bar theme di Viewport settings.",
+          },
           sections: [
             {
               id: "toolbar",
