@@ -35,7 +35,9 @@ export function restore(input: unknown): Preferences {
   };
 }
 
-export function viewport(settings: Preferences, collapsed = false) {
+export type Navigation = 'auto' | 'gestures' | 'buttons';
+
+export function viewport(settings: Preferences, collapsed = false, navigation: Navigation = 'auto') {
   const device = devices.find(item => item.id === settings.device) ?? defaultDevice;
   const size = settings.custom ?? device;
   const displayWidth = settings.rotated ? size.height : size.width;
@@ -45,8 +47,17 @@ export function viewport(settings: Preferences, collapsed = false) {
   const model = geometry(device);
   const system = !settings.custom && settings.system;
   const inset = bars(device, landscape, system);
-  const profile = model.apple ? 'safari'
+  const profile: 'safari' | 'samsung' | 'chrome' = model.apple ? 'safari'
     : device.brand === 'Samsung' ? 'samsung' : 'chrome';
+  const androidPhone = system && !model.apple && !model.tablet;
+  const buttons = androidPhone && (navigation === 'buttons' ||
+    (navigation === 'auto' && profile === 'samsung' && (!landscape || !inset.gesture)));
+  // Preserve the original device insets unless a navigation style is selected.
+  if (androidPhone && navigation !== 'auto') {
+    inset.gesture = buttons ? 48 : landscape ? 18 : 24;
+    if (landscape) inset.right = inset.left;
+  }
+  const safeSide = system && landscape && model.apple && !model.tablet && body !== 'classic' ? 62 : 0;
   const bottom = !landscape && !model.tablet && (profile === 'safari' || profile === 'samsung');
   const floating = system && bottom && profile === 'safari';
   const retract = system && profile === 'chrome' && !model.tablet && !landscape;
@@ -68,8 +79,9 @@ export function viewport(settings: Preferences, collapsed = false) {
   // retracts the address bar and, with gesture navigation, the lower chin.
   const height = displayHeight - inset.status - inset.address - inset.gesture;
   const overlay = floating ? inset.address + inset.gesture : 0;
-  const underGesture = minimized && retract ? inset.gesture : 0;
+  const underGesture = minimized && retract && !buttons ? inset.gesture : 0;
   return {
+    androidPhone, buttons, safeSide,
     profile, bottom, minimized, floating, appearance: settings.appearance,
     displayWidth, displayHeight, model, system, inset, body, landscape, x, y,
     width: displayWidth - inset.left - inset.right,

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { BookOpen, Menu, PanelsTopLeft, ChevronLeft, ChevronRight, EllipsisVertical, House,
-  LockKeyhole, RotateCw, Share, SlidersHorizontal, Square } from 'lucide-react';
+  Circle, LockKeyhole, RotateCw, Share, SlidersHorizontal, Square, Triangle } from 'lucide-react';
 import type { viewport } from '../lib/viewport';
 import { usePreviewAddress } from './usePreviewNavigation';
 
@@ -17,7 +17,7 @@ function ToolbarIcon({ children, dimmed }: { children: ReactNode; dimmed?: boole
 }
 
 export function MobileBrowser({ busy, screen, frame, liveUrl, reload }: BrowserProps) {
-  const { model, inset, landscape, body, name, profile, bottom, minimized, floating } = screen;
+  const { model, inset, landscape, body, profile, bottom, minimized, floating, buttons } = screen;
   const { tablet } = model;
   const safari = profile === 'safari';
   const compact = tablet || landscape;
@@ -73,12 +73,19 @@ export function MobileBrowser({ busy, screen, frame, liveUrl, reload }: BrowserP
         <ToolbarIcon><EllipsisVertical /></ToolbarIcon>
       </>}
     </div>
-    {!!inset.gesture && !floating && <div className="gesture" aria-hidden="true" style={{ height: inset.gesture }}>
-      {name.startsWith('Galaxy') && !compact
+    {(!!inset.gesture || buttons) && !floating && <div className="gesture" aria-hidden="true"
+      data-side={!inset.gesture} style={inset.gesture ? { height: inset.gesture } : { width: inset.right }}>
+      {buttons
         ? <div className="navigation">
-          <ToolbarIcon><span className="recent" /></ToolbarIcon>
-          <ToolbarIcon><Square /></ToolbarIcon>
-          {back}
+          {profile === 'samsung' ? <>
+            <ToolbarIcon><span className="recent" /></ToolbarIcon>
+            <ToolbarIcon><Square /></ToolbarIcon>
+            <ToolbarIcon><ChevronLeft /></ToolbarIcon>
+          </> : <>
+            <ToolbarIcon><Square /></ToolbarIcon>
+            <ToolbarIcon><Circle /></ToolbarIcon>
+            <ToolbarIcon><Triangle style={{ transform: 'rotate(-90deg)' }} /></ToolbarIcon>
+          </>}
         </div> : body !== 'classic' && <i />}
     </div>}
   </>;
