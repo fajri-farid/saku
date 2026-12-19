@@ -22,7 +22,7 @@
   <p>
     <img src="https://img.shields.io/badge/Version-0.1.1-244533" alt="Version 0.1.1">
     <img src="https://img.shields.io/badge/Chrome-Extension-182A25?logo=googlechrome&logoColor=C5F3AA" alt="Chrome Extension">
-    <a href="CHANGELOG.md">Coming in v0.3.0 · 43 device presets</a>
+    <a href="CHANGELOG.md">Coming in v0.4.0 · Keyboard preview and safe areas</a>
     <img src="https://img.shields.io/badge/Privacy-Local--first-182A25" alt="Local-first privacy">
   </p>
 
@@ -49,7 +49,7 @@
 
 **Saku** (Indonesian for *pocket*) is a free, open-source Chrome extension for checking how your website looks on phones and tablets without breaking your flow.
 
-The [v0.3.0 development build](apps/extension/README.md#install-locally) adds iPhone 11, iPhone 13 mini, and Pixel 8a. The address bar changes size as you scroll.
+In the [v0.4.0 development build](apps/extension/README.md#install-locally), open **Viewport settings** to check forms with a simulated keyboard, highlight safe areas and compare the space above browser controls. [Try a mobile checkout](apps/extension/README.md#check-a-mobile-form).
 
 ## Features
 
@@ -83,7 +83,7 @@ The [v0.3.0 development build](apps/extension/README.md#install-locally) adds iP
 Save screenshots (**Device**, **Website only**, **Full page**, or **Backdrop**) as PNG, WebP, or JPEG, or copy directly to your clipboard. You can also record local **WebM** clips with an optional touch pointer, countdown, or transparent device background. Everything stays on your machine. See [apps/extension/README.md](apps/extension/README.md) for capture limits and full control details.
 
 <details>
-<summary>All 43 device presets in v0.3.0 (37 phones, 6 tablets)</summary>
+<summary>All 43 device presets in v0.4.0 (37 phones, 6 tablets)</summary>
 
 <br>
 

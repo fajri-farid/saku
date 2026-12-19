@@ -77,7 +77,22 @@ The device determines the toolbar. iPhones and iPads use the Safari layout, Gala
 
 On phones in portrait, the page scrolls behind Safari’s floating address bar. Clicking a decorative icon can activate the website underneath it. Scroll up to bring back **Refresh website**.
 
+## Check a mobile form
+
+Saku automatically chooses a keyboard profile for full-screen iPhones, iPhones with a Home button, iPads, Pixel phones, Galaxy phones, Galaxy tablets or other Android phones. The estimated height accounts for orientation, number rows and navigation controls.
+
+1. Select a preset and enable **Show system bars**. Open **Viewport settings** and set **Keyboard** to **On focus**.
+2. Focus an email field, then a numeric field. Type with your physical keyboard. Choose **Always show** to keep the simulated keyboard open while inspecting or capturing the device.
+3. Enable **Show safe areas** and rotate. Check whether a fixed checkout button or chat composer falls under the shaded edges. On Android phones, compare **Gestures** and **Three buttons** under **Navigation**.
+4. Compare **Screen** (preset size), **Page** (iframe dimensions) and **Visible area** (estimated space above the controls). For sites that block embedding, **Page container** measures the fitted body. All sizes are in CSS pixels.
+
+**Drag to scroll** pans scrollable content with the mouse. Start on a non-interactive area and hold Shift to select text. Click the iPhone clock to return to the top. These options last for the current session.
+
+The keyboard covers part of the preview without resizing the iframe or sending keystrokes. Field detection uses control type and input mode. Nested frames and closed shadow roots may need **Always show**. Guides do not change CSS safe area values. Check native keyboard resizing and touch gestures on a physical device.
+
 ## Capture and video
+
+Safe area guides stay out of exports. **Website only** and **Full page** also hide the simulated keyboard.
 
 Choose **Fit** first so the entire device fits in the window. Output dimensions depend on zoom and display density, and visible personal data or notifications inside the crop will appear in exports.
 

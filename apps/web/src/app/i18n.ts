@@ -460,6 +460,46 @@ export const copy: Record<Locale, SiteCopy> = {
       readDocs: "Read the usage guide.",
       releases: [
         {
+          version: "v0.4.0",
+          tag: "Unreleased",
+          summary: "See whether the checkout button stays visible when a shopper types a postal code.",
+          demo: {
+            mp4: "/saku-v040-demo.mp4",
+            webm: "/saku-v040-demo.webm",
+            poster: "/v040-demo-poster.png",
+            ariaLabel:
+              "Walkthrough of Saku v0.4.0 opening on a checkout page in desktop Chrome, showing iPhone 17 Pro switching from an email keyboard to a number pad with safe area guides, Galaxy S26 freeing form space on the number pad and comparing Gestures with Three buttons, Pixel 8a rotating to landscape with Always show and exporting a clean device screenshot without safe area guides, and iPhone 17 Pro panning horizontally and vertically with Drag to scroll before tapping the clock to scroll to the top.",
+            alt: "Saku v0.4.0 previewing a checkout page inside a graphite iPhone 17 Pro frame with the iOS email keyboard, safe area guides, and Viewport settings metrics on the right.",
+            caption:
+              "Device keyboards, safe area guides, Android navigation, landscape rotation, clean device captures, Drag to scroll, and clock scroll-to-top across graphite frames.",
+          },
+          sections: [
+            {
+              id: "keyboard",
+              title: "Test a form on a small screen",
+              items: [
+                "Saku picks one of seven keyboard layouts for your device. On Galaxy phones and tablets, switching to the number pad leaves more room for the form.",
+                "Pick a device, enable Show system bars and open Viewport settings. Set Keyboard to On focus to match the field type. Type with your computer keyboard.",
+                "Choose Always show to keep the keyboard visible while rotating or capturing the device. Website only and Full page hide it.",
+              ],
+            },
+            {
+              id: "edges",
+              title: "Check the edges",
+              items: [
+                "Turn on Show safe areas to highlight edges that may cover content. Compare Screen, Page and Visible area as you scroll. Captures omit the guides.",
+                "On Android phones, compare Gestures and Three buttons under Navigation. On iPhones, click the clock to scroll to the top.",
+                "Enable Drag to scroll to pan a page or a horizontal list with the mouse. Hold Shift to select text.",
+              ],
+            },
+          ],
+          notesTitle: "About the preview",
+          notes: [
+            "All frames use a graphite black finish with refined edges, buttons and camera details.",
+            "Keyboard and safe area sizes are estimates in desktop Chrome. The new controls reset when you exit the simulator.",
+          ],
+        },
+        {
           version: "v0.3.0",
           tag: "Unreleased",
           summary: "The address bar now shrinks as you scroll down, leaving more room for your page.",
@@ -851,6 +891,46 @@ export const copy: Record<Locale, SiteCopy> = {
       tryDescription: "Pratinjau situs Anda dengan preset perangkat atau ukuran kustom.",
       readDocs: "Baca panduan penggunaan.",
       releases: [
+        {
+          version: "v0.4.0",
+          tag: "Belum dirilis",
+          summary: "Periksa apakah tombol pembayaran masih terlihat saat pembeli mengetik kode pos.",
+          demo: {
+            mp4: "/saku-v040-demo.mp4",
+            webm: "/saku-v040-demo.webm",
+            poster: "/v040-demo-poster.png",
+            ariaLabel:
+              "Demo Saku v0.4.0 dibuka pada halaman checkout di Chrome desktop, menampilkan iPhone 17 Pro yang beralih dari keyboard email ke papan angka bersama panduan area aman, Galaxy S26 yang memberi ruang formulir lebih lega pada papan angka serta membandingkan Gestures dan Three buttons, Pixel 8a berputar ke lanskap dengan Always show dan mengekspor tangkapan perangkat bersih tanpa panduan area aman, serta iPhone 17 Pro menggeser daftar horizontal dan halaman vertikal dengan Drag to scroll lalu mengetuk jam untuk kembali ke atas.",
+            alt: "Saku v0.4.0 menampilkan halaman checkout di dalam bingkai grafit iPhone 17 Pro dengan keyboard email iOS, panduan area aman, dan metrik Viewport settings di sisi kanan.",
+            caption:
+              "Keyboard perangkat, panduan area aman, navigasi Android, rotasi lanskap, tangkapan perangkat bersih, Drag to scroll, dan klik jam untuk kembali ke atas pada bingkai grafit.",
+          },
+          sections: [
+            {
+              id: "keyboard",
+              title: "Uji formulir di layar kecil",
+              items: [
+                "Saku memilih satu dari tujuh tata letak keyboard sesuai perangkat. Di ponsel dan tablet Galaxy, ruang untuk formulir bertambah saat Anda beralih ke papan angka.",
+                "Pilih perangkat, aktifkan Show system bars, lalu buka Viewport settings. Pilih On focus di Keyboard agar tata letak tombol mengikuti jenis kolom. Gunakan keyboard komputer untuk mengetik.",
+                "Pilih Always show agar keyboard tetap terlihat saat memutar perangkat atau mengambil gambar perangkat. Website only dan Full page menyembunyikan keyboard.",
+              ],
+            },
+            {
+              id: "edges",
+              title: "Periksa tepi layar",
+              items: [
+                "Aktifkan Show safe areas untuk menandai bagian yang mungkin tertutup. Bandingkan Screen, Page, dan Visible area saat menggulir. Panduan tidak ikut dalam hasil tangkapan.",
+                "Di ponsel Android, bandingkan Gestures dan Three buttons di Navigation. Di iPhone, klik jam untuk kembali ke atas halaman.",
+                "Aktifkan Drag to scroll untuk menggeser halaman atau daftar horizontal dengan mouse. Tahan Shift untuk memilih teks.",
+              ],
+            },
+          ],
+          notesTitle: "Tentang simulasi",
+          notes: [
+            "Semua bingkai memakai warna hitam grafit dengan detail tepi, tombol, dan kamera yang diperbarui.",
+            "Ukuran keyboard dan area aman adalah perkiraan di Chrome desktop. Pengaturan baru kembali ke nilai awal saat Anda keluar dari simulator.",
+          ],
+        },
         {
           version: "v0.3.0",
           tag: "Belum dirilis",
