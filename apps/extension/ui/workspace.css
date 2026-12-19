@@ -393,7 +393,8 @@ nav button.stop:active { background: #831b1b; }
 .capture-panel summary:hover { text-decoration: underline; }
 .capture-panel details label { margin-top: 8px; }
 .capture-progress {
-  position: fixed; right: 8px; bottom: 4px; width: 50px; padding: 4px; display: grid; gap: 3px;
+  z-index: 1;
+  position: fixed; right: 8px; bottom: 4px; min-width: 50px; padding: 4px; display: grid; gap: 3px;
   text-align: center; background: white; color: var(--forest); font-size: 11px; overflow-wrap: anywhere;
 }
 .capture-panel, .export-actions { display: flex; flex-direction: column; gap: 12px; color: #18181b; }

@@ -29,9 +29,18 @@ function Export({ result, close }: { result: Result; close: () => void }) {
       image.current?.replaceChildren(result);
       return;
     }
+    const player = video.current;
+    if (!player) return;
     const url = URL.createObjectURL(result);
-    if (video.current) video.current.src = url;
-    return () => URL.revokeObjectURL(url);
+    const updateSize = () => setDimensions(player.videoWidth + ' × ' + player.videoHeight + ' px');
+    player.addEventListener('loadedmetadata', updateSize);
+    player.addEventListener('resize', updateSize);
+    player.src = url;
+    return () => {
+      player.removeEventListener('loadedmetadata', updateSize);
+      player.removeEventListener('resize', updateSize);
+      URL.revokeObjectURL(url);
+    };
   }, [result]);
 
   async function download() {
@@ -58,10 +67,8 @@ function Export({ result, close }: { result: Result; close: () => void }) {
 
   return <dialog ref={dialog} className="export" aria-label="Export preview" onClose={close}>
     <div className="media-preview" ref={image}>
-      {!photo && <video controls ref={video} playsInline onLoadedMetadata={event => {
-        const { videoWidth, videoHeight } = event.currentTarget;
-        setDimensions(videoWidth + ' × ' + videoHeight + ' px');
-      }} onError={() => setMessage('Playback unavailable. Download the file to view it locally.')} />}
+      {!photo && <video controls ref={video} playsInline
+        onError={() => setMessage('Playback unavailable. Download the file to view it locally.')} />}
     </div>
     <div className="export-actions">
       <div className="sheet-title"><h2><Kubi pose="success" />Export {photo ? 'image' : 'video'}</h2>
@@ -125,14 +132,8 @@ export function Capture({ mode, select, target, busy, lock }: {
     const timer = setInterval(() => {
       const value = Math.floor((performance.now() - start) / 1000);
       setSeconds(value);
-      if (value >= 300) finish.current?.();
     }, 250);
-    const stop = () => finish.current?.();
-    document.addEventListener('visibilitychange', stop);
-    return () => {
-      clearInterval(timer);
-      document.removeEventListener('visibilitychange', stop);
-    };
+    return () => clearInterval(timer);
   }, [recording]);
 
   async function start() {
@@ -158,7 +159,7 @@ export function Capture({ mode, select, target, busy, lock }: {
       } else {
         media = await record(element, quality, controller.signal,
           { countdown, microphone, transparent: canMask && transparent },
-          left => setProgress(left + 's'), stop => {
+          left => setProgress(left ? left + 's' : 'Starting…'), stop => {
             target.toggleAttribute('data-pointer', pointer);
             finish.current = stop;
             setSeconds(0);

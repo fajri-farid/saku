@@ -66,6 +66,9 @@ export async function record(target: HTMLElement, quality: number, signal: Abort
   const stream = await navigator.mediaDevices.getDisplayMedia(options);
   let mic: MediaStream | undefined;
   let masked: ReturnType<typeof maskedVideo> | undefined;
+  const session = new AbortController();
+  let deadline: number | undefined;
+  let startup: number | undefined;
   const release = () => {
     mic?.getTracks().forEach(item => item.stop());
     masked?.close();
@@ -115,6 +118,7 @@ export async function record(target: HTMLElement, quality: number, signal: Abort
       output.addTrack(audio);
     }
     const recorder = new MediaRecorder(output, { mimeType, videoBitsPerSecond: quality });
+    tick(0);
     return await new Promise<Blob>((resolve, reject) => {
       const chunks: Blob[] = [];
       let total = 0;
@@ -123,6 +127,17 @@ export async function record(target: HTMLElement, quality: number, signal: Abort
       };
       track.onended = stop;
       if (audio) audio.onended = stop;
+      document.addEventListener('visibilitychange', stop, { signal: session.signal });
+      signal.addEventListener('abort', () => {
+        reject(signal.reason);
+        stop();
+      }, { once: true, signal: session.signal });
+      // Chrome may still be initializing the encoder when start() returns.
+      // A queued start event can also arrive after sharing has stopped.
+      recorder.onstart = () => {
+        clearTimeout(startup);
+        if (recorder.state === 'recording' && !signal.aborted && !document.hidden) started(stop);
+      };
       recorder.ondataavailable = event => {
         chunks.push(event.data);
         total += event.data.size;
@@ -132,13 +147,21 @@ export async function record(target: HTMLElement, quality: number, signal: Abort
       recorder.onstop = () => total > 1 ? resolve(new Blob(chunks, { type: 'video/webm' }))
         : reject(new Error('No video was captured. Try recording for longer.'));
       recorder.start(1000);
+      startup = window.setTimeout(() => {
+        if (recorder.state !== 'recording') return;
+        reject(new Error('Recording took too long to start. Try again.'));
+        stop();
+      }, 15_000);
+      deadline = window.setTimeout(stop, 300_000);
       void masked?.frames().then(stop, () => {
         stop();
         reject(new Error('Cannot render this clip. Try without transparency.'));
       });
-      started(stop);
     });
   } finally {
+    clearTimeout(startup);
+    clearTimeout(deadline);
+    session.abort();
     signal.removeEventListener('abort', release);
     release();
   }

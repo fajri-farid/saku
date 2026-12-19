@@ -51,6 +51,8 @@
 
 [Saku v0.3.0](CHANGELOG.md) adds iPhone 11, iPhone 13 mini, and Pixel 8a, with scroll-driven browser bars that match each device.
 
+In the [v0.4.0 development build](apps/extension/README.md#install-locally), open **Viewport settings** to check forms with a simulated keyboard, highlight safe areas and compare the space above browser controls. [Try a mobile checkout](apps/extension/README.md#check-a-mobile-form).
+
 ## Features
 
 <table>
@@ -83,7 +85,7 @@
 Save screenshots (**Device**, **Website only**, **Full page**, or **Backdrop**) as PNG, WebP, or JPEG, or copy directly to your clipboard. You can also record local **WebM** clips with an optional touch pointer, countdown, or transparent device background. Everything stays on your machine. See [apps/extension/README.md](apps/extension/README.md) for capture limits and full control details.
 
 <details>
-<summary>All 43 device presets in v0.3.0 (37 phones, 6 tablets)</summary>
+<summary>All 43 device presets in v0.4.0 (37 phones, 6 tablets)</summary>
 
 <br>
 

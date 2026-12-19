@@ -3,6 +3,10 @@ import { deviceMask } from './mask';
 import { screenshot } from './media';
 
 export async function fullPage(target: HTMLElement, signal: AbortSignal, progress: (text: string) => void) {
+  // Let the workspace remove the simulated keyboard's extra scroll range
+  // before measuring the document and planning the screenshot tiles.
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  signal.throwIfAborted();
   const frame = target.querySelector('iframe');
   const page = frame?.contentDocument;
   const view = page?.defaultView;
