@@ -15,15 +15,24 @@ export function DocsView({ locale }: { locale: Locale }) {
           <InstallLink locale="id" />
           <h2>Pilih layar</h2>
           <p>
-            Buka <strong>Device library</strong> untuk mencari 40 preset ponsel dan tablet berdasarkan model, merek, atau dimensi. Untuk menguji breakpoint tertentu, masukkan lebar dan tinggi di <strong>Viewport settings</strong> lalu pilih <strong>Apply</strong>. Setiap nilai harus bilangan bulat antara 1 sampai 16.384.
+            Buka <strong>Device library</strong> untuk mencari preset ponsel dan tablet berdasarkan model, merek, atau dimensi. Untuk menguji breakpoint tertentu, masukkan lebar dan tinggi di <strong>Viewport settings</strong> lalu pilih <strong>Apply</strong>. Setiap nilai harus bilangan bulat antara 1 sampai 16.384.
           </p>
           <p>
             Coba lebar 375 piksel CSS, lalu 390. Periksa apakah label yang panjang masih muat. Putar perangkat untuk melihat bagaimana tata letak menyesuaikan tinggi layar yang lebih pendek.
           </p>
           <h2>Membaca ukuran viewport</h2>
           <p>
-            Pada preset iPhone 17 Pro, layar berukuran 402 × 874 piksel CSS. Simulasi browser menyisakan 402 × 714 untuk halaman web. Matikan <strong>Show system bars</strong> untuk memakai tinggi layar penuh.
+            Layar iPhone 17 Pro berukuran 402 × 874 piksel CSS. Di v0.3.0, tinggi area di atas bilah Safari bertambah dari 714 menjadi 754 piksel saat bilah mengecil. Matikan <strong>Show system bars</strong> untuk memakai tinggi layar penuh.
           </p>
+          <h2>Pengaturan browser di <Link href="/id/changelog#v0.3.0">v0.3.0</Link> (belum dirilis)</h2>
+          <p>
+            Pilih perangkat di <strong>Device library</strong>. Saku otomatis menampilkan bilah Safari untuk iPhone dan iPad, Samsung Internet untuk Galaxy, dan Chrome untuk perangkat Android lainnya.
+          </p>
+          <p>Aktifkan <strong>Show system bars</strong>, lalu buka <strong>Viewport settings</strong>. Di bagian <strong>Browser bars</strong> ada dua pengaturan.</p>
+          <ul>
+            <li><strong>Toolbar</strong> menggunakan mode <strong>Dynamic</strong> secara default. Gulir ke bawah agar bilah mengecil atau menghilang, lalu ke atas agar muncul kembali. Pilih <strong>Expanded</strong> agar bilah selalu terbuka atau <strong>Minimized</strong> agar tetap ringkas.</li>
+            <li><strong>Bar theme</strong> mengatur warna bilah. <strong>Match page</strong> mengikuti warna latar di tepi halaman. Pilih <strong>Light</strong> untuk tampilan terang atau <strong>Dark</strong> untuk tampilan gelap.</li>
+          </ul>
           <p>
             <strong>Show frame</strong> mengatur tampilan bingkai perangkat. Zoom dan <strong>Fit to window</strong> mengubah skala visual tanpa mengubah dimensi CSS. Saku memakai mesin render, input, dan kerapatan piksel Chrome desktop. Uji gestur sentuh dan perilaku khusus browser pada perangkat asli.
           </p>
@@ -60,10 +69,17 @@ export function DocsView({ locale }: { locale: Locale }) {
         <p>Open a website in desktop Chrome, then click the pocket icon in the toolbar. Saku opens a fresh copy of the current URL inside a device frame.</p>
         <InstallLink locale="en" />
         <h2>Choose a screen</h2>
-        <p>Open <strong>Device library</strong> to search 40 phone and tablet presets by model, brand or dimensions. To test a specific breakpoint, enter a width and height in <strong>Viewport settings</strong> and choose <strong>Apply</strong>. Each value must be a whole number from 1 to 16,384.</p>
+        <p>Open <strong>Device library</strong> to search phone and tablet presets by model, brand or dimensions. To test a specific breakpoint, enter a width and height in <strong>Viewport settings</strong> and choose <strong>Apply</strong>. Each value must be a whole number from 1 to 16,384.</p>
         <p>Try a width of 375 CSS pixels, then 390. Check whether a long label still fits. Rotate the device to see how your layout handles a shorter viewport.</p>
         <h2>Read the viewport</h2>
-        <p>On the iPhone 17 Pro preset, the screen measures 402 × 874 CSS pixels. The simulated browser leaves 402 × 714 for the page. Turn off <strong>Show system bars</strong> to use the full height.</p>
+        <p>The iPhone 17 Pro screen measures 402 × 874 CSS pixels. In v0.3.0, the area above the Safari toolbar grows from 714 to 754 pixels as it shrinks. Turn off <strong>Show system bars</strong> to use the full height.</p>
+        <h2>Browser settings in <Link href="/changelog#v0.3.0">v0.3.0</Link> (unreleased)</h2>
+        <p>The device you choose in <strong>Device library</strong> determines the toolbar. iPhones and iPads use the Safari layout, Galaxy devices use Samsung Internet, and other Android devices use Chrome.</p>
+        <p>Turn on <strong>Show system bars</strong>, then open <strong>Viewport settings</strong> to see both options under <strong>Browser bars</strong>.</p>
+        <ul>
+          <li><strong>Toolbar</strong> defaults to <strong>Dynamic</strong>. Scroll down to shrink or hide the address bar and up to bring it back. To keep it in one position, choose <strong>Expanded</strong> or <strong>Minimized</strong>.</li>
+          <li><strong>Bar theme</strong> controls the bars’ colors. <strong>Match page</strong> uses the background colors at the edges of the page. Choose <strong>Light</strong> or <strong>Dark</strong> for a fixed theme.</li>
+        </ul>
         <p><strong>Show frame</strong> toggles the enclosure. Zoom and <strong>Fit to window</strong> change the visual scale while keeping the same CSS dimensions. Saku uses desktop Chrome’s engine, input and pixel density. Test touch gestures and browser-specific behavior on real hardware.</p>
         <h2>Refresh or exit</h2>
         <p>Reload the preview after editing your site. To change sites, use Chrome’s address bar. To return to the original page, close any panels and press <kbd>Esc</kbd> or choose <strong>Exit simulator</strong>. Download any captures first.</p>
