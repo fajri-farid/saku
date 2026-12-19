@@ -24,7 +24,7 @@ export function DocsView({ locale }: { locale: Locale }) {
           <p>
             Layar iPhone 17 Pro berukuran 402 × 874 piksel CSS. Di v0.3.0, tinggi area di atas bilah Safari bertambah dari 714 menjadi 754 piksel saat bilah mengecil. Matikan <strong>Show system bars</strong> untuk memakai tinggi layar penuh.
           </p>
-          <h2>Pengaturan browser di <Link href="/id/changelog#v0.3.0">v0.3.0</Link> (belum dirilis)</h2>
+          <h2>Pengaturan browser di <Link href="/id/changelog#v0.3.0">v0.3.0</Link></h2>
           <p>
             Pilih perangkat di <strong>Device library</strong>. Saku otomatis menampilkan bilah Safari untuk iPhone dan iPad, Samsung Internet untuk Galaxy, dan Chrome untuk perangkat Android lainnya.
           </p>
@@ -73,7 +73,7 @@ export function DocsView({ locale }: { locale: Locale }) {
         <p>Try a width of 375 CSS pixels, then 390. Check whether a long label still fits. Rotate the device to see how your layout handles a shorter viewport.</p>
         <h2>Read the viewport</h2>
         <p>The iPhone 17 Pro screen measures 402 × 874 CSS pixels. In v0.3.0, the area above the Safari toolbar grows from 714 to 754 pixels as it shrinks. Turn off <strong>Show system bars</strong> to use the full height.</p>
-        <h2>Browser settings in <Link href="/changelog#v0.3.0">v0.3.0</Link> (unreleased)</h2>
+        <h2>Browser settings in <Link href="/changelog#v0.3.0">v0.3.0</Link></h2>
         <p>The device you choose in <strong>Device library</strong> determines the toolbar. iPhones and iPads use the Safari layout, Galaxy devices use Samsung Internet, and other Android devices use Chrome.</p>
         <p>Turn on <strong>Show system bars</strong>, then open <strong>Viewport settings</strong> to see both options under <strong>Browser bars</strong>.</p>
         <ul>

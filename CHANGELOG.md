@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-12-19
 
 The address bar now shrinks or hides as you scroll down. Scroll up to bring it back.
 
@@ -65,5 +65,7 @@ Saku’s first release lets you preview websites and local projects at phone and
 - Use Saku to check responsive layout in Chrome. For iOS or Android behavior, test on the device itself.
 - Some sites block previews. Chrome also blocks extensions on built-in pages such as Settings.
 
+[0.3.0]: https://github.com/fajri-farid/saku/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/fajri-farid/saku/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/fajri-farid/saku/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/fajri-farid/saku/releases/tag/v0.1.0

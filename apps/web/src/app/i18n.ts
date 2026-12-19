@@ -61,7 +61,7 @@ export interface ReleaseSectionCopy {
 export interface ReleaseNoteCopy {
   version: string;
   published?: { date: string; label: string };
-  tag: string;
+  tag?: string;
   summary: string;
   demo?: {
     mp4: string;
@@ -461,7 +461,8 @@ export const copy: Record<Locale, SiteCopy> = {
       releases: [
         {
           version: "v0.3.0",
-          tag: "Unreleased",
+          published: { date: "2026-12-19", label: "December 19, 2026" },
+          tag: "Latest release",
           summary: "The address bar now shrinks as you scroll down, leaving more room for your page.",
           demo: {
             mp4: "/saku-v030-demo.mp4",
@@ -500,7 +501,6 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           version: "v0.2.0",
           published: { date: "2026-12-19", label: "December 19, 2026" },
-          tag: "Latest release",
           summary:
             "Previously, sites that block embedded previews stopped at the Preview unavailable screen. Saku now opens those pages directly inside the device frame with no extra permissions.",
           demo: {
@@ -853,7 +853,8 @@ export const copy: Record<Locale, SiteCopy> = {
       releases: [
         {
           version: "v0.3.0",
-          tag: "Belum dirilis",
+          published: { date: "2026-12-19", label: "19 Desember 2026" },
+          tag: "Rilis terbaru",
           summary: "Di pratinjau ponsel, bilah alamat kini bisa mengecil saat Anda menggulir ke bawah. Gulir ke atas untuk membukanya kembali.",
           demo: {
             mp4: "/saku-v030-demo.mp4",
@@ -892,7 +893,6 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           version: "v0.2.0",
           published: { date: "2026-12-19", label: "19 Desember 2026" },
-          tag: "Rilis terbaru",
           summary:
             "Sebelumnya, situs yang memblokir pratinjau tersemat berhenti di layar Preview unavailable. Kini Saku membuka halaman tersebut langsung di dalam bingkai perangkat tanpa izin tambahan.",
           demo: {
