@@ -31,7 +31,7 @@ export function ChangelogView({ locale }: { locale: Locale }) {
                 <header className="release-rail">
                   <div className="release-rail-top">
                     <h2 className="release-version">{release.version}</h2>
-                    <span className="release-tag">{release.tag}</span>
+                    {release.tag && <span className="release-tag">{release.tag}</span>}
                   </div>
                   {release.published && (
                     <time className="release-date" dateTime={release.published.date}>

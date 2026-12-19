@@ -19,7 +19,7 @@ Check whether a keyboard covers your checkout button or the last message in a ch
 
 The new controls reset when you exit. The keyboard and guides are visual estimates in desktop Chrome. They do not change the site's native keyboard, touch events or CSS safe area values.
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-12-19
 
 The address bar now shrinks or hides as you scroll down. Scroll up to bring it back.
 
@@ -85,5 +85,7 @@ Saku’s first release lets you preview websites and local projects at phone and
 - Some sites block previews. Chrome also blocks extensions on built-in pages such as Settings.
 
 [0.4.0]: https://github.com/fajri-farid/saku/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/fajri-farid/saku/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/fajri-farid/saku/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/fajri-farid/saku/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/fajri-farid/saku/releases/tag/v0.1.0

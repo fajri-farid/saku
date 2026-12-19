@@ -20,9 +20,9 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-0.1.1-244533" alt="Version 0.1.1">
+    <img src="https://img.shields.io/badge/Version-0.3.0-244533" alt="Version 0.3.0">
     <img src="https://img.shields.io/badge/Chrome-Extension-182A25?logo=googlechrome&logoColor=C5F3AA" alt="Chrome Extension">
-    <a href="CHANGELOG.md">Coming in v0.4.0 · Keyboard preview and safe areas</a>
+    <a href="CHANGELOG.md">What’s new in v0.3.0 · 43 device presets</a>
     <img src="https://img.shields.io/badge/Privacy-Local--first-182A25" alt="Local-first privacy">
   </p>
 
@@ -48,6 +48,8 @@
 ## Why Saku
 
 **Saku** (Indonesian for *pocket*) is a free, open-source Chrome extension for checking how your website looks on phones and tablets without breaking your flow.
+
+[Saku v0.3.0](CHANGELOG.md) adds iPhone 11, iPhone 13 mini, and Pixel 8a, with scroll-driven browser bars that match each device.
 
 In the [v0.4.0 development build](apps/extension/README.md#install-locally), open **Viewport settings** to check forms with a simulated keyboard, highlight safe areas and compare the space above browser controls. [Try a mobile checkout](apps/extension/README.md#check-a-mobile-form).
 

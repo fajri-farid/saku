@@ -28,7 +28,7 @@ export function DocsView({ locale }: { locale: Locale }) {
           <p>Pilih preset, aktifkan <strong>Show system bars</strong>, lalu buka <strong>Viewport settings</strong>. Di <strong>Keyboard</strong>, pilih <strong>On focus</strong>. Pilih kolom email dan ketik dengan keyboard komputer. Gunakan <strong>Always show</strong> agar keyboard tetap terlihat saat memutar perangkat.</p>
           <p>Aktifkan <strong>Show safe areas</strong> untuk melihat tepi yang mungkin menutupi tombol. <strong>Screen</strong> adalah ukuran layar, <strong>Page</strong> adalah ukuran iframe, dan <strong>Visible area</strong> memperkirakan ruang di atas bilah dan keyboard. Jika situs menolak iframe, <strong>Page container</strong> menunjukkan ukuran wadah halaman.</p>
           <p>Di ponsel Android, bandingkan <strong>Gestures</strong> dengan <strong>Three buttons</strong> di <strong>Navigation</strong>. Untuk menggeser daftar horizontal dengan mouse, aktifkan <strong>Drag to scroll</strong>. Tahan Shift untuk memilih teks.</p>
-          <h2>Pengaturan browser di <Link href="/id/changelog#v0.3.0">v0.3.0</Link> (belum dirilis)</h2>
+          <h2>Pengaturan browser di <Link href="/id/changelog#v0.3.0">v0.3.0</Link></h2>
           <p>
             Pilih perangkat di <strong>Device library</strong>. Saku otomatis menampilkan bilah Safari untuk iPhone dan iPad, Samsung Internet untuk Galaxy, dan Chrome untuk perangkat Android lainnya.
           </p>
@@ -81,7 +81,7 @@ export function DocsView({ locale }: { locale: Locale }) {
         <p>Pick a preset, enable <strong>Show system bars</strong> and open <strong>Viewport settings</strong>. Set <strong>Keyboard</strong> to <strong>On focus</strong>. Focus an email field and type with your computer keyboard. Choose <strong>Always show</strong> to keep the keyboard visible while rotating.</p>
         <p>Enable <strong>Show safe areas</strong> to highlight edges that might cover a button. <strong>Screen</strong> shows the preset size, <strong>Page</strong> measures the iframe and <strong>Visible area</strong> estimates the space above the bars and keyboard. When a site blocks embedding, <strong>Page container</strong> measures the fitted page container.</p>
         <p>On Android phones, compare <strong>Gestures</strong> and <strong>Three buttons</strong> under <strong>Navigation</strong>. Enable <strong>Drag to scroll</strong> to pan a horizontal list with your mouse. Hold Shift to select text.</p>
-        <h2>Browser settings in <Link href="/changelog#v0.3.0">v0.3.0</Link> (unreleased)</h2>
+        <h2>Browser settings in <Link href="/changelog#v0.3.0">v0.3.0</Link></h2>
         <p>The device you choose in <strong>Device library</strong> determines the toolbar. iPhones and iPads use the Safari layout, Galaxy devices use Samsung Internet, and other Android devices use Chrome.</p>
         <p>Turn on <strong>Show system bars</strong>, then open <strong>Viewport settings</strong> to see both options under <strong>Browser bars</strong>.</p>
         <ul>
