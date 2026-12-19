@@ -1,3 +1,4 @@
+import { defaults, toolbarScroll } from '../lib/simulation';
 import { describe, expect, it } from 'vitest';
 import { devices, defaultDevice } from '../lib/devices';
 import { geometry } from '../lib/hardware';
@@ -65,13 +66,33 @@ describe('simulated browser layout', () => {
     expect(viewport(restore({ device: 'galaxy-s26', rotated: true }))).toMatchObject({ width: 695, height: 274 });
     expect(viewport(restore({ device: 'galaxy-s26' }))).toMatchObject({ width: 360, height: 639 });
   });
+
+  it.each([
+    ['iphone-17-pro', 714, 754, 812],
+    ['iphone-17-pro-max', 796, 836, 894],
+    ['iphone-17', 714, 754, 812],
+    ['iphone-air', 746, 786, 844],
+  ] as const)('extends Safari under both toolbar states on %s', (device, small, large, renderHeight) => {
+    const prefs = restore({ device });
+    expect(viewport(prefs)).toMatchObject({ height: small, renderHeight, overlay: 98 });
+    expect(viewport(prefs, true)).toMatchObject({ height: large, renderHeight, overlay: 58 });
+    expect(viewport({ ...prefs, rotated: true }).overlay).toBe(0);
+  });
+
+  it('ignores a saved Chrome override on Galaxy and retracts Chrome on Pixel', () => {
+    const prefs = restore({ device: 'galaxy-s26', profile: 'chrome' });
+    expect(viewport(prefs).height).toBe(639);
+    expect(viewport(prefs, true)).toMatchObject({ profile: 'samsung', height: 671, overlay: 0 });
+    const pixel = viewport(restore({ device: 'pixel-8a' }), true);
+    expect(pixel.renderHeight + pixel.inset.status).toBe(pixel.displayHeight);
+  });
 });
 
 describe('local settings', () => {
   it('drops corrupt or unrelated fields', () => {
     expect(restore({ device: 'removed', custom: { width: 30 }, frame: 0, rotated: 'false',
       zoom: Infinity, extra: true })).toEqual({
-      device: defaultDevice.id, custom: null, rotated: false, zoom: null, frame: true, system: true,
+      ...defaults, device: defaultDevice.id, custom: null, rotated: false, zoom: null, frame: true, system: true,
     });
   });
 
@@ -83,5 +104,53 @@ describe('local settings', () => {
 
   it.each([0, -1, 1.1, NaN, Infinity, 16385, '123', null])('rejects %s', value => {
     expect(validDimension(value)).toBe(false);
+  });
+});
+
+describe('simulation profiles', () => {
+  it('validates stored controls and keeps old preferences', () => {
+    expect(restore({ profile: 'constructor', toolbar: [], appearance: 1, finish: null, system: false }))
+      .toMatchObject({ ...defaults, system: false });
+    const saved = { profile: 'samsung', toolbar: 'minimized', appearance: 'dark', finish: 'blue' };
+    const prefs = restore(saved);
+    expect(prefs).toMatchObject({ toolbar: 'minimized', appearance: 'dark' });
+    expect(prefs).not.toHaveProperty('profile');
+    expect(prefs).not.toHaveProperty('finish');
+  });
+
+  it.each(devices)('uses the device browser for $name in both orientations', device => {
+    const expected = device.brand === 'Apple' ? 'safari' : device.brand === 'Samsung' ? 'samsung' : 'chrome';
+    for (const rotated of [true, false]) {
+      const prefs = restore({ profile: 'standalone', rotated, device: device.id });
+      const full = viewport(prefs);
+      const mini = viewport(prefs, true);
+      expect(full.profile).toBe(expected);
+      expect(mini).toMatchObject({ profile: expected, width: full.width, outerWidth: full.outerWidth, outerHeight: full.outerHeight });
+      expect(mini.height - full.height).toBe(full.inset.address - mini.inset.address);
+      expect(mini.height).toBeGreaterThan(full.height);
+      expect(viewport({ ...prefs, toolbar: 'expanded' }, true)).toEqual(full);
+      expect(viewport({ ...prefs, toolbar: 'minimized' })).toEqual(mini);
+      expect(viewport({ ...prefs, system: false }, true).height).toBe(full.displayHeight);
+    }
+  });
+
+  it('ignores incompatible browser selections from older preferences', () => {
+    expect(viewport(restore({ profile: 'chrome' }))).toMatchObject({ bottom: true, profile: 'safari' });
+    expect(viewport(restore({ device: 'galaxy-s26' }))).toMatchObject({ bottom: true, profile: 'samsung' });
+    expect(viewport(restore({ device: 'pixel-8a', profile: 'safari' }))).toMatchObject({ bottom: false, profile: 'chrome' });
+    expect(viewport(restore({ device: 'iphone-13-mini' })).model.smallNotch).toBe(true);
+    expect(viewport(restore({ profile: 'safari', custom: { width: 320, height: 480 } }), true))
+      .toMatchObject({ width: 320, height: 480, minimized: false });
+  });
+
+  it('accumulates scroll, ignores jitter and resists a clamp at the bottom', () => {
+    const decide = toolbarScroll(0);
+    expect(decide(15, 200, false)).toBe(false);
+    expect(decide(30, 200, false)).toBe(true);
+    expect(decide(200, 200, true)).toBe(true);
+    expect(decide(146, 146, true)).toBe(true);
+    expect(decide(139, 146, true)).toBe(true);
+    expect(decide(120, 146, true)).toBe(false);
+    expect(decide(0, 146, true)).toBe(false);
   });
 });

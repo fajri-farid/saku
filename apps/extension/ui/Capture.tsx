@@ -145,6 +145,7 @@ export function Capture({ mode, select, target, busy, lock }: {
     const controller = new AbortController();
     job.current = controller;
     setError('');
+    target.toggleAttribute('data-website', !device);
     lock(true);
     setProgress('…');
     select(null);
@@ -173,6 +174,7 @@ export function Capture({ mode, select, target, busy, lock }: {
     } finally {
       job.current = null;
       finish.current = null;
+      target.removeAttribute('data-website');
       target.removeAttribute('data-pointer');
       lock(false);
       setRecording(false);

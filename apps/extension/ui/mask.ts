@@ -10,7 +10,7 @@ export function deviceMask(target: HTMLElement, width: number, height: number) {
   const radius = parseFloat(body.style.borderRadius) * width / target.offsetWidth;
   shape.roundRect((rect.x - bounds.x) * sx, (rect.y - bounds.y) * sy,
     rect.width * sx, rect.height * sy, radius);
-  for (const button of body.querySelectorAll<HTMLElement>('.volume, .power')) {
+  for (const button of body.querySelectorAll<HTMLElement>('.volume, .power, .volume-up, .switch, .camera-key')) {
     const edge = button.getBoundingClientRect();
     shape.rect((edge.x - bounds.x) * sx, (edge.y - bounds.y) * sy, edge.width * sx, edge.height * sy);
   }

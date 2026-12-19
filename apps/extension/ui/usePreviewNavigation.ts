@@ -1,52 +1,28 @@
 import { useEffect, useState } from 'react';
 
-interface FrameNavigation extends EventTarget {
-  canGoBack: boolean;
-  canGoForward: boolean;
-  back(): { finished: Promise<unknown> };
-  forward(): { finished: Promise<unknown> };
-}
-
-function navigationFor(frame: HTMLIFrameElement | null) {
-  const doc = frame?.contentDocument;
-  if (!doc || doc.URL === 'about:blank') return;
-  return (doc.defaultView as (Window & { navigation?: FrameNavigation }) | null)?.navigation;
-}
-
-// Use the child navigation stack only. Calling history.back() on the host
-// could leave the original page when the preview has no earlier entry.
-export function usePreviewNavigation(frame: HTMLIFrameElement | null) {
-  const [state, setState] = useState({ back: false, forward: false, available: false });
+export function usePreviewAddress(frame: HTMLIFrameElement | null) {
+  const [address, setAddress] = useState<{ frame: HTMLIFrameElement; url: string | undefined }>();
   useEffect(() => {
     if (!frame) return;
-    let current: FrameNavigation | undefined;
+    let navigation: EventTarget | undefined;
     function sync() {
-      const next = navigationFor(frame);
-      if (current !== next) {
-        current?.removeEventListener('currententrychange', sync);
-        current = next;
-        current?.addEventListener('currententrychange', sync);
+      if (!frame) return;
+      const page = frame.contentDocument;
+      const next = (page?.defaultView as (Window & { navigation?: EventTarget }) | null)?.navigation;
+      if (navigation !== next) {
+        navigation?.removeEventListener('currententrychange', sync);
+        navigation = next;
+        navigation?.addEventListener('currententrychange', sync);
       }
-      setState({
-        back: !!current?.canGoBack,
-        forward: !!current?.canGoForward,
-        available: !!frame?.contentDocument && frame.contentDocument.URL !== 'about:blank',
-      });
+      setAddress({ frame, url: page?.URL });
     }
     frame.addEventListener('load', sync);
     sync();
     return () => {
       frame.removeEventListener('load', sync);
-      current?.removeEventListener('currententrychange', sync);
+      navigation?.removeEventListener('currententrychange', sync);
     };
   }, [frame]);
 
-  function travel(direction: 'back' | 'forward') {
-    const nav = navigationFor(frame);
-    if (!nav || !(direction === 'back' ? nav.canGoBack : nav.canGoForward)) return;
-    // A new navigation can cancel an in-flight traversal.
-    void nav[direction]().finished.catch(() => undefined);
-  }
-
-  return { ...state, travel };
+  return address?.frame === frame ? address?.url : undefined;
 }

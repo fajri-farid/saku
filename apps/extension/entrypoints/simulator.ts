@@ -4,6 +4,7 @@ import { defineUnlistedScript } from 'wxt/utils/define-unlisted-script';
 import sans from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?inline';
 import mono from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?inline';
 import styles from '../ui/workspace.css?inline';
+import simulation from '../ui/simulation.css?inline';
 import { Workspace } from '../ui/Workspace';
 import { restore } from '../lib/viewport';
 
@@ -24,7 +25,7 @@ export default defineUnlistedScript(() => {
   host.style.setProperty('all', 'initial', 'important');
   const shadow = host.attachShadow({ mode: 'closed' });
   const sheet = new CSSStyleSheet();
-  sheet.replaceSync(styles);
+  sheet.replaceSync(styles + '\n' + simulation);
   shadow.adoptedStyleSheets = [sheet];
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-label', 'Saku simulator');
