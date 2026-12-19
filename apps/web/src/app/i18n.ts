@@ -461,7 +461,8 @@ export const copy: Record<Locale, SiteCopy> = {
       releases: [
         {
           version: "v0.2.0",
-          tag: "Unreleased",
+          published: { date: "2026-12-19", label: "December 19, 2026" },
+          tag: "Latest release",
           summary:
             "Previously, sites that block embedded previews stopped at the Preview unavailable screen. Saku now opens those pages directly inside the device frame with no extra permissions.",
           demo: {
@@ -814,7 +815,8 @@ export const copy: Record<Locale, SiteCopy> = {
       releases: [
         {
           version: "v0.2.0",
-          tag: "Belum dirilis",
+          published: { date: "2026-12-19", label: "19 Desember 2026" },
+          tag: "Rilis terbaru",
           summary:
             "Sebelumnya, situs yang memblokir pratinjau tersemat berhenti di layar Preview unavailable. Kini Saku membuka halaman tersebut langsung di dalam bingkai perangkat tanpa izin tambahan.",
           demo: {

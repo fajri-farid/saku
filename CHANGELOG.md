@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-19
 
 Previously, websites that block embedded previews stopped at the **Preview unavailable** screen and could not be checked inside Saku. You can now preview those pages directly inside the device frame with the same three minimal Chrome permissions.
 
