@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0] - Unreleased
+
+The address bar now shrinks or hides as you scroll down. Scroll up to bring it back.
+
+### Added
+
+- The browser toolbar follows the selected device. iPhones and iPads use the Safari layout, Galaxy devices use Samsung Internet, and other Android devices use Chrome.
+- Try iPhone 11, iPhone 13 mini, and Pixel 8a in **Device library**. There are now 43 phone and tablet presets.
+
+### Changed
+
+- In portrait on phones, the page scrolls behind Safari’s floating address bar to the bottom of the screen.
+- On Pixel, Xiaomi, and vivo phones, the address bar hides when you scroll down.
+- **Refresh website** is the only active button in the simulated toolbar. Clicks elsewhere on the floating Safari bar reach the page underneath.
+- **Website only** and **Full page** screenshots hide the floating toolbar. Its size stays fixed during recording.
+
+Desktop Chrome renders every preview, including the Safari layout.
+
 ## [0.2.0] - 2026-12-19
 
 Previously, websites that block embedded previews stopped at the **Preview unavailable** screen and could not be checked inside Saku. You can now preview those pages directly inside the device frame with the same three minimal Chrome permissions.
