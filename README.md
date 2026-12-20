@@ -51,6 +51,8 @@
 
 [Saku v0.3.0](CHANGELOG.md) adds iPhone 11, iPhone 13 mini, and Pixel 8a, with scroll-driven browser bars that match each device.
 
+The [v0.5.0 development build](apps/extension/README.md#check-a-responsive-layout-in-v050-unreleased) adds foldable, laptop, monitor, TV and watch previews. Enter a custom size or star devices for quick access.
+
 In the [v0.4.0 development build](apps/extension/README.md#install-locally), open **Viewport settings** to check forms with a simulated keyboard, highlight safe areas and compare the space above browser controls. [Try a mobile checkout](apps/extension/README.md#check-a-mobile-form).
 
 ## Features
