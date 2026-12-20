@@ -6,6 +6,7 @@ import { Kubi } from './Kubi';
 import { PageLayout, useLayoutQueries } from './PageLayout';
 
 interface Props {
+  touchPointer: boolean;
   controls: (value: LiveControls | null) => void;
   onPage: (page: Document | null) => void;
   onFrame: (element: HTMLIFrameElement | null) => void;
@@ -20,7 +21,7 @@ interface Props {
   reload: () => void;
 }
 
-export function Preview({ width, height, overlay, floating, minimized, busy, exit, reload,
+export function Preview({ touchPointer, width, height, overlay, floating, minimized, busy, exit, reload,
   onFrame, onPage, safeSide, controls }: Props) {
   const [live, setLive] = useState<'off' | 'on' | 'failed'>('off');
   const [layout, setLayout] = useState(false);
@@ -62,6 +63,11 @@ export function Preview({ width, height, overlay, floating, minimized, busy, exi
   useEffect(() => {
     const ring = pointer.current;
     if (!page || !ring) return;
+    ring.hidden = true;
+    if (!touchPointer) return;
+    const cursor = new page.defaultView!.CSSStyleSheet();
+    cursor.replaceSync(':root, body, body * { cursor: none !important; }');
+    page.adoptedStyleSheets = [...page.adoptedStyleSheets, cursor];
     const events = new AbortController();
     const options = { capture: true, signal: events.signal };
     function move(event: PointerEvent) {
@@ -77,8 +83,12 @@ export function Preview({ width, height, overlay, floating, minimized, busy, exi
     page.addEventListener('pointerout', e => { if (!e.relatedTarget) hide(); }, options);
     page.addEventListener('pointercancel', hide, options);
     page.defaultView?.addEventListener('blur', hide, options);
-    return () => { hide(); events.abort(); };
-  }, [page]);
+    return () => {
+      hide();
+      events.abort();
+      page.adoptedStyleSheets = page.adoptedStyleSheets.filter(sheet => sheet !== cursor);
+    };
+  }, [page, touchPointer]);
 
   function loaded(event: SyntheticEvent<HTMLIFrameElement>) {
     // Cross-origin navigation and Chrome's blocked-frame document are both opaque.
@@ -99,7 +109,7 @@ export function Preview({ width, height, overlay, floating, minimized, busy, exi
     if (view) {
       const sheet = new view.CSSStyleSheet();
       sheet.replaceSync(`
-        :root, body, body * { cursor: none !important; scrollbar-width: none !important; scrollbar-gutter: auto !important; }
+        :root, body, body * { scrollbar-width: none !important; scrollbar-gutter: auto !important; }
         ::-webkit-scrollbar { display: none !important; }
         :root { overscroll-behavior: contain; }
       `);

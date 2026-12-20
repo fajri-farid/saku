@@ -96,7 +96,7 @@ export function MobileKeyboard({ screen, height, layout, dismiss, busy }: {
   const inlineDismiss = style === 'ipados' && !numpad;
   const iosChin = style === 'ios' && !screen.landscape;
   const accentAction = layout === 'search' || layout === 'url' || style === 'pixel' || style === 'android' || numpad;
-  const padL = screen.landscape ? Math.max(screen.safeSide, screen.inset.left, 14) : undefined;
+  const padL = screen.landscape ? Math.max(screen.safeSide, screen.foldable?.safariViewport ? 0 : screen.inset.left, 14) : undefined;
   const padR = screen.landscape ? Math.max(screen.safeSide, screen.inset.right, 14) : undefined;
   const inlineStyle = {
     height,

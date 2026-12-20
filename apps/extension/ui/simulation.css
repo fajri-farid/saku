@@ -10,27 +10,27 @@
 @media (min-width: 790px) {
   .settings + main { margin-right: 390px; margin-left: 8px; }
 }
-.shell { --metal: #25262a; --shine: #85868b; }
+.shell { --metal: #272727; --shine: #878787; }
 .hardware {
   background: linear-gradient(128deg, var(--metal), var(--shine) 12%, var(--metal) 24% 41%,
     var(--shine) 55%, var(--metal) 75%, var(--shine));
-  box-shadow: inset 0 0 0 1px #141518, inset 0 0 0 2px #ffffff45,
-    inset 0 0 0 3px #1113, 0 14px 23px -13px #17182052, 0 2px 5px #0003;
+  box-shadow: inset 0 0 0 1px #161616, inset 0 0 0 2px #ffffff45,
+    inset 0 0 0 3px #1113, 0 14px 23px -13px #1a1a1a52, 0 2px 5px #0003;
 }
 .hardware .antenna {
-  top: 10%; width: 100%; height: 4px; border-inline: 4px solid #11121699;
+  top: 10%; width: 100%; height: 4px; border-inline: 4px solid #13131399;
 }
 .hardware .antenna.lower { top: 89%; }
 .hardware::before { box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #ffffff14; }
 .shell .lens:is(.island,.compact) {
-  background: linear-gradient(176deg,#0f1013,#010102 55%);
-  box-shadow: inset 0 0 0 1px #1b1c20, 0 1px 0 #fff1;
+  background: linear-gradient(176deg,#111111,#010101 55%);
+  box-shadow: inset 0 0 0 1px #1d1d1d, 0 1px 0 #fff1;
 }
 .shell .lens.notch::before {
-  background: repeating-linear-gradient(90deg,#303034 0 1px,#151518 1px 2px);
+  background: repeating-linear-gradient(90deg,#313131 0 1px,#161616 1px 2px);
 }
-.shell .camera-key { border-radius: 4px; background: linear-gradient(90deg,#17171b,#5d5e62,#212227); }
-.shell[data-body=classic] .home { border-color: #34353a; box-shadow: inset 0 1px 2px #ffffff26; }
+.shell .camera-key { border-radius: 4px; background: linear-gradient(90deg,#181818,#5f5f5f,#232323); }
+.shell[data-body=classic] .home { border-color: #363636; box-shadow: inset 0 1px 2px #ffffff26; }
 .shell[data-body=notch] .switch { height: 3%; top: 14%; }
 .shell[data-body=ultra] .hardware .volume { top: 20%; }
 .hardware > :is(.power,.volume,.volume-up,.switch,.camera-key) {
@@ -175,7 +175,7 @@
 .tablet-notch {
   position: absolute; z-index: 1; pointer-events: none; right: 0; top: 50%;
   width: 14px; height: 96px; transform: translateY(-50%);
-  background: #060608; border-radius: 12px 0 0 12px;
+  background: #070707; border-radius: 12px 0 0 12px;
 }
 [data-wide=true] .tablet-notch {
   width: 96px; height: 14px; top: 0; left: 50%; transform: translateX(-50%);
@@ -197,7 +197,7 @@
 [data-profile=chrome] .navigation { flex-direction: row-reverse; }
 [data-profile=chrome] .gesture i { width: 30%; height: 4px; }
 .shell[data-body=tablet] .gesture i { width: 24%; }
-.shell[data-body=tablet] .hardware .tablet-lens { box-shadow: 0 0 0 2px #101014, inset 2px 1px 3px #050509; }
+.shell[data-body=tablet] .hardware .tablet-lens { box-shadow: 0 0 0 2px #111111, inset 2px 1px 3px #060606; }
 .screen-metrics { margin: 0; font-size: 13px; }
 .screen-metrics div { display: flex; justify-content: space-between; flex-wrap: wrap; padding-block: 3px; }
 .screen-metrics dd { margin: 0; font: 13px 'Saku Mono', monospace; }
@@ -551,3 +551,350 @@
 }
 @keyframes keyboard-in { from { opacity: .65; translate: 0 14px; } }
 @keyframes tip-in { from { opacity: 0; translate: 0 4px; } }
+
+/* Realistic and bezel-only SVG chassis for laptops, monitors, TVs and watches. */
+.hardware[data-chassis=true] {
+  background: none;
+  box-shadow: none;
+}
+.hardware[data-chassis=true]::before { display: none; }
+.chassis-svg {
+  display: block; width: 100%; height: 100%;
+  filter: drop-shadow(0 3px 6px #1818182c);
+}
+.mac-notch {
+  position: absolute; z-index: 2; pointer-events: none; top: 0; left: 50%;
+  transform: translateX(-50%); background: #080808;
+  border-radius: 0 0 10px 10px; display: grid; place-items: center;
+}
+.mac-notch::after {
+  content: ''; width: min(12px, 34%); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 42% 36%, #707070 .5px, #252525 2.5px, #070707 4.5px, #191919 5px);
+  box-shadow: 0 0 0 1.5px #131313;
+}
+[data-website] .mac-notch { display: none; }
+.settings input[type=checkbox][role=switch] {
+  appearance: none; width: 34px; height: 20px; padding: 2px; margin: 2px 0;
+  background: #72787a; border: 1px solid transparent; border-radius: 11px; flex: none;
+}
+.settings input[type=checkbox][role=switch]::before {
+  content: ''; display: block; width: 14px; height: 14px; border-radius: 50%; background: white;
+}
+.settings input[type=checkbox][role=switch]:checked { background: var(--forest); }
+.settings input[type=checkbox][role=switch]:checked::before { transform: translateX(14px); }
+.settings input[type=checkbox][role=switch]:enabled:hover { box-shadow: 0 0 0 3px #24453320; }
+.settings input[type=checkbox][role=switch]:disabled { opacity: .45; cursor: not-allowed; }
+.settings .simulation-option:has(input:disabled) { cursor: not-allowed; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .settings input[type=checkbox][role=switch]::before { transition: transform 140ms ease-out; }
+}
+@media (forced-colors: active) {
+  .settings input[type=checkbox][role=switch] { appearance: auto; }
+  .settings input[type=checkbox][role=switch]::before { display: none; }
+}
+/* Foldable hardware: hinge notches, T-cap bezel bumpers, closed spine, side keys, and UDC/corner lenses. */
+[data-kind=Foldable] .hardware {
+  box-shadow: inset 0 0 0 1px #161616, inset 0 0 0 2px #ffffff50,
+    inset 0 0 0 3.5px #1114, 0 16px 28px -14px #17171752, 0 2px 6px #0003;
+}
+[data-kind=Foldable] .hardware::before {
+  inset: 4.5px;
+  background: #080808;
+  box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #ffffff16;
+}
+/* Metal rails and the receiver stay on the physical chassis when it turns. */
+[data-model=foldable-galaxy-z-fold-6] { --metal: #323232; --shine: #b0b0b0; --spine: 10px; }
+[data-model=foldable-galaxy-z-fold-5] { --metal: #4b4b4b; --shine: #d5d5d5; --spine: 21px; }
+[data-model=foldable-pixel-9-pro-fold] { --metal: #656565; --shine: #ececec; --spine: 25px; }
+[data-model=foldable-iphone-duo] { --metal: #232323; --shine: #ababab; --spine: 13px; }
+[data-model=foldable-surface-duo] { --metal: #999999; --shine: #f6f6f6; }
+[data-kind=Foldable] .hardware + .display {
+  box-shadow: 0 0 0 1px #040404, 0 0 0 2px #ffffff15, 0 0 0 4px #0009;
+}
+[data-kind=Foldable] .hardware :is(.volume, .power, .volume-up) {
+  box-shadow: inset 0 0 0 1px #07070780, inset 0 2px 1px #fffd, inset 0 -2px 1px #fffa;
+}
+[data-kind=Foldable] .fold-receiver {
+  top: 5px; left: 50%; width: 15%; height: 3px; border-radius: 3px;
+  transform: translateX(calc(-50% + var(--spine) / 2));
+  background: repeating-linear-gradient(90deg,#141414 0 1px,#3c3c3c 1px 2px);
+  box-shadow: 0 1px 1px #ffffff1a, inset 0 1px 1px black;
+}
+[data-kind=Foldable] .hardware .volume { right: -3px; left: auto; top: 18%; height: 11%; width: 4px; }
+[data-kind=Foldable] .hardware .power { right: -2.5px; left: auto; top: 32%; height: 7.5%; width: 3.5px; }
+[data-model=foldable-pixel-9-pro-fold] .hardware .power { top: 30%; height: 8%; }
+[data-model=foldable-pixel-9-pro-fold] .hardware .volume { top: 45%; height: 12%; }
+[data-model=foldable-pixel-9-pro-fold][data-fold=closed] .hardware::before {
+  left: 26px; border-radius: 72px;
+}
+[data-model=foldable-pixel-9-pro-fold][data-fold=closed] .hardware {
+  background: linear-gradient(110deg,#9f9f9f,#ebebeb 23%,#9d9d9d 51%,#f3f3f3 77%,#8a8a8a);
+}
+[data-model=foldable-pixel-9-pro-fold][data-fold=closed] .hardware .fold-spine {
+  width: 6px; top: 9px; bottom: 9px; background: linear-gradient(90deg,#5b5b5b,#e0e0e0 66%,transparent);
+  box-shadow: none;
+}
+[data-model=foldable-pixel-9-pro-fold] .hardware .antenna { top: 24%; }
+[data-model=foldable-pixel-9-pro-fold] .hardware .antenna.lower { top: 72%; }
+[data-model=foldable-pixel-9-pro-fold][data-fold=closed] .status { padding-inline: 44px; }
+[data-kind=Foldable][data-laptop-fold=true] .hardware .power { right: -3px; top: 14%; height: 4.5%; width: 3.5px; }
+[data-kind=Foldable] .hardware .antenna { top: 8.5%; height: 4px; }
+[data-kind=Foldable] .hardware .antenna.lower { top: 90.5%; }
+[data-kind=Foldable][data-fold=closed] .hardware .antenna { border-left: 0; }
+[data-kind=Foldable] .fold-spine {
+  left: 0; top: 3px; bottom: 3px; width: var(--spine, 12px);
+  border-radius: 12px 2px 2px 12px;
+  background: linear-gradient(#fff3,transparent 8%,#0002 40%,#fff2 86%,transparent),
+    linear-gradient(90deg,#151515,var(--shine) 14%,var(--metal) 38% 78%,#111111 91%,var(--shine));
+  box-shadow: inset 0 1px 1px #ffffff85, inset 0 -1px 1px #000, 1px 0 1px #000;
+}
+[data-kind=Foldable][data-laptop-fold=true] .fold-spine { width: 14px; border-radius: 20px 0 0 20px; }
+[data-kind=Foldable] .fold-spine::before,
+[data-kind=Foldable] .fold-spine::after {
+  content: ''; position: absolute; left: 0; right: 1px; height: 2px;
+  background: #0c0c0c; box-shadow: 0 1px 0 #ffffff24;
+}
+[data-kind=Foldable] .fold-spine::before { top: 4.5%; }
+[data-kind=Foldable] .fold-spine::after { bottom: 4.5%; }
+[data-model=foldable-iphone-duo] .fold-spine { top: 8px; bottom: 8px; }
+[data-model=foldable-pixel-9-pro-fold] .fold-spine::before,
+[data-model=foldable-pixel-9-pro-fold] .fold-spine::after,
+[data-model=foldable-iphone-duo] .fold-spine::before,
+[data-model=foldable-iphone-duo] .fold-spine::after { display: none; }
+[data-model=foldable-iphone-duo] .hardware .power { top: 28.5%; height: 16%; }
+[data-model=foldable-iphone-duo] .hardware :is(.volume, .volume-up) {
+  top: -3px; left: 46%; height: 4px; width: 13%;
+  background: linear-gradient(var(--metal),var(--shine),var(--metal));
+}
+[data-model=foldable-iphone-duo][data-fold=closed] .hardware .volume-up { left: 62%; }
+[data-model=foldable-iphone-duo][data-fold=open] .hardware .volume { left: 72%; width: 6.5%; }
+[data-model=foldable-iphone-duo][data-fold=open] .hardware .volume-up { left: 80%; width: 6.5%; }
+[data-model=foldable-iphone-duo] .hardware .antenna { top: 13%; }
+[data-model=foldable-iphone-duo] .hardware .antenna.lower { top: 86%; }
+[data-model=foldable-iphone-duo][data-fold=open] .hardware .antenna { top: 9%; }
+[data-model=foldable-iphone-duo][data-fold=open] .hardware .antenna.lower { top: 90%; }
+[data-model=foldable-iphone-duo] .hardware::after {
+  content: ''; position: absolute; inset: 0 18% 0 21%;
+  --band: linear-gradient(#232323b3 5px, transparent 5px calc(100% - 5px), #232323b3 0);
+  background: var(--band) left / 6px 100% no-repeat, var(--band) right / 6px 100% no-repeat;
+}
+
+[data-kind=Foldable] .hinge-cap {
+  left: 50%; transform: translateX(-50%); width: 36px; height: 4.5px;
+  background: linear-gradient(90deg, #0d0d0d 0 3px, #808080 3px 6px, #282828 10px 26px, #808080 30px 33px, #0d0d0d 33px 36px);
+  box-shadow: inset 0 1px 0 #ffffff34;
+}
+[data-kind=Foldable] .hinge-cap.start { top: 0; border-radius: 0 0 2px 2px; }
+[data-kind=Foldable] .hinge-cap.end { bottom: 0; border-radius: 2px 2px 0 0; }
+[data-kind=Foldable] .hinge-cap::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+  width: 24px; height: 8px;
+  background: linear-gradient(180deg, #1e1e1e, #0d0d0d);
+  box-shadow: inset 0 0 0 1px #2f2f2f;
+}
+[data-kind=Foldable] .hinge-cap.start::after { top: 4.5px; border-radius: 0 0 6px 6px; }
+[data-kind=Foldable] .hinge-cap.end::after { bottom: 4.5px; border-radius: 6px 6px 0 0; }
+
+[data-kind=Foldable][data-samsung=true] .hinge-cap {
+  width: 52px; height: 7px;
+  background: linear-gradient(90deg, #161616, var(--shine) 5%, var(--metal) 45%, #030303 49% 51%, var(--shine) 55%, var(--metal) 96%, #161616);
+}
+[data-kind=Foldable][data-samsung=true] .hinge-cap::after {
+  width: 50px; height: 10px; background: linear-gradient(#282828,#131313);
+}
+[data-model=foldable-pixel-9-pro-fold] .hinge-cap::after {
+  height: 15px; width: 34px; background: linear-gradient(90deg,#181818,#565656,#181818);
+}
+[data-model=foldable-iphone-duo] .hinge-cap {
+  background: linear-gradient(90deg, var(--metal), var(--shine) 40%, #202020 48% 52%, var(--shine) 60%, var(--metal));
+  width: 13px;
+}
+[data-model=foldable-iphone-duo] .hinge-cap::after { display: none; }
+
+/* Two glass slabs, separated all the way through the bezel. */
+[data-surface=true] .hardware { background: linear-gradient(120deg,#aeaeae,#fff 28%,#b8b8b8 60%,#eee); }
+[data-surface=true] .hardware::before { inset: 6px; }
+[data-surface=true] .fold-spine { width: 7px; background: #bcbcbc; }
+[data-surface=true] .surface-joint, .hinge[data-surface=true] {
+  --joint-direction: 90deg;
+  background: linear-gradient(var(--joint-direction), #090909 0 32%,#222222 34%,#d7d7d7 36%,#969696 41%,
+    #474747 42%,#f6f6f6 47% 53%,#474747 58%,#969696 59%,#d7d7d7 64%,#222222 66%,#090909 68%);
+}
+[data-surface=true] .surface-joint { left: calc(50% - 17px); top: 0; bottom: 0; width: 34px; }
+[data-surface=true][data-fold=open] .hinge-cap {
+  z-index: 1; width: 50px; height: 37px; border-radius: 3px;
+  background: linear-gradient(#171717 1%,#fffb 4%,transparent 9% 90%,#ffffff94 95%,#090909),
+    linear-gradient(90deg,#272727,#f1f1f1 11%,#bebebe 21%,#f8f8f8 47%,#484848 49% 51%,#ebebeb 55%,#a7a7a7 88%,#292929);
+  box-shadow: 0 0 0 1px #171717, 0 1px 3px #0006;
+}
+[data-surface=true][data-fold=open] .hinge-cap.start { top: 5px; }
+[data-surface=true][data-fold=open] .hinge-cap.end { bottom: 5px; }
+[data-surface=true][data-fold=open] .hinge-cap::after { display: none; }
+[data-surface=true] .surface-earpiece {
+  top: 48px; left: 50%; transform: translateX(-50%); width: 68px; height: 5px;
+  border-radius: 4px; background: repeating-linear-gradient(90deg,#292929 0 1px,#141414 1px 2px);
+  box-shadow: inset 0 1px 1px #000, 0 1px #ffffff29;
+}
+[data-surface=true] .surface-lens {
+  top: 43px; left: calc(50% + 74px); width: 15px; height: 15px; border-radius: 50%;
+  background: radial-gradient(circle at 60% 35%, #767676 1px, #242424 3px, #090909 6px);
+  box-shadow: 0 0 0 2px #1c1c1c, 102px 0 0 4px #898989, 102px 0 0 6px #121212;
+}
+[data-surface=true][data-fold=open] .surface-earpiece { left: 75%; }
+[data-surface=true][data-fold=open] .surface-lens { left: calc(75% + 74px); }
+
+/* Zenbook Fold top bezel webcam + IR sensor */
+[data-laptop-fold=true] .webcam {
+  top: 15px; left: 50%; transform: translateX(-50%); width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 55% 35%, #767676 1px, #222222 3px, #090909 5px);
+  box-shadow: 0 0 0 1.5px #252525, 18px 0 0 -1px #202020, -18px 0 0 -1px #202020;
+}
+
+/* Foldable inner camera cutouts: under-display camera (Galaxy Z Fold) & corner hole (Pixel 9 Pro Fold) */
+.lens.udc {
+  left: 75%; top: 8px; opacity: .22;
+  background: radial-gradient(circle at 50% 50%, #272727 0 2px, #0c0c0c 4px, #1e1e1e 6px);
+}
+.lens.udc::after { display: none; }
+.lens.corner-right { left: auto; right: 20px; top: 7px; transform: none; }
+[data-wide=true][data-samsung=true] .lens.udc:not(.drop) { left: 8px; top: 25%; transform: translateY(-50%); }
+[data-wide=true] .lens.corner-right { left: 7px; right: auto; top: 20px; transform: none; }
+
+/* Foldable unfolded system chrome: sleek status & single-row browser bar */
+[data-kind=Foldable][data-fold=open] .status { padding: 0 22px; font-size: 13px; }
+[data-model=foldable-iphone-duo][data-fold=open] .status { padding-inline: 46px; }
+[data-model=foldable-pixel-9-pro-fold][data-fold=open] .status { padding-inline: 35px 52px; }
+[data-model=foldable-pixel-9-pro-fold][data-wide=true][data-fold=open] .status { padding-inline: 44px 35px; }
+[data-kind=Foldable][data-fold=open] .status .indicators { height: 15px; }
+[data-kind=Foldable][data-fold=open] .browser-bar { padding: 0 10px; gap: 6px; }
+[data-kind=Foldable][data-fold=open] .browser-bar svg { width: 19px; height: 19px; }
+[data-kind=Foldable][data-fold=open] .url-field { height: 34px; border-radius: 20px; }
+[data-kind=Foldable][data-fold=open] .url-field .domain { font-size: 14px; }
+[data-kind=Foldable][data-fold=open] .gesture i { width: 22%; height: 4px; }
+[data-surface=true][data-fold=open][data-axis=x] .gesture:has(i) { justify-content: space-around; padding-inline: 2%; }
+[data-surface=true][data-fold=open] .gesture i { width: 15%; }
+[data-surface=true][data-axis=x] .gesture .navigation { position: absolute; right: 6%; width: 36%; }
+[data-surface=true][data-fold=open][data-axis=x] .gesture:has(i)::after {
+  content: ''; width: 15%; height: 4px; background: currentColor; border-radius: 4px;
+}
+[data-model=foldable-iphone-duo] .lens.corner-right { top: 30px; right: 30px; }
+[data-model=foldable-iphone-duo][data-wide=true] .lens.corner-right { top: 30px; left: 30px; right: auto; }
+[data-model=foldable-iphone-duo] .lens.corner-right::after {
+  width: 19px; height: 19px;
+  background: radial-gradient(circle at 58% 40%,#616161 0 1px,#151515 3px,#030303 5px,#191919 8px,#121212);
+}
+.duo-column, .duo-actions, .duo-column .status, .duo-actions > span {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.duo-column {
+  position: absolute; inset: 0 0 0 auto; padding: 72px 11px 32px 0;
+  background: color-mix(in srgb, var(--ink) 4%, var(--bar-bg)); pointer-events: none;
+}
+[data-wide=true] .duo-column { left: 0; right: auto; padding: 72px 0 28px 11px; }
+.duo-column .status { padding: 0; gap: 5px; }
+.display[data-top] .duo-column .status { color: inherit; background: transparent; }
+[data-model=foldable-iphone-duo][data-fold=closed] .mobile-keyboard { right: 84px; }
+[data-model=foldable-iphone-duo][data-fold=closed][data-wide=true] .mobile-keyboard { right: 0; left: 84px; }
+.duo-column .status > svg { width: 12px; height: 12px; }
+.duo-column .status .signal {
+  display: grid; place-items: center; border: 3px solid; border-bottom-style: dotted;
+  border-radius: 50%; width: 40px; height: 40px;
+}
+.duo-column .signal svg { width: 21px; height: 21px; stroke-width: 3; }
+.duo-actions { margin-top: 21px; flex: 1; }
+.duo-actions > span, [data-profile=safari] .duo-address .url-field {
+  background: color-mix(in srgb, var(--field) 55%, var(--bar-bg));
+  box-shadow: inset 0 1px 1px #fff9, 0 0 0 1px #1215212e, 0 2px 6px #0e172409;
+  border-radius: 32px; height: 48px;
+}
+.duo-actions > span { width: 48px; justify-content: center; }
+.duo-actions > span:last-child { height: 102px; margin-top: auto; gap: 28px; }
+.duo-actions svg { width: 23px; height: 23px; }
+[data-profile=safari] .duo-address { padding: 0 22px; }
+[data-profile=safari] .duo-address[data-mini=true] .url-field { height: 32px; flex: 0 1 70%; margin: auto; }
+[data-website] .duo-column { visibility: hidden; }
+[data-kind=Foldable][data-surface=true] .fold-layer { z-index: 3; }
+
+.overscan { position: absolute; pointer-events: none; z-index: 2; }
+.overscan { inset: 5%; border: 3px dashed #1c8057; box-shadow: 0 0 0 100vmax #20362d55; }
+@media (min-width: 1000px) {
+  .library + main { margin-right: 564px; margin-left: 8px; }
+}
+.desktop-bars { position: absolute; inset: 0; pointer-events: none; background: #d8dce2; }
+.desktop-bars > div { display: grid; align-content: end; padding: 8px 12%; gap: 12px; background: #edeff3; }
+.desktop-bars span {
+  border-radius: 18px; background: white; padding: 6px 16px; color: #39424c; text-align: center;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.desktop-bars i { width: 96px; height: 8px; background: #b7bcc3; border-radius: 6px; }
+.desktop-bars footer { display: grid; place-items: center; position: absolute; inset: auto 0 0; background: #20252d; }
+.desktop-bars[data-mac=true] > div { border-top: 24px solid #34383f; }
+.desktop-bars[data-mac=true] > div i { display: none; }
+.desktop-bars[data-mac=true] footer { inset: auto 25% 0; border-radius: 16px 16px 0 0; }
+.desktop-bars footer i { width: min(80%, 240px); height: 28px; background: repeating-linear-gradient(90deg,#9098a6 0 24px,transparent 24px 36px); }
+.other-pane { position: absolute; inset: 0 0 0 auto; background: #e4e7ea; border-left: 6px solid #1b1e23; }
+
+main[data-fold-controls=true] { height: calc(100% - 66px); }
+.fold-dock {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; padding: 5px; max-width: calc(100% - 132px);
+  border: 1px solid var(--border); border-radius: 14px; background: white;
+  box-shadow: 0 4px 14px #1620160d, 0 1px 3px #1620160a;
+}
+.fold-summary { padding: 0 15px 0 9px; border-right: 1px solid var(--border); white-space: nowrap; font-size: 12px; }
+.fold-summary span { display: block; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.pane-modes { display: flex; gap: 3px; }
+.pane-modes button { padding: 8px 10px; font-size: 12px; }
+.pane-modes button[aria-pressed=true] { background: var(--forest); color: white; }
+.settings .pane-modes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+.settings .pane-modes button { border: 1px solid var(--border); }
+.settings .pane-modes button:last-child { grid-column: 1 / -1; }
+[data-busy=true] .fold-dock { visibility: hidden; }
+@media (max-width: 820px) { .fold-summary { display: none; } }
+@media (max-width: 660px) {
+  .fold-dock { left: calc(50% - 30px); max-width: calc(100% - 72px); overflow: auto; }
+  .fold-dock button { padding-inline: 8px; }
+  .fold-dock button span { display: none; }
+  .fold-dock button[aria-pressed=true] span { display: inline; }
+}
+@media (max-width: 390px) {
+  .fold-dock button[aria-pressed=true] span { display: none; }
+}
+.pane-background, .fold-layer { position: absolute; inset: 0; pointer-events: none; }
+.pane-background { background: linear-gradient(142deg,#22282e,#0b0d0f 75%); }
+.second-window { position: absolute; overflow: hidden; background: white; color: #242629; }
+.second-window p { padding: 16px; }
+.fold-layer { z-index: 2; }
+.hinge { position: absolute; inset: 0 auto 0 0; width: 1px; background: #1717170b; }
+.hinge::before {
+  content: ''; position: absolute; inset: 0 -16px;
+  background: linear-gradient(90deg, transparent, #17171705 28%, #12121210 48%, #ffffff22 56%, transparent);
+}
+.fold-layer[data-horizontal=true] .hinge { inset: 0 0 auto; width: auto; height: 1px; }
+.fold-layer[data-horizontal=true] .hinge::before {
+  inset: -16px 0;
+  background: linear-gradient(transparent, #17171705 28%, #12121210 48%, #ffffff22 56%, transparent);
+}
+[data-model=foldable-iphone-duo] .hinge:not([data-guide=true])::before { opacity: .6; }
+.hinge[data-guide=true] { min-width: 1px; min-height: 1px; outline: 1px dashed #15774b; }
+.hinge[data-guide=true]::before { background-color: #17824d16; }
+.pane-background[data-windowed=true] {
+  background: radial-gradient(ellipse at top left,#668a8a,transparent 65%),linear-gradient(130deg,#203c42,#0a171d);
+}
+.pane-background[data-windowed=true] ~ :is(.web-area,.second-window) {
+  border-radius: 10px; box-shadow: 0 1px 2px #0003, 0 9px 28px #0003;
+}
+.hinge[data-surface=true] { pointer-events: auto; }
+.fold-layer[data-horizontal=true] .hinge[data-surface=true] { --joint-direction: 180deg; }
+.hinge[data-surface=true]::before { display: none; }
+[data-website] .fold-layer { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-busy=false] .hinge:not([data-surface=true])::before {
+    animation: settle-crease 320ms ease-out;
+  }
+  .pane-modes button:active { transform: scale(.97); }
+}
+@keyframes settle-crease {
+  from { transform: scale(2.5); opacity: .3; }
+  to { transform: scale(1); }
+}

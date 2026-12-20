@@ -1,6 +1,19 @@
 # Changelog
 
-## [0.4.0] - Unreleased
+## [0.5.0] - Unreleased
+
+Check how one page adapts from a watch face to an ultrawide monitor.
+
+### Added
+
+- Choose among 115 profiles in **Device library**. Filter by device type and brand or sort by width.
+- Use **Fold** and **Unfold** to resize the current page. Use one panel, span the fold or open two windows. Try the small and large iPhone Duo viewports in both orientations.
+- Compare tablet panes, desktop display scales and optional desktop bars. Check TV overscan, test remote key handlers and scroll a watch layout.
+- Browse phones by brand, star favorites and revisit the last ten devices. Check sizes directly on each card, including both sizes for foldables.
+
+All previews run in desktop Chrome. Generic sizes, visual guides and simulated controls help test layouts. Hardware and browser behavior can differ on physical devices.
+
+## [0.4.0] - 2026-12-20
 
 Check whether a keyboard covers your checkout button or the last message in a chat.
 
@@ -84,6 +97,7 @@ Saku’s first release lets you preview websites and local projects at phone and
 - Use Saku to check responsive layout in Chrome. For iOS or Android behavior, test on the device itself.
 - Some sites block previews. Chrome also blocks extensions on built-in pages such as Settings.
 
+[0.5.0]: https://github.com/fajri-farid/saku/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/fajri-farid/saku/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/fajri-farid/saku/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/fajri-farid/saku/compare/v0.1.1...v0.2.0

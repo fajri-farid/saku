@@ -90,10 +90,11 @@ describe('simulated browser layout', () => {
 
 describe('local settings', () => {
   it('drops corrupt or unrelated fields', () => {
-    expect(restore({ device: 'removed', custom: { width: 30 }, frame: 0, rotated: 'false',
+    expect(restore({ device: 'removed', custom: { width: 30 }, frame: 0, realistic: 'false', rotated: 'false',
       zoom: Infinity, extra: true })).toEqual({
-      ...defaults, device: defaultDevice.id, custom: null, rotated: false, zoom: null, frame: true, system: true,
+      ...defaults, device: defaultDevice.id, custom: null, rotated: false, zoom: null, frame: true, realistic: true, system: true,
     });
+    expect(restore({ realistic: false }).realistic).toBe(false);
   });
 
   it('restores custom sizes and rotation', () => {

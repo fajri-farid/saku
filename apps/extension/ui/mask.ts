@@ -1,3 +1,13 @@
+function parseCorners(value: string, scale: number, rotated: boolean): number | [number, number, number, number] {
+  const parts = value.trim().split(/\s+/).map(part => (parseFloat(part) || 0) * scale);
+  if (parts.length <= 1) return parts[0] ?? 0;
+  const tl = parts[0] ?? 0;
+  const tr = parts[1] ?? tl;
+  const br = parts[2] ?? tl;
+  const bl = parts[3] ?? tr;
+  return rotated ? [tr, br, bl, tl] : [tl, tr, br, bl];
+}
+
 // The device can be rotated independently of the capture region.
 export function deviceMask(target: HTMLElement, width: number, height: number) {
   const body = target.parentElement?.querySelector<HTMLElement>('.hardware');
@@ -7,10 +17,26 @@ export function deviceMask(target: HTMLElement, width: number, height: number) {
   const sy = height / bounds.height;
   const shape = new Path2D();
   const rect = body.getBoundingClientRect();
-  const radius = parseFloat(body.style.borderRadius) * width / target.offsetWidth;
+  const customPath = body.dataset.maskPath;
+  if (customPath) {
+    const mw = Number(body.dataset.maskWidth) || body.offsetWidth;
+    const mh = Number(body.dataset.maskHeight) || body.offsetHeight;
+    shape.addPath(
+      new Path2D(customPath),
+      new DOMMatrix([
+        (rect.width * sx) / mw, 0,
+        0, (rect.height * sy) / mh,
+        (rect.x - bounds.x) * sx,
+        (rect.y - bounds.y) * sy,
+      ]),
+    );
+    return shape;
+  }
+  const rotated = target.parentElement?.getAttribute('data-wide') === 'true';
+  const radius = parseCorners(body.style.borderRadius, width / target.offsetWidth, rotated);
   shape.roundRect((rect.x - bounds.x) * sx, (rect.y - bounds.y) * sy,
     rect.width * sx, rect.height * sy, radius);
-  for (const button of body.querySelectorAll<HTMLElement>('.volume, .power, .volume-up, .switch, .camera-key')) {
+  for (const button of body.querySelectorAll<HTMLElement>('.volume, .power, .volume-up, .switch, .camera-key, .detail, .hinge-cap, .fold-spine')) {
     const edge = button.getBoundingClientRect();
     shape.rect((edge.x - bounds.x) * sx, (edge.y - bounds.y) * sy, edge.width * sx, edge.height * sy);
   }

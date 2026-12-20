@@ -460,8 +460,37 @@ export const copy: Record<Locale, SiteCopy> = {
       readDocs: "Read the usage guide.",
       releases: [
         {
-          version: "v0.4.0",
+          version: "v0.5.0",
           tag: "Unreleased",
+          summary: "Test the same page across 115 presets, from a watch to an ultrawide monitor.",
+          demo: {
+            mp4: "/saku-v050-demo.mp4",
+            webm: "/saku-v050-demo.webm",
+            poster: "/v050-demo-poster.png",
+            ariaLabel:
+              "Walkthrough of Saku v0.5.0 opening on a weather page in desktop Chrome, browsing 115 presets grouped by brand, starring a favorite, checking Favorites and Recent, testing Round watch L with Crown scroll, unfolding Galaxy Z Fold 6 through Cover, Span, Left, and Two windows without reloading, switching iPad Air 11-inch M2 to Half pane, applying Desktop bars and 150% Display scale on MacBook Pro 14-inch, checking the 5% overscan guide and remote keys on Full HD TV, and finishing on an Ultrawide QHD monitor.",
+            alt: "Saku v0.5.0 previewing two side-by-side windows of the Kestrel weather page inside an unfolded Galaxy Z Fold 6 frame with foldable pane controls below.",
+            caption:
+              "115 presets across 7 device types: brand groups, favorites, watch crown scroll, live foldables, tablet panes, display scale, TV overscan, and ultrawide.",
+          },
+          sections: [
+            {
+              id: "library",
+              title: "Keep your test devices handy",
+              items: [
+                "Browse phones by brand, star favorites and revisit your last ten devices.",
+                "Fold and unfold six foldables without reloading the preview. Try one pane, span the fold or open two windows.",
+                "Check tablet panes, desktop scaling, TV overscan and round watch faces.",
+              ],
+            },
+          ],
+          notesTitle: "Preview accuracy",
+          notes: ["Desktop Chrome renders every preset. Generic presets use fixed CSS sizes. System bars and hardware details are estimates."],
+        },
+        {
+          version: "v0.4.0",
+          published: { date: "2026-12-20", label: "December 20, 2026" },
+          tag: "Latest release",
           summary: "See whether the checkout button stays visible when a shopper types a postal code.",
           demo: {
             mp4: "/saku-v040-demo.mp4",
@@ -502,7 +531,6 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           version: "v0.3.0",
           published: { date: "2026-12-19", label: "December 19, 2026" },
-          tag: "Latest release",
           summary: "The address bar now shrinks as you scroll down, leaving more room for your page.",
           demo: {
             mp4: "/saku-v030-demo.mp4",
@@ -892,8 +920,37 @@ export const copy: Record<Locale, SiteCopy> = {
       readDocs: "Baca panduan penggunaan.",
       releases: [
         {
-          version: "v0.4.0",
+          version: "v0.5.0",
           tag: "Belum dirilis",
+          summary: "Uji halaman yang sama di 115 preset, dari jam tangan hingga monitor ultrawide.",
+          demo: {
+            mp4: "/saku-v050-demo.mp4",
+            webm: "/saku-v050-demo.webm",
+            poster: "/v050-demo-poster.png",
+            ariaLabel:
+              "Demo Saku v0.5.0 dibuka pada halaman cuaca di Chrome desktop, menelusuri 115 preset yang dikelompokkan berdasarkan merek, menandai favorit, membuka tab Favorites dan Recent, menguji Round watch L dengan Crown scroll, membuka Galaxy Z Fold 6 dari mode Cover ke Span, Left, dan Two windows tanpa memuat ulang, mengubah iPad Air 11 inci M2 ke panel Half, mengaktifkan Desktop bars dan Display scale 150% di MacBook Pro 14 inci, mengecek panduan overscan 5% dan tombol remote di Full HD TV, lalu ditutup di monitor Ultrawide QHD.",
+            alt: "Saku v0.5.0 menampilkan dua jendela berdampingan halaman cuaca Kestrel di dalam bingkai Galaxy Z Fold 6 terbuka dengan kontrol panel lipat di bagian bawah.",
+            caption:
+              "115 preset di 7 jenis perangkat: grup merek, favorit, crown jam bundar, perangkat lipat, panel tablet, skala desktop, overscan TV, hingga ultrawide.",
+          },
+          sections: [
+            {
+              id: "library",
+              title: "Simpan perangkat untuk pengujian rutin",
+              items: [
+                "Pilih ponsel berdasarkan merek, tandai favorit, dan buka kembali sepuluh perangkat terakhir.",
+                "Lipat dan buka enam perangkat lipat tanpa memuat ulang halaman. Coba satu panel, rentangkan halaman ke dua sisi atau buka dua jendela.",
+                "Periksa panel tablet, skala desktop, overscan TV, dan layar jam berbentuk lingkaran.",
+              ],
+            },
+          ],
+          notesTitle: "Akurasi pratinjau",
+          notes: ["Semua preset memakai Chrome desktop. Preset generik memakai ukuran CSS tertentu. Bilah sistem dan detail fisik perangkat berupa perkiraan."],
+        },
+        {
+          version: "v0.4.0",
+          published: { date: "2026-12-20", label: "20 Desember 2026" },
+          tag: "Rilis terbaru",
           summary: "Periksa apakah tombol pembayaran masih terlihat saat pembeli mengetik kode pos.",
           demo: {
             mp4: "/saku-v040-demo.mp4",
@@ -934,7 +991,6 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           version: "v0.3.0",
           published: { date: "2026-12-19", label: "19 Desember 2026" },
-          tag: "Rilis terbaru",
           summary: "Di pratinjau ponsel, bilah alamat kini bisa mengecil saat Anda menggulir ke bawah. Gulir ke atas untuk membukanya kembali.",
           demo: {
             mp4: "/saku-v030-demo.mp4",

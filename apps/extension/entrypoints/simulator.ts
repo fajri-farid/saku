@@ -6,6 +6,7 @@ import mono from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-no
 import styles from '../ui/workspace.css?inline';
 import simulation from '../ui/simulation.css?inline';
 import { Workspace } from '../ui/Workspace';
+import { readLibrary } from '../lib/library';
 import { restore } from '../lib/viewport';
 
 declare global {
@@ -63,13 +64,14 @@ export default defineUnlistedScript(() => {
   window.addEventListener('pagehide', exit);
   dialog.addEventListener('close', () => { if (!dialog.open) exit(); });
   dialog.showModal();
-  void browser.storage.local.get('display').then(data => {
+  void browser.storage.local.get(null).then(data => {
     if (window.closeSaku === exit) {
-      root.render(createElement(Workspace, { initial: restore(data.display), exit }));
+      const library = readLibrary(data);
+      root.render(createElement(Workspace, { initial: restore(data.display), library, exit }));
     }
   }, () => {
     if (window.closeSaku === exit) {
-      root.render(createElement(Workspace, { initial: restore(null), exit, storageFailed: true }));
+      root.render(createElement(Workspace, { initial: restore(null), library: readLibrary({}), exit, storageFailed: true }));
     }
   });
 });

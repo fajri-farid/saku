@@ -20,7 +20,7 @@ export function PrivacyView({ locale }: { locale: Locale }) {
           </p>
           <h2>Yang disimpan Chrome</h2>
           <p>
-            Saku memakai <code>storage</code> untuk mengingat preferensi tampilan lokal seperti perangkat terpilih, dimensi, orientasi, bilah sistem, bingkai, dan skala zoom. Riwayat URL maupun isi halaman tidak pernah disimpan di penyimpanan ekstensi.
+            Saku memakai <code>storage</code> untuk mengingat preferensi tampilan lokal seperti perangkat terpilih, dimensi, orientasi, bilah sistem, bingkai, dan skala zoom. Versi pengembangan v0.5.0 juga menyimpan favorit dan waktu terakhir setiap perangkat dipilih. Riwayat URL maupun isi halaman tidak pernah disimpan di penyimpanan ekstensi.
           </p>
           <h2>Tangkapan layar dan video</h2>
           <p>
@@ -52,7 +52,7 @@ export function PrivacyView({ locale }: { locale: Locale }) {
         <p>Clicking the toolbar icon gives Saku temporary access to the active tab through <code>activeTab</code>. The <code>scripting</code> permission lets it open the bundled simulator on that page.</p>
         <p>The preview loads the current URL, including its query and fragment, in an iframe. The site can make network requests and share your existing session. Form submissions, purchases and other actions can affect your account. Check for private information before copying a link.</p>
         <h2>What Chrome remembers</h2>
-        <p>Saku uses <code>storage</code> to remember local display preferences such as the selected device, dimensions, orientation, system bars, frame and zoom. It keeps no URL history or page content in extension storage.</p>
+        <p>Saku uses <code>storage</code> to remember local display preferences such as the selected device, dimensions, orientation, system bars, frame and zoom. The v0.5.0 development build also stores favorites and the last selection time for each device. It keeps no URL history or page content in extension storage.</p>
         <h2>Screenshots and video</h2>
         <p>For screenshots, Chrome captures the visible tab and Saku crops the result locally. For recording, share the simulator tab. Saku crops the video to your selection before encoding. Review visible names, forms and notifications before sharing.</p>
         <p>Unsaved media stays in memory until you dismiss it or exit. Downloaded files and any copies you place on the clipboard remain under your control.</p>

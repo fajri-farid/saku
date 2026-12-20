@@ -58,11 +58,25 @@ pnpm build:extension
 
 | Area | Behavior |
 | --- | --- |
-| **Device library** | Search 43 phone and tablet presets by model, brand, or pixel size. |
+| **Device library** | Search 115 profiles by name, brand or CSS dimensions. Filter by type, sort by width, or open Favorites, Recent or Custom. |
 | **Viewport settings** | Inspect active CSS dimensions and enter whole custom sizes from `1` through `16,384` (press `Enter` or **Apply**). |
 | **Zoom and Fit** | Scale visually from `10%` to `300%` or fit to window without changing the page's CSS viewport. |
 | **Browser toolbar** | **Refresh website** reloads the preview. The address, tabs, and navigation icons are decorative. Use Chrome’s address bar to switch sites. |
 | **About Saku** | Click the pocket icon at the bottom of the control bar for the installed version, source links, and contact details. |
+
+### Check a responsive layout in v0.5.0 (unreleased)
+
+1. Choose **iPhone Duo**, fill in a form, then select **Span** below the preview. The default Safari viewport changes from 382 × 580 to 951 × 585 CSS pixels. Rotate for 669 × 867. Scroll or set **Toolbar** to **Minimized** for the larger viewport. Use **Left** or **Right** for a single pane, or **Two windows** for a second copy of the site. Each side-by-side window uses 385 × 571 or 385 × 609 CSS pixels. Stacked panes on this model are layout estimates. **Cover** returns to the outer display.
+
+   Other foldable phones use Chrome DevTools display sizes. Simulated bars reserve space in **Span**. Single panes and two windows hide the bars. **Surface Duo** has a 34 CSS pixel hinge gap and a **Single screen** mode. Both windows share cookies and site storage. Folding or changing modes closes the second window. Device exports include both windows. Website exports use the primary page. The optional fold guide is visual. CSS viewport segments and native posture events depend on the host browser.
+2. Choose **Full HD** under Monitor. Set **Display scale** to 125% for a 1536 × 864 viewport. Enable **Desktop bars** to reserve estimated window space. **Zoom** and **Fit to window** preserve CSS dimensions.
+3. On a tablet, try a half-width **Tablet pane**. To compare adjacent breakpoints, enter 767 in **Viewport width** under **Viewport settings**, choose **Apply**, then repeat with 768.
+4. Test a TV layout with the 5% overscan guide. Use **Test remote keys** to send synthetic events to the focused element. Check a circular layout on **Round watch S** and scroll using **Crown scroll**. These controls require an accessible preview document.
+5. Browse phones by brand or use **Other phones** for smaller groups. Star devices for **Favorites** or open **Recent** to revisit your last ten selections. For laptops, monitors, TVs and watches, turn off **Realistic frame** in **Viewport settings** to keep just the bezel.
+
+The catalog includes 62 phones, 13 tablets, 6 foldables, 14 laptops, 10 monitors, 4 TVs and 6 watches. Generic entries are CSS test sizes. MacBook and Apple Watch profiles use logical display sizes. Verify **Page** in settings for the live dimensions. System bars, frame details and clipping are approximations. Rendering, input, device pixel ratio and user agent come from desktop Chrome.
+
+Reference data includes [WebKit](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/), [Chrome DevTools](https://github.com/ChromeDevTools/devtools-frontend/blob/main/front_end/models/emulation/EmulatedDevices.ts), [Mac display sizes](https://doesitfit.lol/blog/macbook-screen-resolution-css-pixels) and [watch sizes](https://www.ios-resolution.com/). Mobile profiles list their sources in [devices.ts](lib/devices.ts).
 
 ### Browser bars
 
@@ -124,7 +138,7 @@ Declared in [wxt.config.ts](wxt.config.ts):
 | --- | --- |
 | `activeTab` | Temporary access to the tab when you click Saku |
 | `scripting` | Opens the bundled simulator workspace on the active tab when clicked |
-| `storage` | Saves device, custom size, rotation, frame, system bars, toolbar mode, appearance, and zoom locally (no URL history or page content) |
+| `storage` | Saves favorites, device selection timestamps for Recent, device, custom size, rotation, frame, system bars, toolbar mode, appearance, and zoom locally (no URL history or page content) |
 
 ## Local live preview experiment
 

@@ -1,6 +1,10 @@
 export type Body = 'classic' | 'notch' | 'island' | 'compact' | 'camera' | 'ultra' | 'tablet';
 
 const sources = {
+  devtools: 'https://github.com/ChromeDevTools/devtools-frontend/blob/main/front_end/models/emulation/EmulatedDevices.ts',
+  yesviz: 'https://yesviz.com/viewport/',
+  se: 'https://1440px.com/screen-sizes/iphone/',
+  redmiPro: 'https://1440px.com/screen-sizes/xiaomi-redmi-note-14-pro/',
   iphone: 'https://viewport.al/guides/iphone-viewport-sizes',
   galaxy: 'https://mobilepreview.lirobi.com/devices',
   s24: 'https://www.webmobilefirst.com/en/devices/samsung-galaxy-s24-ultra-2024/',
@@ -15,7 +19,7 @@ const sources = {
   a57: 'https://mobileviewer.app/devices/samsung-galaxy-a57-5g/',
   redmi: 'https://1440px.com/screen-sizes/xiaomi-redmi-13c/',
   xiaomi: 'https://www.webmobilefirst.com/en/devices/xiaomi-redmi-note-9-pro/',
-  vivo: 'https://deviceatlas.com/blog/viewport-resolution-diagonal-screen-size-and-dpi-most-popular-smartphones',
+  atlas: 'https://deviceatlas.com/blog/viewport-resolution-diagonal-screen-size-and-dpi-most-popular-smartphones',
 };
 
 // Portrait CSS profiles without browser chrome. Android display settings can vary.
@@ -23,7 +27,7 @@ function preset<Name extends string>(brand: string, name: Name, width: number, h
   return {
     id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     brand, name, width, height, body,
-    category: body === 'tablet' ? 'Tablet' : 'Phone',
+    category: body === 'tablet' ? 'Tablet' as const : 'Phone' as const,
     source: sources[source],
     lastVerifiedAt,
   };
@@ -31,7 +35,7 @@ function preset<Name extends string>(brand: string, name: Name, width: number, h
 
 export const defaultDevice = preset('Apple', 'iPhone 17 Pro', 402, 874, 'island', 'iphone');
 
-export const devices = [
+export const originalDevices = [
   preset('Apple', 'iPhone 18 Pro Max', 440, 956, 'compact', 'iphone'),
   preset('Apple', 'iPhone 18 Pro', 402, 874, 'compact', 'iphone'),
   preset('Apple', 'iPhone 17 Pro Max', 440, 956, 'island', 'iphone'),
@@ -68,11 +72,49 @@ export const devices = [
   preset('Google', 'Pixel 7', 412, 915, 'camera', 'pixel'),
   preset('Xiaomi', 'Redmi 13C', 360, 800, 'camera', 'redmi'),
   preset('Xiaomi', 'Redmi Note 9 Pro', 393, 873, 'camera', 'xiaomi'),
-  preset('vivo', 'Y19s', 360, 804, 'camera', 'vivo'),
+  preset('vivo', 'Y19s', 360, 804, 'camera', 'atlas'),
   preset('Apple', 'iPad mini (6th gen)', 744, 1133, 'tablet', 'ipad'),
   preset('Apple', 'iPad (10th gen)', 820, 1180, 'tablet', 'ipad'),
   preset('Apple', 'iPad Air 11″ M2', 820, 1180, 'tablet', 'ipad'),
   preset('Apple', 'iPad Pro 13″ M4', 1032, 1376, 'tablet', 'ipad'),
   preset('Samsung', 'Galaxy Tab S9', 800, 1280, 'tablet', 'tab'),
   preset('Samsung', 'Galaxy Tab S9 Ultra', 924, 1480, 'tablet', 'tab'),
+];
+
+// Additional mobile profiles use a generic chassis until physical measurements are available.
+const checked = '2026-12-20';
+export const devices = [
+  ...originalDevices,
+  preset('Apple', 'iPhone SE (1st gen)', 320, 568, 'classic', 'se', checked),
+  preset('Apple', 'iPhone 14 Plus', 428, 926, 'notch', 'iphone', checked),
+  preset('Apple', 'iPhone 15 Pro Max', 430, 932, 'island', 'iphone', checked),
+  preset('Apple', 'iPhone 16 Plus', 430, 932, 'island', 'iphone', checked),
+  preset('Apple', 'iPhone 16e', 390, 844, 'notch', 'iphone', checked),
+  preset('Samsung', 'Galaxy A35', 412, 892, 'camera', 'yesviz', checked),
+  preset('Samsung', 'Galaxy A36', 412, 918, 'camera', 'yesviz', checked),
+  preset('Samsung', 'Galaxy S25', 360, 780, 'camera', 'yesviz', checked),
+  preset('Google', 'Pixel 9', 360, 808, 'camera', 'yesviz', checked),
+  preset('Google', 'Pixel 9 Pro', 427, 952, 'camera', 'yesviz', checked),
+  preset('Xiaomi', 'Redmi 14C', 360, 820, 'camera', 'atlas', checked),
+  preset('Xiaomi', 'Redmi Note 13 4G', 393, 873, 'camera', 'atlas', checked),
+  preset('Xiaomi', 'Redmi Note 14 Pro', 394, 875, 'camera', 'redmiPro', checked),
+  preset('Xiaomi', 'Xiaomi 14T', 407, 905, 'camera', 'atlas', checked),
+  preset('OPPO', 'Reno7 Pro 5G', 393, 873, 'camera', 'atlas', checked),
+  preset('OPPO', 'A38', 360, 806, 'camera', 'atlas', checked),
+  preset('vivo', 'Y36', 393, 869, 'camera', 'atlas', checked),
+  preset('realme', 'C67', 393, 873, 'camera', 'atlas', checked),
+  preset('realme', 'Note 50', 360, 800, 'camera', 'atlas', checked),
+  preset('OnePlus', 'OnePlus 13', 412, 905, 'camera', 'yesviz', checked),
+  preset('OnePlus', 'Nord 4', 360, 924, 'camera', 'yesviz', checked),
+  preset('Motorola', 'Moto G (2025)', 412, 917, 'camera', 'atlas', checked),
+  preset('Motorola', 'Moto G Stylus 5G (2024)', 432, 960, 'camera', 'atlas', checked),
+  preset('Motorola', 'Moto G Power (2025)', 444, 980, 'camera', 'atlas', checked),
+  preset('Huawei', 'Mate 30 Pro', 392, 800, 'camera', 'yesviz', checked),
+  preset('Apple', 'iPad mini (5th gen)', 768, 1024, 'tablet', 'ipad', checked),
+  preset('Apple', 'iPad (9th gen)', 810, 1080, 'tablet', 'ipad', checked),
+  preset('Apple', 'iPad Pro 11″ M4', 834, 1210, 'tablet', 'ipad', checked),
+  preset('Apple', 'iPad Air 13″ M2', 1024, 1366, 'tablet', 'ipad', checked),
+  preset('Samsung', 'Galaxy Tab S4', 712, 1138, 'tablet', 'devtools', checked),
+  preset('Microsoft', 'Surface Pro 7', 912, 1368, 'tablet', 'devtools', checked),
+  preset('Microsoft', 'Surface Pro 10', 960, 1440, 'tablet', 'devtools', checked),
 ];
