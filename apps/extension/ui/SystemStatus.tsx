@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Wifi, UserRound } from 'lucide-react';
 import type { Screen } from '../lib/mobile';
 
 const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -30,8 +31,8 @@ function Indicators({ profile }: { profile: StatusStyle }) {
   </svg>;
 }
 
-export function SystemStatus({ profile, height, scrollTop }: {
-  profile: StatusStyle; height: number; scrollTop?: () => void;
+export function SystemStatus({ profile, height, scrollTop, column }: {
+  profile: StatusStyle; height: number; column?: boolean; scrollTop?: () => void;
 }) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -39,8 +40,9 @@ export function SystemStatus({ profile, height, scrollTop }: {
     return () => clearTimeout(timer);
   }, [now]);
   return <div className="status" style={{ height }}>
+    {column && <UserRound aria-hidden="true" size={12} fill="currentColor" />}
     {scrollTop ? <button className="status-clock" aria-label="Scroll to top" title="Scroll to top"
       onClick={scrollTop}>{clock.format(now)}</button> : <span aria-hidden="true">{clock.format(now)}</span>}
-    <span aria-hidden="true" className="signal"><Indicators profile={profile} /></span>
+    <span aria-hidden="true" className="signal">{column ? <Wifi /> : <Indicators profile={profile} />}</span>
   </div>;
 }

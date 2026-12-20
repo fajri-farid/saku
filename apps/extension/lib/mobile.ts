@@ -46,10 +46,10 @@ export function keyboardLayout(type: string, mode: string): Layout | null {
 
 export type Screen = ReturnType<typeof viewport>;
 
-export function keyboardStyle(screen: Pick<Screen, 'model' | 'profile' | 'name' | 'body'>): KeyboardStyle {
+export function keyboardStyle(screen: Pick<Screen, 'model' | 'profile' | 'name' | 'body'> & { fold?: Screen['fold'] }): KeyboardStyle {
   if (screen.body === 'classic') return 'classic';
-  if (screen.model.apple) return screen.model.tablet ? 'ipados' : 'ios';
-  if (screen.profile === 'samsung') return screen.model.tablet ? 'galaxy-tab' : 'samsung';
+  if (screen.model.apple) return screen.model.tablet || !!screen.fold ? 'ipados' : 'ios';
+  if (screen.profile === 'samsung') return screen.model.tablet || !!screen.fold ? 'galaxy-tab' : 'samsung';
   if (screen.name.startsWith('Pixel')) return 'pixel';
   return 'android';
 }
@@ -158,12 +158,13 @@ const pitches: Record<KeyboardStyle, [portrait: number, landscape: number]> = {
 function dockHeight(screen: Screen, layout: Layout) {
   const style = keyboardStyle(screen);
   const { landscape, model, displayHeight, displayWidth, inset } = screen;
-  const widePhone = landscape && !model.tablet;
+  const tabletLike = model.tablet || !!screen.fold;
+  const widePhone = landscape && !tabletLike;
   const pitch = pitches[style][landscape ? 1 : 0];
   const numberRow = (style === 'samsung' || style === 'galaxy-tab') && !isNumberPad(layout);
-  const toolbar = widePhone ? 32 : model.tablet ? 50 : 44;
+  const toolbar = widePhone ? 32 : tabletLike ? 50 : 44;
   const base = model.apple ? (style === 'ios' && !landscape ? 61 : inset.gesture + 8) : inset.gesture + 6;
-  const scale = model.tablet ? 1 : Math.max(.94, Math.min(1.06, Math.min(displayWidth, displayHeight) / 402));
+  const scale = tabletLike ? 1 : Math.max(.94, Math.min(1.06, Math.min(displayWidth, displayHeight) / 402));
   const rows = Math.round(pitch * scale * (numberRow ? 4.8 : 4));
   return Math.min(toolbar + rows + base, Math.floor(displayHeight * (widePhone ? .6 : .54)));
 }

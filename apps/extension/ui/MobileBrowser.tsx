@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { BookOpen, Menu, PanelsTopLeft, ChevronLeft, ChevronRight, EllipsisVertical, House,
-  Circle, LockKeyhole, RotateCw, Share, SlidersHorizontal, Square, Triangle } from 'lucide-react';
+  Circle, Plus, LockKeyhole, RotateCw, Share, SlidersHorizontal, Square, Triangle } from 'lucide-react';
 import type { viewport } from '../lib/viewport';
+import { SystemStatus } from './SystemStatus';
 import { usePreviewAddress } from './usePreviewNavigation';
 
 export interface BrowserProps {
@@ -17,10 +18,10 @@ function ToolbarIcon({ children, dimmed }: { children: ReactNode; dimmed?: boole
 }
 
 export function MobileBrowser({ busy, screen, frame, liveUrl, reload }: BrowserProps) {
-  const { model, inset, landscape, body, profile, bottom, minimized, floating, buttons } = screen;
+  const { model, inset, landscape, body, profile, bottom, minimized, floating, buttons, fold } = screen;
   const { tablet } = model;
   const safari = profile === 'safari';
-  const compact = tablet || landscape;
+  const compact = tablet || (landscape && !fold);
   const tabHeight = tablet && !minimized && inset.address ? 36 : 0;
   const embeddedUrl = usePreviewAddress(frame);
   const url = liveUrl ?? (frame ? embeddedUrl : location.href);
@@ -34,6 +35,23 @@ export function MobileBrowser({ busy, screen, frame, liveUrl, reload }: BrowserP
     {safari && !floating && address?.protocol === 'https:' && <LockKeyhole />}
     <span>{host}</span>
   </span>;
+
+  if (screen.foldable?.safariViewport && !fold) return <>
+    <div className="duo-column" style={{ width: inset.right || inset.left }}>
+      <SystemStatus profile="safari" height={88} column />
+      {!minimized && <div className="duo-actions" aria-hidden="true">
+        {back}<ToolbarIcon><BookOpen /></ToolbarIcon>
+        <span><Plus /><span className="tab-stack" /></span>
+      </div>}
+    </div>
+    <div className="browser-bar bottom duo-address" data-mini={minimized}
+      style={{ left: inset.left, right: inset.right, height: inset.address, bottom: inset.gesture }}>
+      <div className="url-field">
+        {!minimized && <ToolbarIcon><Menu /></ToolbarIcon>}
+        {domain}{!minimized && refresh}
+      </div>
+    </div>
+  </>;
 
   return <>
     {tabHeight > 0 && <div className="tab-strip" style={{ top: inset.status, height: tabHeight }} aria-hidden="true">
@@ -63,9 +81,9 @@ export function MobileBrowser({ busy, screen, frame, liveUrl, reload }: BrowserP
       </> : <>
         <ToolbarIcon><House /></ToolbarIcon>
         {compact && <>{back}{forward}</>}
-        {profile === 'samsung' && !compact && back}
+        {profile === 'samsung' && !compact && !fold && back}
         <div className="url-field">
-          <ToolbarIcon><SlidersHorizontal /></ToolbarIcon>
+          <ToolbarIcon>{fold && address?.protocol === 'https:' ? <LockKeyhole /> : <SlidersHorizontal />}</ToolbarIcon>
           {domain}
         </div>
         {refresh}

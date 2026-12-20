@@ -1,6 +1,8 @@
 import { options, defaults, type Simulation } from '../lib/simulation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppWindow, Frame, Info, Maximize, Minus, MonitorSmartphone, Plus, RefreshCw, RotateCw, SlidersHorizontal, X } from 'lucide-react';
+import { layouts, readLibrary, type LibraryData, type PaneMode, type Profile } from '../lib/library';
+import { supportsSystemBars } from '../lib/hardware';
+import { AppWindow, FoldHorizontal, UnfoldHorizontal, Frame, Info, Maximize, Minus, MonitorSmartphone, Plus, RefreshCw, RotateCw, SlidersHorizontal, X } from 'lucide-react';
 import { fit, validDimension, viewport, type Navigation, type Preferences, type Size } from '../lib/viewport';
 import { useBrowserScroll } from './useBrowserScroll';
 import { mobileBounds, type KeyboardMode } from '../lib/mobile';
@@ -11,6 +13,8 @@ import { About } from './About';
 import mark from '../assets/kubi/mark.svg?inline';
 import { Library } from './Library';
 import { Capture } from './Capture';
+import { FoldControls, type FoldMode } from './Fold';
+import { DeviceInput } from './DeviceInput';
 import { Device } from './Device';
 import { Preview } from './Preview';
 import type { LiveControls } from './LivePreview';
@@ -40,12 +44,21 @@ function Dimensions({ width, height, apply }: Size & { apply: (size: Size) => vo
   </form>;
 }
 
-export function Workspace({ initial, exit, storageFailed = false }: {
+export function Workspace({ initial, library: initialLibrary, exit, storageFailed = false }: {
   initial: Preferences;
+  library: LibraryData;
   exit: () => void;
   storageFailed?: boolean;
 }) {
   const [prefs, setPrefs] = useState(initial);
+  const [library, setLibrary] = useState(initialLibrary);
+  const [unfolded, setUnfolded] = useState(false);
+  const [pane, setPane] = useState<PaneMode>('span');
+  const [large, setLarge] = useState(false);
+  const [desktopBars, setDesktopBars] = useState(false);
+  const [displayScale, setDisplayScale] = useState(1);
+  const [split, setSplit] = useState(1);
+  const [overlay, setOverlay] = useState(false);
   const [saveError, setSaveError] = useState(storageFailed);
   const [panel, setPanel] = useState<'devices' | 'size' | 'photo' | 'video' | 'about' | null>(null);
   const [busy, setBusy] = useState(false);
@@ -58,12 +71,29 @@ export function Workspace({ initial, exit, storageFailed = false }: {
   const about = useRef<HTMLButtonElement>(null);
   const sizing = useRef<HTMLButtonElement>(null);
   const [page, setPage] = useState<Document | null>(null);
-  const dynamic = prefs.system && !prefs.custom && prefs.toolbar === 'dynamic';
-  const { collapsed, collapse, indicator } = useBrowserScroll(page, dynamic, busy);
   const [navigation, setNavigation] = useState<Navigation>('auto');
+  const layout = prefs.custom ? undefined : layouts.find(item => item.id === prefs.device);
+  const allowSecond = !!page && page !== document && !!iframe;
   const [guides, setGuides] = useState(false);
   const [drag, setDrag] = useState(false);
-  const screen = viewport(prefs, collapsed, navigation);
+  const splitPane = !!layout?.inner && unfolded && pane !== 'span';
+  const dynamic = split === 1 && !splitPane && !prefs.custom && supportsSystemBars(layout) && prefs.system && prefs.toolbar === 'dynamic';
+  const { collapsed, collapse, indicator } = useBrowserScroll(page, dynamic, busy);
+  const activeMode = pane === 'both' && !allowSecond ? 'first' : pane;
+  const screen = viewport(prefs, collapsed, navigation, {
+    open: unfolded, large: large && (!prefs.system || splitPane),
+    pane: activeMode, desktopBars, scale: displayScale, split,
+  });
+  const foldPhone = screen.foldable?.mobileSystem;
+  const showDock = foldPhone && !panel;
+  const reserveDock = showDock || (foldPhone && (panel === 'photo' || panel === 'video'));
+  const secondary = screen.secondWindow;
+  const dimensions = screen.width + ' × ' + screen.renderHeight;
+  const sizeLabel = !secondary ? dimensions + ' CSS px'
+    : secondary.width === screen.width && secondary.height === screen.renderHeight
+      ? dimensions + ' CSS px each' : dimensions + ' / ' + secondary.width + ' × ' + secondary.height + ' CSS px';
+  const foldControls = layout?.inner && <FoldControls screen={screen} pane={activeMode}
+    change={selectFold} allowSecond={allowSecond} />;
   const keyboard = useMobileKeyboard(page, screen.system, busy);
   const bounds = mobileBounds(screen, keyboard.layout);
   useRevealField(page, bounds.visible, !!keyboard.layout && !busy);
@@ -95,12 +125,57 @@ export function Workspace({ initial, exit, storageFailed = false }: {
     return () => resize.disconnect();
   }, []);
 
-  function update(patch: Partial<Preferences>) {
+  useEffect(() => {
+    let revision = 0;
+    function reloadLibrary(changes: Record<string, unknown>) {
+      if (Object.keys(changes).every(key => key === 'display')) return;
+      const current = ++revision;
+      void browser.storage.local.get(null).then(data => {
+        if (current !== revision) return;
+        setLibrary(readLibrary(data));
+      }, () => setSaveError(true));
+    }
+    browser.storage.local.onChanged.addListener(reloadLibrary);
+    return () => {
+      revision++;
+      browser.storage.local.onChanged.removeListener(reloadLibrary);
+    };
+  }, []);
+
+  function persist(operation: Promise<unknown>) {
+    void operation.then(() => setSaveError(false), () => setSaveError(true));
+  }
+
+  function update(patch: Partial<Preferences>, extra: Record<string, unknown> = {}) {
     if ('device' in patch || 'custom' in patch ||
         'system' in patch || 'toolbar' in patch || 'rotated' in patch) collapse(false);
     const next = { ...prefs, ...patch };
     setPrefs(next);
-    void browser.storage.local.set({ display: next }).then(() => setSaveError(false), () => setSaveError(true));
+    persist(browser.storage.local.set({ display: next, ...extra }));
+  }
+
+  function selectFold(mode: FoldMode) {
+    if (mode === (unfolded ? activeMode : 'cover')) return;
+    setPane(mode === 'cover' ? 'span' : mode);
+    setUnfolded(mode !== 'cover');
+    collapse(false);
+  }
+
+  function toggleFold() {
+    selectFold(unfolded ? 'cover' : 'span');
+  }
+
+  function choose(item: Profile) {
+    setPane('span');
+    setUnfolded(false);
+    setLarge(false);
+    setOverlay(false);
+    setDesktopBars(false);
+    setDisplayScale(1);
+    setSplit(1);
+    update({ device: item.id, custom: null, rotated: false, zoom: null },
+      { ['seen:' + item.id]: Date.now() });
+    closePanel();
   }
   const opener = panel === 'about' ? about : panel === 'devices' ? toggle : panel === 'size' ? sizing : null;
   function closePanel() {
@@ -141,13 +216,15 @@ export function Workspace({ initial, exit, storageFailed = false }: {
       <button ref={sizing} aria-expanded={panel === 'size'} aria-label="Viewport settings"
         title={screen.name + ' · ' + screen.width + ' × ' + screen.height + ' CSS px'}
         onClick={() => setPanel(panel === 'size' ? null : 'size')}><SlidersHorizontal /></button>
+      {layout?.inner && <button title={unfolded ? 'Fold' : 'Unfold'} aria-label={unfolded ? 'Fold' : 'Unfold'}
+        onClick={toggleFold}>{unfolded ? <FoldHorizontal /> : <UnfoldHorizontal />}</button>}
       <button aria-label="Rotate device" title="Rotate device" onClick={() => update({ rotated: !prefs.rotated })}><RotateCw /></button>
       <button aria-label="Reload preview" title="Reload preview" disabled={busy} onClick={reload}><RefreshCw /></button>
       <hr />
       <button aria-label="Show frame" aria-pressed={prefs.frame} title="Show frame"
         onClick={() => update({ frame: !prefs.frame })}><Frame /></button>
-      <button aria-label="Show system bars" aria-pressed={screen.system} disabled={!!prefs.custom}
-        title={prefs.custom ? 'System bars require a device preset' : 'Show system bars'}
+      <button aria-label="Show system bars" aria-pressed={screen.system} disabled={!screen.supportsSystem || screen.splitView || !!screen.activePane}
+        title={!screen.supportsSystem ? 'System bars require a mobile preset' : screen.splitView || screen.activePane ? 'System bars are hidden in split view' : 'Show system bars'}
         onClick={() => update({ system: !prefs.system })}><AppWindow /></button>
       <hr />
       <button title="Zoom in" aria-label="Zoom in" disabled={scale >= 3} onClick={() => zoom(0.1)}><Plus /></button>
@@ -166,10 +243,9 @@ export function Workspace({ initial, exit, storageFailed = false }: {
       </button>
     </nav>
     {panel === 'about' && <About close={closePanel} />}
-    {panel === 'devices' && <Library selected={prefs.custom ? null : prefs.device} close={closePanel} choose={device => {
-      update({ device, custom: null });
-      closePanel();
-    }} />}
+    {panel === 'devices' && <Library selected={prefs.custom ? null : prefs.device} close={closePanel}
+      library={library} width={screen.width} height={screen.height} choose={choose}
+      star={(id, value) => persist(browser.storage.local.set({ ['star:' + id]: value }))} />}
     {panel === 'size' && <aside aria-label="Viewport settings" className="settings">
       <div className="flex items-center justify-between">
         <h2>{screen.name}</h2>
@@ -177,6 +253,57 @@ export function Workspace({ initial, exit, storageFailed = false }: {
       </div>
       <h3>Dimensions (CSS px)</h3>
       <ViewportMetrics page={page} screen={screen} visible={bounds.visible} />
+      {screen.supportsRealistic && <>
+        <label className="simulation-option">Realistic frame
+          <input type="checkbox" role="switch" checked={prefs.realistic} disabled={!prefs.frame}
+            onChange={event => update({ realistic: event.target.checked })} />
+        </label>
+        {!prefs.frame && <p>Turn on Show frame to preview realistic hardware or bezel only.</p>}
+      </>}
+      {screen.tablet && <label className="simulation-option">Tablet pane
+        <select value={split} onChange={event => setSplit(Number(event.target.value))}>
+          <option value={1}>Full screen</option><option value={1 / 3}>One third</option>
+          <option value={0.5}>Half</option><option value={2 / 3}>Two thirds</option>
+        </select>
+      </label>}
+      {screen.splitView && <p>Only the left pane is interactive. System bars are hidden in split view.</p>}
+      {screen.desktop && <>
+        <label className="simulation-option">Display scale
+          <select value={displayScale} onChange={event => setDisplayScale(Number(event.target.value))}>
+            {[100, 125, 150, 175, 200].map(percent => <option key={percent} value={percent / 100}>{percent}%</option>)}
+          </select>
+        </label>
+        <label className="simulation-option">Desktop bars
+          <input type="checkbox" checked={desktopBars} onChange={event => setDesktopBars(event.target.checked)}
+            disabled={!desktopBars && (screen.displayWidth < 320 || screen.displayHeight < 240)} />
+        </label>
+        <p>Display scale changes the CSS size. Zoom only changes the preview. Desktop bars reserve estimated space at 320 × 240 or larger.</p>
+      </>}
+      {layout && !screen.desktop && !screen.splitView && <>
+        <p>{layout.id === 'foldable-iphone-duo' ? 'Safari viewport sizes from WebKit. Chrome renders the page.' :
+          foldPhone ? 'Browser bars reserve estimated space. Chrome renders the page.' :
+          'Full CSS viewport in desktop Chrome. Frames are visual guides.'}</p>
+        {page && (layout.category === 'TV' || layout.category === 'Watch') &&
+          <DeviceInput page={page} watch={layout.category === 'Watch'} />}
+        {layout.inner && <>
+          <h3>Display mode</h3>
+          {foldControls}
+          {screen.foldable?.safariViewport && screen.fold?.horizontal && <p>Top and bottom are layout estimates. Rotate for Safari’s side-by-side window sizes.</p>}
+          <p>{screen.secondWindow
+            ? 'Changing modes closes the second window. Both windows share site storage.'
+            : allowSecond ? 'Choose Two windows to load a second copy of this site.' : 'Only embedded previews support two windows.'}</p>
+          {screen.secondWindow && <p>Second window · {screen.secondWindow.width} × {screen.secondWindow.height} CSS px</p>}
+          {layout.id === 'foldable-iphone-duo' && !screen.system && (!screen.fold || screen.fold.safariWindows || !screen.activePane) && <label className="simulation-option">Safari viewport
+            <select value={large ? 'large' : 'small'} onChange={event => setLarge(event.target.value === 'large')}>
+              <option value="small">Small</option><option value="large">Large</option>
+            </select>
+          </label>}
+        </>}
+        {(screen.fold || layout.category === 'TV') && <label className="simulation-option">
+          {screen.fold ? 'Show fold guide' : 'Show 5% overscan guide'}
+          <input type="checkbox" checked={overlay} onChange={event => setOverlay(event.target.checked)} />
+        </label>}
+      </>}
       {screen.system && <>
         <h3>Mobile preview</h3>
         <label className="simulation-option">Keyboard
@@ -205,8 +332,8 @@ export function Workspace({ initial, exit, storageFailed = false }: {
       <h3>Custom size (CSS px)</h3>
       <Dimensions key={screen.width + ':' + screen.height + ':' + screen.name} {...screen}
         apply={custom => update({ custom, rotated: false })} />
-      {!prefs.custom && <p>Editing these dimensions switches to a custom size and hides system bars.</p>}
-      {!prefs.custom && <button onClick={() => update({ system: !prefs.system })}>
+      {screen.supportsSystem && !screen.splitView && !screen.activePane && <p>Editing these dimensions switches to a custom size and hides system bars.</p>}
+      {screen.supportsSystem && !screen.splitView && !screen.activePane && <button onClick={() => update({ system: !prefs.system })}>
         <AppWindow />{prefs.system ? 'Use full screen size' : 'Simulate browser bars'}
       </button>}
       {screen.system && <>
@@ -217,19 +344,26 @@ export function Workspace({ initial, exit, storageFailed = false }: {
           <button onClick={() => update(defaults)}>Reset browser bars</button>}
       </>}
     </aside>}
-    <main ref={canvas} aria-label="Preview canvas" onPointerDown={event => {
+    <main data-fold-controls={reserveDock} ref={canvas} aria-label="Preview canvas" onPointerDown={event => {
       if (panel && event.target instanceof Element && !event.target.closest('button, .mobile-keyboard')) closePanel();
     }}>
       <Device page={page} busy={busy} screen={screen} scale={scale} showFrame={prefs.frame}
-        bounds={bounds} guides={guides && screen.system} layout={keyboard.layout} dismiss={keyboard.dismiss}
+        bounds={bounds} guides={guides && screen.system} foldGuide={overlay} layout={keyboard.layout} dismiss={keyboard.dismiss}
         frame={iframe} liveUrl={live?.url} reload={reload}>
-        <Preview key={revision} width={screen.width} height={screen.height} overlay={screen.overlay}
+        <Preview touchPointer={!layout || layout.category === 'Phone' || layout.category === 'Tablet' || layout.category === 'Foldable'} key={revision} width={screen.width} height={screen.height} overlay={screen.overlay}
           floating={screen.floating} minimized={screen.minimized} busy={busy} exit={exit} reload={reload}
           safeSide={screen.safeSide}
           onPage={loaded} controls={setLive} onFrame={setIframe} />
         <span ref={indicator} className="scroll-indicator" hidden={!screen.system} aria-hidden="true" />
       </Device>
     </main>
+    {showDock && <div className="fold-dock" inert={busy}>
+      <div className="fold-summary">
+        <strong>{screen.name}</strong>
+        <span>{sizeLabel}</span>
+      </div>
+      {foldControls}
+    </div>}
     {saveError && <span role="alert" className="save-error">Couldn’t save settings.</span>}
   </div>;
 }

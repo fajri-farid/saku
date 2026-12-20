@@ -1,14 +1,33 @@
-import type { devices } from './devices';
+import type { devices, originalDevices } from './devices';
+import type { Profile } from './library';
 
 type Device = (typeof devices)[number];
 const apple = (id: number) => 'https://support.apple.com/en-us/' + id;
 const pixel = 'https://support.google.com/pixelphone/answer/7158570?hl=en';
 
+export type Corners = [tl: number, tr: number, br: number, bl: number];
+export interface Bezel { left: number; right: number; top: number; bottom: number; }
+export type Cutout = 'none' | 'notch' | 'island' | 'compact' | 'camera' | 'ultra' | 'drop' | 'udc' | 'corner-right';
+
+export interface FoldableSpec {
+  bezel: Bezel;
+  innerRadius: Corners;
+  outerRadius: Corners;
+  cutout: Cutout;
+  lensSize: number;
+  mobileSystem: boolean;
+  safariViewport: boolean;
+  surface: boolean;
+  laptopFold: boolean;
+  apple: boolean;
+  profile: 'safari' | 'samsung' | 'chrome';
+}
+
 // Chassis dimensions in mm. The panel scale uses logical pixels per inch
 // where known, otherwise the advertised full rectangular diagonal in inches.
 // The residual border includes the enclosure and the inactive display area.
 type Hardware = [widthMm: number, heightMm: number, scale: { ppi: number } | { inches: number }, source: string];
-export const hardware: Record<Device['name'], Hardware> = {
+export const hardware: Record<(typeof originalDevices)[number]['name'], Hardware> = {
   'iPhone 18 Pro Max': [78, 163.4, { ppi: 460 / 3 }, apple(148591)],
   'iPhone 18 Pro': [71.9, 150, { ppi: 460 / 3 }, apple(148590)],
   'iPhone 17 Pro Max': [78, 163.4, { ppi: 460 / 3 }, apple(125091)],
@@ -54,24 +73,36 @@ export const hardware: Record<Device['name'], Hardware> = {
   'Galaxy Tab S9 Ultra': [208.6, 326.4, { inches: 14.6 }, 'https://news.samsung.com/global/samsung-galaxy-tab-s9-sets-the-new-standard-to-bring-galaxys-premium-experience-to-a-tablet'],
 };
 
+export function mobileCutout({ name, body }: Pick<Profile, 'name' | 'body'>): Cutout {
+  if (!body || body === 'tablet' || body === 'classic') return 'none';
+  if (['Galaxy A15', 'Galaxy A12', 'Redmi 13C', 'Redmi 14C', 'A38', 'Note 50'].includes(name)) return 'drop';
+  return body;
+}
+
 export function geometry(device: Device) {
-  const [width, height, scale] = hardware[device.name];
-  const factor = ('ppi' in scale ? scale.ppi : Math.hypot(device.width, device.height) / scale.inches) / 25.4;
+  const measurements: Partial<Record<Device['name'], Hardware>> = hardware;
+  const chassis = measurements[device.name];
+  let side = device.body === 'tablet' ? 26 : 13;
+  let end = device.body === 'classic' ? 92 : side;
+  if (chassis) {
+    const [width, height, scale] = chassis;
+    const factor = ('ppi' in scale ? scale.ppi : Math.hypot(device.width, device.height) / scale.inches) / 25.4;
+    side = (width * factor - device.width) / 2;
+    end = (height * factor - device.height) / 2;
+  }
   const tablet = device.body === 'tablet';
   const apple = device.brand === 'Apple';
   const tabletNotch = device.name === 'Galaxy Tab S9 Ultra';
-  const cutout = tablet || device.body === 'classic' ? 'none'
-    : ['Galaxy A15', 'Galaxy A12', 'Redmi 13C'].includes(device.name) ? 'drop' : device.body;
+  const cutout = mobileCutout(device);
   // Corner curves, sensors and buttons are visual approximations.
   const radius = device.name === 'Galaxy S24 Ultra' ? 4 : device.body === 'ultra' ? 20
     : device.body === 'classic' ? 0 : tablet ? 18 : device.body === 'notch' ? 40
     : apple ? 58 : device.brand === 'Google' ? 40 : 32;
   return {
     apple, tablet, tabletNotch, cutout, radius, smallNotch: device.name.startsWith('iPhone 13'),
-    cameraControl: /^iPhone (16|17|18|Air)/.test(device.name),
+    cameraControl: device.name !== 'iPhone 16e' && /^iPhone (16|17|18|Air)/.test(device.name),
     lensSize: device.brand === 'Google' ? 16 : device.body === 'ultra' ? 12 : 14,
-    side: (width * factor - device.width) / 2,
-    end: (height * factor - device.height) / 2,
+    side, end,
   };
 }
 
@@ -97,4 +128,157 @@ export function bars(device: Device, wide: boolean, enabled: boolean) {
   const status = classic ? 20 : cutout === 'notch' ? (device.name.startsWith('iPhone 13') ? 47 : 44) : device.name === 'iPhone Air' ? 68
     : device.width === 393 ? 59 : 62;
   return { status, address: 78, gesture: classic ? 0 : 20, left: 0, right: 0 };
+}
+
+function corners(r: number): Corners {
+  return [r, r, r, r];
+}
+
+export function supportsSystemBars(item: Profile | undefined) {
+  if (!item) return true;
+  if (item.category !== 'Foldable') return false;
+  return item.brand !== 'Custom' && item.id !== 'foldable-zenbook-fold';
+}
+
+// Fit the chassis to the manufacturer's width/height ratio. Individual bezels,
+// camera sizes and corner radii are visual estimates, independent of the CSS viewport.
+// https://www.samsung.com/uk/support/mobile-devices/what-is-the-difference-between-the-galaxy-z-fold6-and-z-fold5/
+// https://support.google.com/pixelphone/answer/7158570
+// https://www.apple.com/iphone-duo/specs/
+// https://support.microsoft.com/en-us/surface/models/surface-duo-1st-gen-features-and-specs
+export function foldableGeometry(item: Profile, open: boolean): FoldableSpec {
+  const appleBrand = item.brand === 'Apple';
+  const samsungBrand = item.brand === 'Samsung';
+  const profile: FoldableSpec['profile'] = appleBrand ? 'safari' : samsungBrand ? 'samsung' : 'chrome';
+
+  if (item.id === 'foldable-galaxy-z-fold-6') {
+    return {
+      bezel: open ? { left: 18, right: 18, top: 21, bottom: 21 } : { left: 22, right: 12, top: 19, bottom: 19 },
+      innerRadius: open ? corners(6) : [4, 7, 7, 4],
+      outerRadius: open ? corners(14) : [6, 14, 14, 6],
+      cutout: open ? 'udc' : 'camera',
+      lensSize: 13,
+      mobileSystem: true,
+      safariViewport: false,
+      surface: false,
+      laptopFold: false,
+      apple: false,
+      profile,
+    };
+  }
+  if (item.id === 'foldable-galaxy-z-fold-5') {
+    return {
+      bezel: open ? { left: 18, right: 18, top: 19, bottom: 19 } : { left: 39, right: 17, top: 21, bottom: 21 },
+      innerRadius: open ? corners(24) : [10, 26, 26, 10],
+      outerRadius: open ? corners(36) : [16, 36, 36, 16],
+      cutout: open ? 'udc' : 'camera',
+      lensSize: 13,
+      mobileSystem: true,
+      safariViewport: false,
+      surface: false,
+      laptopFold: false,
+      apple: false,
+      profile,
+    };
+  }
+  if (item.id === 'foldable-pixel-9-pro-fold') {
+    return {
+      bezel: open ? { left: 15, right: 15, top: 26, bottom: 26 } : { left: 45, right: 18, top: 17, bottom: 17 },
+      innerRadius: open ? corners(34) : corners(54),
+      outerRadius: open ? corners(44) : [12, 75, 75, 12],
+      cutout: open ? 'corner-right' : 'camera',
+      lensSize: open ? 16 : 22,
+      mobileSystem: true,
+      safariViewport: false,
+      surface: false,
+      laptopFold: false,
+      apple: false,
+      profile,
+    };
+  }
+  if (item.id === 'foldable-iphone-duo') {
+    return {
+      bezel: open ? { left: 19, right: 19, top: 19, bottom: 19 } : { left: 28, right: 14, top: 17, bottom: 17 },
+      innerRadius: open ? corners(52) : [9, 67, 67, 9],
+      outerRadius: open ? corners(72) : [13, 82, 82, 13],
+      cutout: open ? 'none' : 'corner-right',
+      lensSize: 36,
+      mobileSystem: true,
+      safariViewport: true,
+      surface: false,
+      laptopFold: false,
+      apple: true,
+      profile,
+    };
+  }
+  if (item.id === 'foldable-surface-duo') {
+    return {
+      bezel: { left: 17, right: 17, top: 86, bottom: 86 },
+      innerRadius: corners(1),
+      outerRadius: open ? corners(57) : [8, 57, 57, 8],
+      cutout: 'none',
+      lensSize: 12,
+      mobileSystem: true,
+      safariViewport: false,
+      surface: true,
+      laptopFold: false,
+      apple: false,
+      profile,
+    };
+  }
+  if (item.id === 'foldable-zenbook-fold') {
+    return {
+      bezel: open ? { left: 38, right: 38, top: 36, bottom: 36 } : { left: 32, right: 26, top: 34, bottom: 34 },
+      innerRadius: open ? corners(14) : [12, 16, 16, 12],
+      outerRadius: open ? corners(28) : [20, 28, 28, 20],
+      cutout: 'none',
+      lensSize: 12,
+      mobileSystem: false,
+      safariViewport: false,
+      surface: false,
+      laptopFold: true,
+      apple: false,
+      profile,
+    };
+  }
+  return {
+    bezel: open ? { left: 18, right: 18, top: 18, bottom: 18 } : { left: 22, right: 14, top: 16, bottom: 16 },
+    innerRadius: open ? corners(22) : [10, 24, 24, 10],
+    outerRadius: open ? corners(34) : [16, 34, 34, 16],
+    cutout: 'none',
+    lensSize: 14,
+    mobileSystem: false,
+    safariViewport: false,
+    surface: false,
+    laptopFold: false,
+    apple: appleBrand,
+    profile,
+  };
+}
+
+export function foldableBars(spec: FoldableSpec, open: boolean, rotated: boolean, enabled: boolean, large: boolean) {
+  if (!enabled || !spec.mobileSystem) return { status: 0, address: 0, gesture: 0, left: 0, right: 0 };
+  if (spec.safariViewport) {
+    if (open) {
+      return large
+        ? { status: 24, address: 25, gesture: 0, left: 0, right: 0 }
+        : { status: 28, address: 40, gesture: 16, left: 0, right: 0 };
+    }
+    // Safari uses an 84-point side column on the 466 × 678 outer display.
+    // https://webkit.org/blog/18486/webkit-features-for-safari-27-1/
+    return {
+      status: 0, address: large ? 44 : 78, gesture: large ? 16 : 20,
+      left: rotated ? 84 : 0, right: rotated ? 0 : 84,
+    };
+  }
+  if (open) {
+    if (spec.surface) return { status: 24, address: 46, gesture: 18, left: 0, right: 0 };
+    return { status: 28, address: 48, gesture: 18, left: 0, right: 0 };
+  }
+  if (rotated) {
+    if (spec.surface) return { status: 24, address: 44, gesture: 16, left: 0, right: 0 };
+    return { status: 28, address: 46, gesture: 18, left: 32, right: 32 };
+  }
+  if (spec.surface) return { status: 28, address: 48, gesture: 20, left: 0, right: 0 };
+  return { status: spec.profile === 'samsung' ? 37 : 40, address: 56, gesture: 24, left: 0, right: 0 };
 }
