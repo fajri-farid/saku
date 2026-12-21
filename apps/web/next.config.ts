@@ -5,6 +5,22 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  async redirects() {
+    return [
+      {
+        source: "/install",
+        destination:
+          "https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii",
+        permanent: false,
+      },
+      {
+        source: "/chrome",
+        destination:
+          "https://chromewebstore.google.com/detail/jpffcdeaoopjijpmopimmdapbebjdpii",
+        permanent: false,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
