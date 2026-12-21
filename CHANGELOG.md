@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.5.0] - Unreleased
+## [0.5.0] - 2026-12-21
 
 Check how one page adapts from a watch face to an ultrawide monitor.
 

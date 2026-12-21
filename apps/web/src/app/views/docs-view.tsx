@@ -20,7 +20,7 @@ export function DocsView({ locale }: { locale: Locale }) {
           <p>
             Coba lebar 375 piksel CSS, lalu 390. Periksa apakah label yang panjang masih muat. Putar perangkat untuk melihat bagaimana tata letak menyesuaikan tinggi layar yang lebih pendek.
           </p>
-          <h2>Coba pustaka perangkat di <Link href="/id/changelog#v0.5.0">v0.5.0</Link> (belum dirilis)</h2>
+          <h2>Coba pustaka perangkat di <Link href="/id/changelog#v0.5.0">v0.5.0</Link></h2>
           <p>Pilih <strong>iPhone Duo</strong>, isi kolom formulir, lalu tekan <strong>Unfold</strong>. Periksa apakah isinya tetap ada saat lebar berubah dari 382 ke 951 piksel CSS. Putar perangkat untuk mencoba lebar 669 piksel CSS. Coba <strong>Display scale</strong> di laptop atau monitor untuk mengubah ukuran CSS. Zoom hanya mengubah tampilan.</p>
           <p>Di bawah pratinjau, pilih <strong>Span</strong> untuk memakai kedua sisi sekaligus atau pilih satu sisi. <strong>Two windows</strong> membuka salinan kedua situs. Saat perangkat dilipat, jendela kedua ditutup.</p>
           <p>Pilih ponsel berdasarkan merek. Tandai perangkat dengan bintang untuk menambahkannya ke <strong>Favorites</strong>. Buka <strong>Recent</strong> untuk melihat sepuluh pilihan terakhir. Semua pratinjau memakai Chrome desktop.</p>
@@ -28,7 +28,7 @@ export function DocsView({ locale }: { locale: Locale }) {
           <p>
             Layar iPhone 17 Pro berukuran 402 × 874 piksel CSS. Di v0.3.0, tinggi area di atas bilah Safari bertambah dari 714 menjadi 754 piksel saat bilah mengecil. Matikan <strong>Show system bars</strong> untuk memakai tinggi layar penuh.
           </p>
-          <h2>Uji formulir di <Link href="/id/changelog#v0.4.0">v0.4.0</Link> (belum dirilis)</h2>
+          <h2>Uji formulir di <Link href="/id/changelog#v0.4.0">v0.4.0</Link></h2>
           <p>Pilih preset, aktifkan <strong>Show system bars</strong>, lalu buka <strong>Viewport settings</strong>. Di <strong>Keyboard</strong>, pilih <strong>On focus</strong>. Pilih kolom email dan ketik dengan keyboard komputer. Gunakan <strong>Always show</strong> agar keyboard tetap terlihat saat memutar perangkat.</p>
           <p>Aktifkan <strong>Show safe areas</strong> untuk melihat tepi yang mungkin menutupi tombol. <strong>Screen</strong> adalah ukuran layar, <strong>Page</strong> adalah ukuran iframe, dan <strong>Visible area</strong> memperkirakan ruang di atas bilah dan keyboard. Jika situs menolak iframe, <strong>Page container</strong> menunjukkan ukuran wadah halaman.</p>
           <p>Di ponsel Android, bandingkan <strong>Gestures</strong> dengan <strong>Three buttons</strong> di <strong>Navigation</strong>. Untuk menggeser daftar horizontal dengan mouse, aktifkan <strong>Drag to scroll</strong>. Tahan Shift untuk memilih teks.</p>
@@ -79,13 +79,13 @@ export function DocsView({ locale }: { locale: Locale }) {
         <h2>Choose a screen</h2>
         <p>Open <strong>Device library</strong> to search phone and tablet presets by model, brand or dimensions. To test a specific breakpoint, enter a width and height in <strong>Viewport settings</strong> and choose <strong>Apply</strong>. Each value must be a whole number from 1 to 16,384.</p>
         <p>Try a width of 375 CSS pixels, then 390. Check whether a long label still fits. Rotate the device to see how your layout handles a shorter viewport.</p>
-        <h2>Try the device library in <Link href="/changelog#v0.5.0">v0.5.0</Link> (unreleased)</h2>
+        <h2>Try the device library in <Link href="/changelog#v0.5.0">v0.5.0</Link></h2>
         <p>Select <strong>iPhone Duo</strong>, fill in a form and click <strong>Unfold</strong>. Check that your input survives the change from 382 to 951 CSS pixels wide. Rotate to test a width of 669 CSS pixels. On a laptop or monitor, <strong>Display scale</strong> changes the CSS size. Zoom only changes the preview size.</p>
         <p>Below the preview, choose <strong>Span</strong> to stretch one page across the fold or select one side. <strong>Two windows</strong> opens another copy of the site. Folding closes the second window.</p>
         <p>Browse phones by brand. Star devices to add them to <strong>Favorites</strong>. Open <strong>Recent</strong> to revisit your last ten selections. All previews use desktop Chrome.</p>
         <h2>Read the viewport</h2>
         <p>The iPhone 17 Pro screen measures 402 × 874 CSS pixels. In v0.3.0, the area above the Safari toolbar grows from 714 to 754 pixels as it shrinks. Turn off <strong>Show system bars</strong> to use the full height.</p>
-        <h2>Test a form in <Link href="/changelog#v0.4.0">v0.4.0</Link> (unreleased)</h2>
+        <h2>Test a form in <Link href="/changelog#v0.4.0">v0.4.0</Link></h2>
         <p>Pick a preset, enable <strong>Show system bars</strong> and open <strong>Viewport settings</strong>. Set <strong>Keyboard</strong> to <strong>On focus</strong>. Focus an email field and type with your computer keyboard. Choose <strong>Always show</strong> to keep the keyboard visible while rotating.</p>
         <p>Enable <strong>Show safe areas</strong> to highlight edges that might cover a button. <strong>Screen</strong> shows the preset size, <strong>Page</strong> measures the iframe and <strong>Visible area</strong> estimates the space above the bars and keyboard. When a site blocks embedding, <strong>Page container</strong> measures the fitted page container.</p>
         <p>On Android phones, compare <strong>Gestures</strong> and <strong>Three buttons</strong> under <strong>Navigation</strong>. Enable <strong>Drag to scroll</strong> to pan a horizontal list with your mouse. Hold Shift to select text.</p>

@@ -461,7 +461,8 @@ export const copy: Record<Locale, SiteCopy> = {
       releases: [
         {
           version: "v0.5.0",
-          tag: "Unreleased",
+          published: { date: "2026-12-21", label: "December 21, 2026" },
+          tag: "Latest release",
           summary: "Test the same page across 115 presets, from a watch to an ultrawide monitor.",
           demo: {
             mp4: "/saku-v050-demo.mp4",
@@ -490,7 +491,6 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           version: "v0.4.0",
           published: { date: "2026-12-20", label: "December 20, 2026" },
-          tag: "Latest release",
           summary: "See whether the checkout button stays visible when a shopper types a postal code.",
           demo: {
             mp4: "/saku-v040-demo.mp4",
@@ -921,7 +921,8 @@ export const copy: Record<Locale, SiteCopy> = {
       releases: [
         {
           version: "v0.5.0",
-          tag: "Belum dirilis",
+          published: { date: "2026-12-21", label: "21 Desember 2026" },
+          tag: "Rilis terbaru",
           summary: "Uji halaman yang sama di 115 preset, dari jam tangan hingga monitor ultrawide.",
           demo: {
             mp4: "/saku-v050-demo.mp4",
@@ -950,7 +951,6 @@ export const copy: Record<Locale, SiteCopy> = {
         {
           version: "v0.4.0",
           published: { date: "2026-12-20", label: "20 Desember 2026" },
-          tag: "Rilis terbaru",
           summary: "Periksa apakah tombol pembayaran masih terlihat saat pembeli mengetik kode pos.",
           demo: {
             mp4: "/saku-v040-demo.mp4",
