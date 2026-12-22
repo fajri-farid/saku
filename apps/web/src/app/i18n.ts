@@ -220,10 +220,10 @@ export interface SiteCopy {
 export const copy: Record<Locale, SiteCopy> = {
   en: {
     meta: {
-      imageAlt: "Saku previews the same site at phone and tablet sizes. Test 40 screen sizes in Chrome.",
+      imageAlt: "Saku previews the same site across phones, foldables, tablets, laptops, TVs, and watches. Test 115 screen sizes in Chrome.",
       homeTitle: "Saku · Responsive device simulator for Chrome",
       homeDescription:
-        "Preview localhost and live websites across 40 phone and tablet sizes inside desktop Chrome. Free, open-source, and local-first.",
+        "Preview localhost and live websites across 115 phone, foldable, tablet, laptop, TV, and watch sizes inside desktop Chrome. Free, open-source, and local-first.",
       docsTitle: "How to test responsive layouts with Saku",
       docsDescription:
         "Test breakpoints, change device sizes and take local screenshots and recordings in Saku.",
@@ -679,10 +679,10 @@ export const copy: Record<Locale, SiteCopy> = {
   },
   id: {
     meta: {
-      imageAlt: "Pratinjau Saku untuk situs yang sama di ponsel dan tablet. Uji 40 ukuran layar di Chrome.",
+      imageAlt: "Pratinjau Saku untuk situs yang sama di ponsel, lipat, tablet, laptop, TV, dan jam. Uji 115 ukuran layar di Chrome.",
       homeTitle: "Saku · Simulator perangkat responsif untuk Chrome",
       homeDescription:
-        "Pratinjau localhost dan situs web aktif di 40 ukuran ponsel dan tablet langsung di Chrome desktop. Gratis, open-source, dan berjalan lokal.",
+        "Pratinjau localhost dan situs web aktif di 115 ukuran ponsel, lipat, tablet, laptop, TV, dan jam langsung di Chrome desktop. Gratis, open-source, dan berjalan lokal.",
       docsTitle: "Cara menguji tampilan responsif dengan Saku",
       docsDescription:
         "Uji breakpoint, ubah ukuran perangkat, serta ambil tangkapan layar dan rekaman lokal di Saku.",
